@@ -6,6 +6,6 @@
 - `assets/works.js` : 작품 목록과 기획서 요약 (학생 이름은 가운데 글자를 가림)
 - `works/<학번>/` : 학생 작품
 - `thumbs/` : 작품 미리보기 이미지
-- `assets/fonts/` : Pretendard 글꼴 (SIL OFL 1.1, 자체 호스팅)
+- `assets/fonts/` : Pretendard, Bagel Fat One 글꼴 (SIL OFL 1.1, 자체 호스팅)
 
 GitHub Pages로 배포합니다 (main 브랜치 루트).
