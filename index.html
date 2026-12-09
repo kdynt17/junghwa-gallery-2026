@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>중화중학교 2학년 웹 프로젝트 전시관</title>
-<meta name="description" content="2026학년도 중화중학교 2학년 학생들이 기획서를 쓰고 직접 만든 웹 작품을 반별, 번호순으로 모은 온라인 전시관입니다.">
+<meta name="description" content="2026학년도 중화중학교 2학년 학생들이 기획서를 쓰고 바이브코딩으로 만든 웹 작품을 반별, 번호순으로 모은 온라인 전시관입니다.">
 <meta property="og:title" content="중화중학교 2학년 웹 프로젝트 전시관">
-<meta property="og:description" content="2026학년도 중화중학교 2학년 학생들이 기획서를 쓰고 직접 만든 웹 작품을 반별, 번호순으로 모은 온라인 전시관입니다.">
+<meta property="og:description" content="2026학년도 중화중학교 2학년 학생들이 기획서를 쓰고 바이브코딩으로 만든 웹 작품을 반별, 번호순으로 모은 온라인 전시관입니다.">
 <meta property="og:image" content="assets/og.jpg">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3f4f8">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="stylesheet" href="assets/fonts/bagel.css">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="prefetch" href="gallery.html">
 </head>
-<body>
-<a class="skip" href="#list">작품 목록으로 건너뛰기</a>
+<body class="home">
+<a class="skip" href="#hero-h">본문으로 건너뛰기</a>
 
 <header class="top">
   <div class="top-in">
@@ -24,7 +25,7 @@
       <span class="brand-t"><b>중화중학교</b><span>2학년 웹 프로젝트 전시관</span></span>
     </a>
     <nav class="top-nav" aria-label="주요 메뉴">
-      <a href="#list">작품 목록</a>
+      <a href="gallery.html">작품 목록</a>
       <a href="#how">만든 과정</a>
     </nav>
   </div>
@@ -40,49 +41,20 @@
           <span class="ln"><span>기획서 한 장에서</span></span>
           <span class="ln"><span>시작한 웹 <span class="odo" data-total aria-label="114"></span>개</span></span>
         </h1>
-        <p class="hero-sub">학생마다 누구를 위한 앱인지 기획서를 쓰고, 그대로 직접 만들었어요. 작품을 누르면 이 화면에서 바로 써 볼 수 있어요.</p>
+        <p class="hero-sub">학생마다 누구를 위한 앱인지 기획서를 쓰고, 인공지능과 대화하며 만드는 바이브코딩으로 완성했어요. 작품을 누르면 바로 써 볼 수 있어요.</p>
         <div class="hero-act">
-          <a class="btn btn-sun" href="#list">작품 보러 가기</a>
+          <a class="btn btn-sun" href="gallery.html">작품 보러 가기</a>
           <button class="btn btn-glass" type="button" data-random>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
             아무 작품이나 열기
           </button>
         </div>
-        <div class="bars" role="group" aria-label="반별 작품 수, 누르면 그 반 작품만 보여요"></div>
+        <nav class="bars" aria-label="반별 작품 수, 누르면 그 반 작품 목록으로 가요"></nav>
       </div>
     </div>
     <div class="ribbons" aria-hidden="true">
       <div class="ribbon rb-2"><div class="rb-track"></div></div>
       <div class="ribbon rb-1"><div class="rb-track"></div></div>
-    </div>
-  </section>
-
-  <section class="list" id="list" aria-labelledby="list-h">
-    <div class="bar">
-      <div class="wrap bar-in">
-        <div class="tabs" role="tablist" aria-label="반 고르기"><span class="tab-ind" aria-hidden="true"></span></div>
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>
-          <span class="sr">작품 찾기</span>
-          <input type="search" placeholder="작품 이름, 학생 이름, 학번" autocomplete="off" enterkeyhint="search">
-          <kbd aria-hidden="true">/</kbd>
-        </label>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <div class="list-head">
-        <h2 id="list-h" class="list-title"></h2>
-        <p class="status" aria-live="polite"></p>
-      </div>
-      <div class="grid"></div>
-      <div class="empty" hidden>
-        <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
-        <p class="empty-t"></p>
-        <p>이름은 가운데 글자를 가렸어요. 성이나 끝 글자, 학번(예: 20312)으로 찾아보세요.</p>
-        <button type="button" class="btn btn-ink" data-reset>검색 지우기</button>
-      </div>
-      <nav class="pager" aria-label="페이지"></nav>
     </div>
   </section>
 
@@ -99,10 +71,11 @@
         </li>
         <li class="step s-code">
           <div class="art" aria-hidden="true">
-            <div class="code"><div class="code-bar"><i></i><i></i><i></i></div><p><i></i><i></i></p><p><i></i><i></i><i></i></p><p><i></i><i></i></p><p><i></i></p><span class="caret"></span></div>
+            <div class="code"><div class="code-bar"><i></i><i></i><i></i></div><p><i></i><i></i></p><p><i></i><i></i><i></i></p><p><i></i><i></i></p><p><i></i></p></div>
+            <div class="ask">점수판을 만들어 줘</div>
           </div>
-          <h3><span>2</span>직접 코딩하기</h3>
-          <p>인공지능의 도움을 받아 HTML, CSS, 자바스크립트로 화면과 기능을 만들었어요.</p>
+          <h3><span>2</span>바이브코딩으로 만들기</h3>
+          <p>코드를 한 줄씩 외워 쓰는 대신, 만들고 싶은 화면과 기능을 인공지능에게 말로 설명하고 결과를 보며 고쳐 나갔어요.</p>
         </li>
         <li class="step s-show">
           <div class="art" aria-hidden="true">
@@ -113,6 +86,7 @@
           <p>완성한 작품을 반별, 번호순으로 모았어요. 작품마다 기획서 요약이 함께 있어요.</p>
         </li>
       </ol>
+      <div class="how-cta"><a class="btn btn-ink" href="gallery.html">작품 보러 가기</a></div>
     </div>
   </section>
 </main>
@@ -128,7 +102,7 @@
 <div class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
   <div class="v-bar">
     <button class="v-back" type="button" data-close>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>목록
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>닫기
     </button>
     <div class="v-label">
       <b id="v-title"></b>
@@ -142,9 +116,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6"/><path d="M19 5l-8 8"/><path d="M17 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"/></svg><span>새 탭</span>
       </a>
       <span class="v-nav">
-        <button type="button" data-prev aria-label="이전 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <button type="button" data-prev aria-label="같은 반 이전 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
         <span class="v-pos"></span>
-        <button type="button" data-next aria-label="다음 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+        <button type="button" data-next aria-label="같은 반 다음 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
       </span>
     </div>
   </div>

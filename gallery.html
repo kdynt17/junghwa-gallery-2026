@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작품 목록 | 중화중학교 2학년 웹 프로젝트 전시관</title>
+<meta name="description" content="중화중학교 2학년 학생들이 기획서를 쓰고 바이브코딩으로 만든 웹 작품을 반별, 번호순으로 볼 수 있어요.">
+<meta property="og:title" content="작품 목록 | 중화중학교 2학년 웹 프로젝트 전시관">
+<meta property="og:description" content="중화중학교 2학년 학생들이 기획서를 쓰고 바이브코딩으로 만든 웹 작품을 반별, 번호순으로 볼 수 있어요.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#f3f4f8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/fonts/bagel.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="gallery">
+<a class="skip" href="#list">작품 목록으로 건너뛰기</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="전시관 처음으로">
+      <img src="assets/favicon.svg" alt="" width="36" height="36">
+      <span class="brand-t"><b>중화중학교</b><span>2학년 웹 프로젝트 전시관</span></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="gallery.html" aria-current="page">작품 목록</a>
+      <a href="./#how">만든 과정</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="g-head" aria-labelledby="g-title">
+    <div class="g-in">
+      <a class="g-home" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>전시관 처음으로</a>
+      <h1 id="g-title" class="g-title"></h1>
+      <p class="g-sub">반을 고르고 작품을 누르면 이 화면에서 바로 써 볼 수 있어요. 옆에 학생이 쓴 기획서 요약도 함께 나와요.</p>
+    </div>
+    <span class="g-big" aria-hidden="true"></span>
+  </section>
+
+  <section class="list" id="list" aria-labelledby="g-title">
+    <div class="bar">
+      <div class="wrap bar-in">
+        <div class="tabs" role="tablist" aria-label="반 고르기"><span class="tab-ind" aria-hidden="true"></span></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>
+          <span class="sr">모든 반에서 작품 찾기</span>
+          <input type="search" placeholder="모든 반에서 작품, 이름 찾기" autocomplete="off" enterkeyhint="search">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <p class="status" aria-live="polite"></p>
+      <div class="grid"></div>
+      <div class="empty" hidden>
+        <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="empty-t"></p>
+        <p>이름은 가운데 글자를 가렸어요. 성이나 끝 글자, 학번(예: 20312)으로 찾아보세요.</p>
+        <button type="button" class="btn btn-ink" data-reset>검색 지우기</button>
+      </div>
+      <nav class="pager" aria-label="페이지"></nav>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/favicon.svg" alt="" width="40" height="40">
+    <p><b>중화중학교 2학년 웹 프로젝트 전시관</b><br>2026학년도 인공지능 수업. 학생 이름은 가운데 글자를 가렸어요.</p>
+    <a class="foot-top" href="#g-title">맨 위로</a>
+  </div>
+</footer>
+
+<div class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+  <div class="v-bar">
+    <button class="v-back" type="button" data-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>목록
+    </button>
+    <div class="v-label">
+      <b id="v-title"></b>
+      <span class="v-who"><i class="dot"></i><span></span></span>
+    </div>
+    <div class="v-ctrl">
+      <button type="button" class="v-side-t" data-side aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M14 4v16"/></svg><span>기획서</span>
+      </button>
+      <a class="v-new" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6"/><path d="M19 5l-8 8"/><path d="M17 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"/></svg><span>새 탭</span>
+      </a>
+      <span class="v-nav">
+        <button type="button" data-prev aria-label="이전 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <span class="v-pos"></span>
+        <button type="button" data-next aria-label="다음 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+      </span>
+    </div>
+  </div>
+  <div class="v-main">
+    <div class="v-frame">
+      <div class="v-stage">
+        <img class="v-ph" alt="">
+        <span class="v-load">작품을 불러오는 중</span>
+        <iframe title="학생 작품" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock allow-downloads allow-popups" allow="fullscreen; autoplay; gamepad; camera; microphone; clipboard-write"></iframe>
+      </div>
+    </div>
+    <aside class="v-side" aria-label="기획서 요약">
+      <p class="v-side-h">기획서 요약</p>
+      <section><h3>어떤 작품인가요</h3><p class="v-intro"></p></section>
+      <section><h3>누구를 위해 만들었나요</h3><p class="v-user"></p></section>
+      <section class="v-note"><h3>다른 앱과 다른 점</h3><p class="v-diff"></p></section>
+    </aside>
+  </div>
+</div>
+
+<script src="assets/works.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
