@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>분리수거 마스터</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap"><header>♻ 초록플레이 <small>작은 실천이 만드는 큰 변화 🌱</small></header><section id="start"><h1>분리수거<br><em>마스터</em></h1><p>쓰레기를 알맞게 준비하고 쏙!<br>지구를 지키는 분리배출에 도전해 봐요.</p><button id="startBtn">게임 시작 →</button><div class="facts">비우고　✦　씻고　✦　분리해요</div><div class="art">🌱<br>다시 쓰는 지구 ♻</div></section><section id="game" class="hide"><div class="head"><h2>분리수거 마스터</h2><b>점수 <i id="score">0</i></b><b>남은 시간 <i id="time">60</i>초</b></div><div class="bar"><i id="bar"></i></div><div class="columns"><aside><b>분리배출 힌트</b><p id="hint">필요한 준비를 해봐요!</p><hr>🔥 연속 정답 <b id="streak">0</b><p class="tip">지역마다 배출 기준이 다를 수 있어요.</p></aside><article><small>ROUND <b id="round">01</b></small><div class="item" id="emoji">🧴</div><h2 id="name"></h2><p>필요한 준비를 모두 완료해 보세요</p><div id="tasks"></div></article><aside><b>🧤 먼저 준비해요</b><div id="actions"></div></aside></div><h3>어느 통에 넣을까요?</h3><div id="bins"></div></section><section id="result" class="hide"><h1>🌍 도전 완료!</h1><h2 id="message"></h2><p>최종 점수 <b id="final"></b>점</p><p>정답 <b id="good"></b>　다시 도전 <b id="bad"></b></p><button id="again">한 번 더 하기 ↻</button></section><footer>놀면서 배우는 환경 습관　✿</footer></main><script>(()=>{'use strict';
+const items=[
+{n:'투명 페트병',e:'🧴',b:'plastic',t:['empty','label','rinse','crush'],h:'내용물을 비우고 라벨을 떼어 헹군 뒤 납작하게 압축해요.'},
+{n:'종이 상자',e:'📦',b:'paper',t:['empty','label','crush'],h:'상자 안을 비우고 테이프를 떼어 납작하게 접어요.'},
+{n:'음료 캔',e:'🥫',b:'can',t:['empty','rinse','crush'],h:'내용물을 비우고 헹군 다음 발로 밟아 납작하게 해요.'},
+{n:'유리병',e:'🍾',b:'glass',t:['empty','rinse'],h:'병을 비우고 헹궈요. 깨진 유리는 전용 포장해 종량제 봉투에 배출해요.'},
+{n:'종이컵',e:'🥤',b:'paper',t:['empty','rinse'],h:'내용물을 비우고 헹궈요. 오염이 심하면 일반쓰레기예요.'},
+{n:'과자 봉지',e:'🍬',b:'general',t:['empty'],h:'내용물을 비워요. 깨끗한 비닐은 지역 기준에 따라 비닐류로 분리할 수 있어요.'},
+{n:'우유갑',e:'🧃',b:'paper',t:['empty','rinse','crush'],h:'비우고 헹군 뒤 펼쳐 말려요. 종이팩 전용함이 있으면 따로 배출해요.'},
+{n:'플라스틱 용기',e:'🥡',b:'plastic',t:['empty','label','rinse'],h:'음식물을 비우고 라벨을 분리해 깨끗이 헹궈요.'},
+{n:'신문지',e:'📰',b:'paper',t:['remove','crush'],h:'비닐 코팅이나 테이프를 떼고 잘 묶어 배출해요.'},
+{n:'알루미늄 포일',e:'🧻',b:'general',t:['empty'],h:'음식물이 묻은 포일은 재활용이 어려워 일반쓰레기로 배출해요.'},
+{n:'깨진 유리컵',e:'🥛',b:'general',t:['wrap'],h:'깨진 유리는 재활용 유리병이 아니에요. 신문지 등으로 안전하게 감싸 배출해요.'},
+{n:'건전지',e:'🔋',b:'general',t:['remove'],h:'일반쓰레기통이 아니라 주민센터 등의 폐건전지 전용 수거함에 배출해요.'}
+];
+const taskNames={empty:'비우기',label:'라벨 떼기',rinse:'헹구기',crush:'압축하기',remove:'이물질 떼기',wrap:'안전하게 감싸기'};
+const actNames={empty:'🫗　비우기',label:'🏷️　라벨 떼기',rinse:'💧　헹구기',crush:'🗜️　압축하기',remove:'✂️　이물질 떼기',wrap:'📰　감싸기'};
+const bins=[['paper','📄','종이'],['plastic','🧴','플라스틱'],['glass','🍾','유리'],['can','🥫','캔'],['general','🗑️','일반']];
+let score=0,good=0,bad=0,streak=0,left=60,round=0,current,done=[],seen=[],locked=false,timer;
+const $=id=>document.getElementById(id);
+$('bins').innerHTML=bins.map(([id,icon,name])=>'<button class="bin" data-bin="'+id+'"><span>'+icon+'</span>'+name+'</button>').join('');
+function next(){if(left<=0)return;locked=false;done=[];round++;$('round').textContent=String(round).padStart(2,'0');let pool=items.filter((_,i)=>!seen.includes(i));if(!pool.length){seen=[];pool=items.map((_,i)=>i)}let idx=Math.floor(Math.random()*pool.length);current=items[pool[idx]];seen.push(pool[idx]);$('emoji').textContent=current.e;$('name').textContent=current.n;$('hint').textContent='필요한 준비를 해보고 알맞은 통을 골라요.';$('tasks').innerHTML=current.t.map(t=>'<span class="task" id="task-'+t+'">'+taskNames[t]+'</span>').join('');$('actions').innerHTML=Object.keys(actNames).map(t=>'<button class="action" data-act="'+t+'">'+actNames[t]+'</button>').join('');document.querySelectorAll('.action').forEach(b=>b.onclick=()=>doAction(b.dataset.act));}
+function say(msg){$('hint').textContent=msg;document.querySelector('#game').dataset.feedback=msg}
+function fail(msg){bad++;streak=0;$('streak').textContent=streak;say('앗! '+msg);document.querySelector('article').classList.remove('shake');void document.querySelector('article').offsetWidth;document.querySelector('article').classList.add('shake')}
+function doAction(t){if(locked)return;if(!current.t.includes(t)){fail('이 물건에는 '+taskNames[t]+' 과정이 필요하지 않아요. 필요한 준비를 확인해요.');return}if(done.includes(t)){say('이미 완료한 준비예요. 다른 준비를 해볼까요?');return}done.push(t);document.querySelector('#task-'+t).classList.add('done');document.querySelector('[data-act="'+t+'"]').classList.add('done');say(done.length===current.t.length?'준비 완료! 이제 알맞은 통을 골라요.':'좋아요! 필요한 준비를 계속해요.')}
+function sort(bin){if(locked)return;if(done.length<current.t.length){fail('먼저 필요한 준비를 모두 마쳐 주세요!');return}locked=true;if(bin===current.b){good++;streak++;score+=10+Math.min(streak,5)*2;$('score').textContent=score;$('streak').textContent=streak;say('정답! '+current.h);$('emoji').textContent='✨';setTimeout(next,1050)}else{fail('이 물건은 '+bins.find(x=>x[0]===current.b)[2]+'에 배출해요. '+current.h);locked=false}}
+document.querySelectorAll('.bin').forEach(b=>b.onclick=()=>sort(b.dataset.bin));
+function finish(){clearInterval(timer);$('game').classList.add('hide');$('result').classList.remove('hide');$('final').textContent=score;$('good').textContent=good;$('bad').textContent=bad;$('message').textContent=score>=100?'분리수거 마스터! 지구가 정말 기뻐해요!':score>=50?'아주 잘했어요! 조금씩 더 익혀봐요.':'좋은 시작이에요! 다시 도전하며 익혀봐요.'}
+function start(){score=good=bad=streak=round=0;left=60;seen=[];$('score').textContent='0';$('time').textContent='60';$('streak').textContent='0';$('bar').style.width='100%';$('start').classList.add('hide');$('result').classList.add('hide');$('game').classList.remove('hide');next();clearInterval(timer);timer=setInterval(()=>{left--;if(left<0)left=0;$('time').textContent=left;$('bar').style.width=left/60*100+'%';if(!left)finish()},1000)}
+$('startBtn').onclick=start;$('again').onclick=start;
+})();</script></body></html>

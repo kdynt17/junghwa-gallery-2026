@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>p:m · 플레이 매스</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#22283b;background:#f7f8fc;font-synthesis:none;text-rendering:optimizeLegibility;font-weight:500;--blue:#2878e8;--blue-soft:#eaf3ff;--green:#16834b;--muted:#777f91;--line:#e8ebf1}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 8% 10%,#eaf2ff 0,transparent 32%),radial-gradient(ellipse at 92% 92%,#e6f8ef 0,transparent 30%),#f7f8fc}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #8dbbff;outline-offset:3px}.app{width:min(100%,800px)}.brand{display:flex;align-items:center;gap:10px;margin:0 auto 14px;width:max-content;color:#59647a;font-size:13px;font-weight:850;letter-spacing:.08em}.brand-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--blue);font-size:16px;box-shadow:0 4px 16px #24395b12}.shell{background:#fff;border:1px solid #e3e6ed;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #26345110}.screen[hidden]{display:none!important}.intro{text-align:center}.title{font-size:clamp(28px,6vw,40px);letter-spacing:-.055em;margin:0;color:#202941}.lead{font-size:15px;color:var(--muted);margin:9px 0 25px;line-height:1.65}.divider{height:1px;background:var(--line);margin:0 0 25px}.section-title{margin:0 0 13px;text-align:left;font-size:16px;font-weight:800}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}.level{border:1px solid var(--line);border-radius:15px;padding:15px 10px;background:#fff;color:#293149;text-align:left;transition:.15s}.level:hover{border-color:#aacbfa;background:#f8fbff}.level.selected{border:2px solid var(--blue);background:#f1f7ff;padding:14px 9px;box-shadow:0 4px 14px #2878e818}.level strong{display:block;font-size:16px;margin-bottom:4px}.level span{font-size:12px;color:var(--muted)}.primary{border:0;border-radius:13px;padding:15px 22px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;box-shadow:0 7px 18px #2878e82b;transition:transform .15s,background .15s}.primary:hover{background:#1769d5;transform:translateY(-1px)}.primary:disabled{background:#d8dce4;color:#737b8b;box-shadow:none;cursor:not-allowed;transform:none}.start{width:min(100%,360px)}.note{font-size:12px;color:#9097a6;margin:13px 0 0}.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.level-badge,.question-badge{background:var(--blue-soft);color:var(--blue);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800}.progress-label{font-size:13px;color:#626d80;font-weight:750}.track{height:8px;background:#eef0f4;border-radius:99px;overflow:hidden;margin-bottom:21px}.track-fill{height:100%;width:10%;background:var(--green);border-radius:99px;transition:width .25s}.scoreline{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;font-size:14px;font-weight:750}.scoreline strong{font-size:20px;color:var(--green)}.question-card{border-top:1px solid var(--line);padding-top:19px}.problem{text-align:center;font-weight:850;font-size:clamp(32px,8vw,46px);letter-spacing:.025em;margin:20px 0 24px;color:#202941}.answer{width:100%;border:1px solid #dfe3ea;border-radius:12px;padding:14px 15px;color:#202941;font-size:18px;background:#fff}.answer::placeholder{color:#9ca3af;font-size:15px}.submit{width:100%;margin-top:12px}.message{margin:14px 0 0;min-height:24px;text-align:center;color:#626d80;font-size:14px;line-height:1.55}.message.good{color:var(--green);font-weight:750}.message.try{color:#b46813;font-weight:750}.message.hint{color:#385e9b;background:#f1f6ff;padding:12px 14px;border-radius:12px}.buddy{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;margin:10px auto 0;padding:9px 18px;border-radius:18px;background:#fff8e5;color:#71561e;font-size:14px;font-weight:750;animation:buddy-pop .38s cubic-bezier(.2,.8,.3,1.3) both}.buddy-emoji{font-size:35px;line-height:1}@keyframes buddy-pop{from{opacity:0;transform:translateY(10px) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}.next{width:100%;margin-top:8px}.help{font-size:12px;color:#9299a7;text-align:center;margin:13px 0 0}.result{text-align:center}.result-emoji{font-size:48px;margin:2px 0 8px}.result h2{font-size:30px;letter-spacing:-.04em;margin:0 0 7px}.result p{color:var(--muted);margin:0 0 22px}.score-card{border:1px solid var(--line);background:#fafbfe;border-radius:16px;padding:19px;margin:0 auto 18px;max-width:430px}.score-card strong{display:block;font-size:38px;color:var(--green);letter-spacing:-.04em}.score-card span{font-size:13px;color:var(--muted)}.summary{display:flex;justify-content:center;gap:20px;color:#646e80;font-size:13px;margin-bottom:23px}.summary b{color:#293149}.again{width:min(100%,360px)}
+    @media(max-width:520px){body{padding:13px}.brand{margin-bottom:10px}.shell{border-radius:19px;padding:23px 17px}.levels{gap:7px}.level{padding:12px 8px}.level.selected{padding:11px 7px}.level strong{font-size:14px}.level span{font-size:11px}.lead{font-size:14px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+  <style>
+    .buddy{position:relative}
+    .buddy-emoji{display:inline-block;font-size:42px;transform-origin:center bottom;animation:animal-pop .62s cubic-bezier(.2,.85,.25,1.35) both}
+    .buddy::before,.buddy::after{content:"✨";position:absolute;top:50%;font-size:20px;pointer-events:none;animation:sparkle-pop .55s ease-out both}
+    .buddy::before{left:8px;--sparkle-x:-18px}.buddy::after{right:8px;--sparkle-x:18px;animation-delay:.08s}
+    @keyframes animal-pop{0%{opacity:0;transform:translateY(18px) scale(.1) rotate(-18deg)}55%{opacity:1;transform:translateY(-11px) scale(1.45) rotate(9deg)}78%{transform:translateY(3px) scale(.9) rotate(-4deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+    @keyframes sparkle-pop{0%{opacity:0;transform:translate(var(--sparkle-x),8px) scale(.2)}45%{opacity:1}100%{opacity:0;transform:translate(var(--sparkle-x),-18px) scale(1.15)}}
+    @media(prefers-reduced-motion:reduce){.buddy-emoji,.buddy::before,.buddy::after{animation:none!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">p:m</span><span>PLAY MATH</span></div>
+    <section class="shell screen intro" id="home" aria-labelledby="home-title">
+      <h1 class="title" id="home-title">수학 챌린지</h1>
+      <p class="lead">나에게 맞는 난이도로 수학을 즐겁게 풀어 보세요!</p>
+      <div class="divider"></div>
+      <h2 class="section-title">난이도 선택</h2>
+      <div class="levels" role="group" aria-label="난이도 선택">
+        <button class="level selected" type="button" data-level="easy" aria-pressed="true"><strong>쉬움</strong><span>더하기 · 빼기</span></button>
+        <button class="level" type="button" data-level="medium" aria-pressed="false"><strong>보통</strong><span>곱하기 · 나누기</span></button>
+        <button class="level" type="button" data-level="hard" aria-pressed="false"><strong>어려움</strong><span>여러 연산 도전</span></button>
+      </div>
+      <button class="primary start" id="start" type="button">게임 시작</button>
+      <p class="note">총 10문제 · 틀려도 다시 생각할 기회가 있어요.</p>
+    </section>
+
+    <section class="shell screen" id="play" hidden aria-labelledby="problem">
+      <div class="topline"><span class="level-badge" id="level-name">쉬움</span><span class="progress-label" id="progress-label">1 / 10 문제</span></div>
+      <div class="track" role="progressbar" aria-label="문제 진행" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"><div class="track-fill" id="track-fill"></div></div>
+      <div class="scoreline"><span>현재 점수</span><strong><span id="score">0</span>점</strong></div>
+      <div class="question-card">
+        <span class="question-badge">수학 문제</span>
+        <h2 class="problem" id="problem">15 + 27 = ?</h2>
+        <form id="answer-form" novalidate>
+          <input class="answer" id="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="숫자를 입력하세요" aria-label="정답 입력">
+          <button class="primary submit" id="submit" type="submit">정답 제출</button>
+        </form>
+        <p class="message" id="message" role="status" aria-live="polite">답을 입력하고 제출해 보세요.</p>
+        <div class="buddy" id="buddy" hidden><span class="buddy-emoji" id="buddy-emoji" aria-hidden="true">🐰</span><span id="buddy-caption">토끼가 응원해요!</span></div>
+        <button class="primary next" id="next" type="button" hidden>다음 문제</button>
+      </div>
+      <p class="help">첫 오답은 한 번 더 도전! 두 번째 오답에는 힌트와 풀이를 보여줘요.</p>
+    </section>
+
+    <section class="shell screen result" id="results" hidden aria-labelledby="result-title">
+      <div class="result-emoji" aria-hidden="true" id="result-emoji">🎉</div>
+      <h2 id="result-title">챌린지 완료!</h2>
+      <p>10문제를 모두 풀었어요.</p>
+      <div class="score-card"><strong><span id="final-score">0</span>점</strong><span>최종 점수 · 100점 만점</span></div>
+      <div class="summary"><span>정답 <b id="correct-count">0</b> / 10</span><span>선택 난이도 <b id="final-level">쉬움</b></span></div>
+      <button class="primary again" id="again" type="button">다시 도전하기</button>
+      <p class="note">다른 난이도도 도전해 보세요.</p>
+    </section>
+  </main>
+  <script>
+    (()=>{
+      const TOTAL=10, labels={easy:'쉬움',medium:'보통',hard:'어려움'};
+      const $=id=>document.getElementById(id);
+      const home=$('home'),play=$('play'),results=$('results');
+      let level='easy',questions=[],index=0,score=0,attempts=0,solved=0,lastBuddy=-1;
+      const buddies=[['🐰','토끼'],['🐱','고양이'],['🐻','곰'],['🐼','판다'],['🦊','여우'],['🐸','개구리'],['🐧','펭귄'],['🐥','병아리'],['🦦','수달'],['🐶','강아지']];
+      function show(screen){[home,play,results].forEach(el=>el.hidden=el!==screen)}
+      function int(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+      function makeQuestion(){
+        let a,b,c,op,answer,hint;
+        if(level==='easy'){
+          const type=int(0,2);
+          if(type===0){op='+';a=int(10,60);b=int(2,35);answer=a+b;hint='십의 자리와 일의 자리를 나눠서 더해 보세요.';}
+          else if(type===1){op='−';a=int(20,80);b=int(2,a-1);answer=a-b;hint='큰 수를 십의 자리와 일의 자리로 나눠서 빼 보세요.';}
+          else{a=int(2,9);b=int(2,9);answer=a*b;op='×';hint='곱셈은 같은 수를 여러 번 더하는 것과 같아요.';}
+        }else if(level==='medium'){
+          const type=int(0,4);
+          if(type===0){a=int(3,12);b=int(3,12);answer=a*b;op='×';hint='두 수의 곱을 구하는 구구단을 떠올려 보세요.';}
+          else if(type===1){b=int(2,12);answer=int(2,12);a=b*answer;op='÷';hint='나눗셈은 어떤 수에 나누는 수를 곱하면 나누어지는 수가 되는지 생각해 보세요.';}
+          else if(type===2){a=int(-12,-2);b=int(2,12);answer=a+b;op='+';hint='음수는 수직선에서 0의 왼쪽에 있어요. 두 수를 수직선으로 나타내 보세요.';}
+          else if(type===3){a=int(2,9);b=int(2,9);answer=a*b;op='×';hint='곱셈은 같은 수를 여러 번 더하는 것과 같아요.';}
+          else{a=int(2,9);b=int(2,9);answer=a+b;op='+';hint='받아올림이 있는지 일의 자리부터 확인해 보세요.';}
+        }else{
+          const type=int(0,4);
+          if(type===0){a=int(2,8);b=int(2,12);c=int(2,15);answer=a*b+c;op='';hint='덧셈과 곱셈이 함께 있으면 곱셈을 먼저 계산해요.';}
+          else if(type===1){a=int(2,8);b=int(2,8);c=int(2,8);answer=a*(b+c);op='';hint='먼저 괄호 안의 계산을 마친 다음 곱셈을 해 보세요.';}
+          else if(type===2){a=int(2,7);b=int(2,9);const x=int(2,12);c=a*x+b;answer=x;op='';hint='x가 있는 항을 한쪽에 모으고, 숫자 항은 반대쪽으로 옮겨 보세요.';}
+          else if(type===3){a=int(2,9);b=int(2,9);answer=a*b;op='×';hint='직사각형 넓이는 가로와 세로를 곱해 구해요.';}
+          else{a=int(1,8)*10;b=[200,300,500,800,1000][int(0,4)];answer=b*a/100;op='%';hint='퍼센트는 전체를 100으로 나눈 것 중 몇 부분인지 나타내요.';}
+        }
+        let expression;
+        if(level==='hard'&&op===''){
+          const type=hint.startsWith('덧셈')?0:hint.startsWith('먼저 괄호')?1:2;
+          expression=type===0?`${a} × ${b} + ${c} = ?`:type===1?`${a} × (${b} + ${c}) = ?`:`${a}x + ${b} = ${c}  (x = ?) `;
+        }else if(level==='hard'&&op==='×')expression=`가로 ${a}cm, 세로 ${b}cm인 직사각형의 넓이는?`;
+        else if(level==='hard'&&op==='%')expression=`${b}원의 ${a}%는 얼마일까요?`;
+        else expression=`${a} ${op} ${b} = ?`;
+        return {expression,answer,hint};
+      }
+      function startGame(){questions=Array.from({length:TOTAL},makeQuestion);index=0;score=0;solved=0;show(play);renderQuestion();}
+      function renderQuestion(){
+        attempts=0;const q=questions[index];$('level-name').textContent=labels[level];$('progress-label').textContent=`${index+1} / ${TOTAL} 문제`;
+        $('track-fill').style.width=`${(index+1)/TOTAL*100}%`;document.querySelector('.track').setAttribute('aria-valuenow',String(index+1));
+        $('score').textContent=score;$('problem').textContent=q.expression;$('answer').value='';$('answer').disabled=false;$('submit').disabled=false;$('next').hidden=true;$('buddy').hidden=true;
+        $('message').className='message';$('message').textContent='답을 입력하고 제출해 보세요.';$('answer').focus();
+      }
+      function submitAnswer(event){
+        event.preventDefault();const field=$('answer');if(field.value.trim()===''){ $('message').className='message try';$('message').textContent='답을 먼저 입력해 주세요.';field.focus();return; }
+        const value=Number(field.value),q=questions[index];
+        if(value===q.answer){solved++;const gained=attempts===0?10:attempts===1?5:2;score+=gained;$('score').textContent=score;$('message').className='message good';$('message').textContent=`정답이에요! ${gained}점을 얻었어요.`;let buddyIndex;do{buddyIndex=int(0,buddies.length-1)}while(buddyIndex===lastBuddy);lastBuddy=buddyIndex;$('buddy-emoji').textContent=buddies[buddyIndex][0];$('buddy-caption').textContent=`${buddies[buddyIndex][1]}가 짝짝짝!`;$('buddy').hidden=false;$('answer').disabled=true;$('submit').disabled=true;$('next').hidden=false;$('next').focus();return;}
+        attempts++;
+        if(attempts===1){$('message').className='message try';$('message').textContent='아쉬워요! 다시 한 번 차근차근 생각해 보세요.';field.select();field.focus();}
+        else{$('message').className='message hint';$('message').textContent=`힌트: ${q.hint} 정답을 알려주지 않으니, 생각을 정리해 다시 풀어 보세요. 맞힐 때까지 계속 도전할 수 있어요.`;field.select();field.focus();}
+      }
+      function nextQuestion(){if(index<TOTAL-1){index++;renderQuestion();}else finish();}
+      function finish(){show(results);$('final-score').textContent=score;$('correct-count').textContent=solved;$('final-level').textContent=labels[level];$('result-emoji').textContent=score>=80?'🏆':score>=50?'🎉':'💪';}
+      document.querySelectorAll('.level').forEach(button=>button.addEventListener('click',()=>{level=button.dataset.level;document.querySelectorAll('.level').forEach(item=>{const selected=item===button;item.classList.toggle('selected',selected);item.setAttribute('aria-pressed',String(selected));});}));
+      $('start').addEventListener('click',startGame);$('again').addEventListener('click',()=>show(home));$('answer-form').addEventListener('submit',submitAnswer);$('next').addEventListener('click',nextQuestion);
+    })();
+  </script>
+</body>
+</html>

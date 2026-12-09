@@ -1,0 +1,16 @@
+﻿{
+  "id": "./",
+  "name": "오늘, 한 장 — 나만의 기록장",
+  "short_name": "오늘, 한 장",
+  "description": "글과 사진으로 오늘을 차곡차곡 기록하는 나만의 스크랩북",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f4ef",
+  "theme_color": "#f7f4ef",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

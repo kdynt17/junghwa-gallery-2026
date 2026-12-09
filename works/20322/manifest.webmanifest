@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "포켓몬 카드 배틀",
+  "short_name": "카드 배틀",
+  "description": "포켓몬 카드를 모으고 에너지를 붙여 겨루는 턴제 카드 배틀 게임",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10152b",
+  "theme_color": "#10152b",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

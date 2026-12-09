@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "미스터리 타운 — 골목의 단서",
+  "short_name": "미스터리 타운",
+  "description": "넓은 3D 스타일 마을을 걸으며 주민과 CCTV를 조사하는 추리 게임",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101c24",
+  "theme_color": "#182b38",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

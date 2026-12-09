@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울 붕어빵 가게</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap');
+:root{--brown:#693c2d;--red:#d85f50;--cream:#fff4d6;--gold:#f5c35c;--green:#567b51}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;background:#e9f6fa;color:var(--brown);font-family:'Gowun Dodum',sans-serif;display:grid;place-items:center}
+button{font:inherit}.game{width:min(940px,100%);background:var(--cream);border:5px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 16px 40px #4b372526}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:#ffe18a;border-bottom:4px solid #e9b755}.logo{font:30px Jua;color:#a54737}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#fff9e9;border:2px solid #e6bd69;border-radius:99px;padding:7px 12px;font:17px Jua}.stat b{color:#b74b3c}
+.bar{height:10px;background:#f4ddb0}.bar span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#76bd68,#f5c35c,#e66c55);transition:width .15s}
+.content{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;padding:20px}.left{display:grid;gap:12px;align-content:start}.stall{height:280px;position:relative;overflow:hidden;border:5px solid #814a35;border-radius:18px;background:linear-gradient(#aee6f0 0 57%,#f5bd68 57%)}.awning{position:absolute;inset:0 0 auto;height:48px;background:repeating-linear-gradient(90deg,#e6675c 0 48px,#fff0bc 48px 96px);border-bottom:7px solid #914936}.sign{position:absolute;top:57px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff0ad;border:3px solid #9f5438;border-radius:10px;padding:6px 18px;font:22px Jua}.steam{position:absolute;top:102px;left:50%;transform:translateX(-50%);color:#fff;font-size:28px;letter-spacing:10px}.counter{position:absolute;left:7%;right:7%;bottom:27px;height:116px;border:8px solid #874d34;border-radius:14px;background:#b87446;box-shadow:0 8px #70412f}.griddle{position:absolute;inset:9px 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:7px;border:4px solid #77745d;border-radius:10px;background:#42483d}.slot{position:relative;display:grid;place-items:center;border:3px solid #706e59;border-radius:50%;background:#242a25;color:#fff;cursor:pointer;min-width:0}.slot.selected{border-color:#ffe477;box-shadow:0 0 0 3px #fff1a2}.fish{font-size:34px;filter:sepia(.45) saturate(1.4)}.slot small{position:absolute;bottom:2px;font-size:10px;color:#fff4c9}.slot.baking .fish{transform:rotate(-14deg)}.slot.burnt .fish{filter:grayscale(1) brightness(.55)}
+.message{min-height:36px;padding:7px 10px;text-align:center;border:2px dashed #e5b65e;border-radius:12px;background:#fff9e9;font:16px Jua}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.btn{border:2px solid #96553b;border-radius:12px;padding:10px 6px;background:#fff3c5;color:#603d2c;box-shadow:0 3px #985c3d;font:16px Jua;cursor:pointer}.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}.btn:active{transform:translateY(2px);box-shadow:0 1px #985c3d}.btn.primary{background:var(--red);color:#fff}.side{display:grid;gap:12px;align-content:start}.card{padding:15px;border:3px solid #e0ad58;border-radius:15px;background:#fff8e1;box-shadow:0 3px #e8cf9d}.card h2{margin:0 0 10px;font:21px Jua;color:#a34835}.customer{font:16px Jua;color:#6c5a45}.order{display:flex;align-items:center;gap:10px;padding:10px;margin-top:8px;border-radius:11px;background:#fff}.order .emoji{font-size:30px}.order b{font:18px Jua}.order small{display:block;color:#8d7760}.how{display:grid;gap:8px}.how div{padding:8px 9px;border-radius:10px;background:#fff;font-size:14px}.how b{display:inline-grid;place-items:center;width:23px;height:23px;margin-right:7px;border-radius:50%;background:#ffe293;font-family:Jua}.footer{text-align:center;padding:0 14px 14px;color:#a17a58;font:14px Jua}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:#422d29aa;z-index:5}.overlay.hidden{display:none}.modal{width:min(420px,100%);padding:28px 24px;text-align:center;border:6px solid #8a4e35;border-radius:22px;background:#fff2c4;box-shadow:0 8px #63382c}.hero{font-size:58px}.modal h1{margin:5px 0;font:34px Jua;color:#a34835}.modal p{line-height:1.7;color:#715943}.modal .btn{width:100%;margin-top:8px;padding:13px;font-size:20px}
+@media(max-width:700px){body{padding:7px}.game{border-width:3px;border-radius:18px}header{align-items:flex-start;flex-direction:column;padding:13px}.logo{font-size:26px}.stats{width:100%;justify-content:space-between}.stat{font-size:14px;padding:6px 8px}.content{grid-template-columns:1fr;padding:12px;gap:12px}.stall{height:255px}.counter{height:108px}.fish{font-size:30px}.side{grid-template-columns:1fr 1fr}.card{padding:11px}.card h2{font-size:18px}.how div{font-size:12px}.controls{grid-template-columns:repeat(2,1fr)}.btn{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="game">
+  <header><div class="logo">🐟 겨울 붕어빵 가게</div><div class="stats"><div class="stat">매출 <b id="money">0원</b></div><div class="stat">평판 <b id="rep">0</b></div><div class="stat">시간 <b><span id="time">60</span>초</b></div></div></header>
+  <div class="bar"><span id="timebar"></span></div>
+  <section class="content">
+    <div class="left">
+      <div class="stall"><div class="awning"></div><div class="sign">따끈따끈 붕어빵</div><div class="steam">〰 〰 〰</div><div class="counter"><div class="griddle" id="griddle"></div></div></div>
+      <div class="message" id="message" aria-live="polite">장사를 시작하고 주문에 맞춰 붕어빵을 만들어 보세요!</div>
+      <div class="controls" id="controls">
+        <button class="btn" data-action="dough">🥣 반죽 붓기</button><button class="btn" data-action="red">🫘 팥 넣기</button><button class="btn" data-action="custard">🍮 슈크림 넣기</button><button class="btn" data-action="bake">🔥 굽기</button><button class="btn" data-action="flip">🔄 뒤집기</button><button class="btn" data-action="remove">🥢 꺼내기</button><button class="btn primary" data-action="serve">📦 손님에게 주기</button>
+      </div>
+    </div>
+    <aside class="side">
+      <section class="card"><h2>📣 손님 주문</h2><div class="customer" id="customer">손님이 기다리고 있어요!</div><div id="order"></div></section>
+      <section class="card"><h2>🧑‍🍳 만드는 순서</h2><div class="how"><div><b>1</b>틀을 골라 반죽 붓기</div><div><b>2</b>주문 맛의 속 넣기</div><div><b>3</b>익으면 뒤집고 기다리기</div><div><b>4</b>꺼내서 손님에게 주기</div></div></section>
+    </aside>
+  </section>
+  <div class="footer">노릇노릇 맛있는 붕어빵을 만들어 보세요 🧡</div>
+</main>
+<div class="overlay" id="overlay"><div class="modal"><div class="hero">🐟🧇</div><h1 id="modalTitle">붕어빵 가게</h1><p id="modalText">주문을 확인하고 맛있는 붕어빵을 구워 보세요!<br>알맞게 익혀 손님에게 주면 매출과 평판이 올라가요.</p><button class="btn primary" id="start" type="button">장사 시작하기</button></div></div>
+<script>
+(()=>{
+  'use strict';
+  const byId=id=>document.getElementById(id);
+  const foods=[{name:'팥 붕어빵',emoji:'🐟',fill:'팥',price:500},{name:'슈크림 붕어빵',emoji:'🐠',fill:'슈크림',price:700}];
+  const state={fish:[],selected:0,active:false,time:60,money:0,rep:0,order:null,timer:null};
+  function say(text){byId('message').textContent=text}
+  function newOrder(){state.order=foods[Math.floor(Math.random()*foods.length)];byId('customer').textContent=['꼬마 손님','붕어빵 단골','추운 여행객'][Math.floor(Math.random()*3)]+'의 주문';byId('order').innerHTML='<div class="order"><span class="emoji">'+state.order.emoji+'</span><div><b>'+state.order.name+'</b><small>'+state.order.price+'원 · '+state.order.fill+' 넣기</small></div></div>'}
+  function draw(){const board=byId('griddle');board.replaceChildren();state.fish.forEach((fish,index)=>{const slot=document.createElement('button');slot.type='button';slot.className='slot '+(index===state.selected?'selected ':'')+(fish.state==='baking'?'baking ':'')+(fish.state==='burnt'?'burnt':'');slot.setAttribute('aria-label','틀 '+(index+1)+(index===state.selected?' 선택됨':''));slot.innerHTML='<span class="fish">'+(fish.type?fish.type.emoji:'🐟')+'</span><small>'+({empty:'빈 틀',dough:'반죽',filled:'속 넣음',baking:fish.flipped?'뒤집음':'굽는 중',ready:'완성!',burnt:'탔어요'}[fish.state]||'빈 틀')+'</small>';slot.addEventListener('click',()=>{state.selected=index;draw()});board.appendChild(slot)})}
+  function stats(){byId('money').textContent=state.money.toLocaleString()+'원';byId('rep').textContent=state.rep;byId('time').textContent=Math.max(0,Math.ceil(state.time));byId('timebar').style.width=Math.max(0,state.time/60*100)+'%'}
+  function finish(){state.active=false;clearInterval(state.timer);byId('modalTitle').textContent='오늘 장사 끝!';byId('modalText').innerHTML='매출 <b>'+state.money.toLocaleString()+'원</b> · 평판 ⭐ '+state.rep+'<br>다시 도전해서 더 많은 손님을 만나 보세요!';byId('start').textContent='다시 장사하기';byId('overlay').classList.remove('hidden')}
+  function tick(){if(!state.active)return;state.time=Math.max(0,state.time-.1);for(const fish of state.fish){if(fish.state==='baking'){fish.elapsed+=.1;const limit=fish.flipped?2.2:3.2;if(fish.elapsed>limit){fish.state='burnt';say('앗, 붕어빵이 탔어요! 선택해서 버리고 다시 만들어 보세요.')}}}stats();draw();if(state.time<=0)finish()}
+  function start(){clearInterval(state.timer);state.fish=Array.from({length:6},()=>({state:'empty',type:null,elapsed:0,flipped:false}));state.selected=0;state.time=60;state.money=0;state.rep=0;state.active=true;byId('start').textContent='장사 시작하기';byId('overlay').classList.add('hidden');newOrder();say('빈 틀을 고르고 반죽부터 시작해 보세요!');stats();draw();state.timer=setInterval(tick,100)}
+  function act(action){if(!state.active)return;const fish=state.fish[state.selected];if(action==='serve'){if(fish.state!=='ready'){say('먼저 붕어빵을 완성해 주세요!');return}if(fish.type.name===state.order.name){state.money+=fish.type.price;state.rep++;say('주문 성공! 손님이 맛있게 먹었어요 🧡')}else{state.money+=100;say('앗, 주문과 다른 맛이에요. 그래도 손님이 하나 샀어요!')}state.fish[state.selected]={state:'empty',type:null,elapsed:0,flipped:false};newOrder();stats();draw();return}
+    if(action==='dough'){if(fish.state!=='empty'){say('먼저 빈 틀을 선택해 주세요.');return}fish.state='dough';say('반죽을 부었어요. 주문에 맞는 속을 넣어 주세요.')}
+    else if(action==='red'||action==='custard'){if(fish.state!=='dough'){say('먼저 반죽을 부어 주세요.');return}fish.type=foods[action==='red'?0:1];fish.state='filled';say(fish.type.fill+'을 넣었어요! 이제 구워 주세요.')}
+    else if(action==='bake'){if(fish.state!=='filled'){say('속을 넣은 붕어빵을 선택해 주세요.');return}fish.state='baking';fish.elapsed=0;fish.flipped=false;say('굽는 중이에요. 노릇해지면 뒤집어 주세요!')}
+    else if(action==='flip'){if(fish.state!=='baking'||fish.flipped){say('뒤집을 붕어빵을 먼저 구워 주세요.');return}if(fish.elapsed<1.2){say('아직 덜 익었어요. 조금 더 기다려 주세요.');return}fish.flipped=true;fish.elapsed=0;say('잘 뒤집었어요! 반대쪽도 조금 더 구워 주세요.')}
+    else if(action==='remove'){if(fish.state==='burnt'){state.fish[state.selected]={state:'empty',type:null,elapsed:0,flipped:false};say('탄 붕어빵을 버렸어요. 다시 만들어 보세요.')}else if(fish.state==='baking'&&fish.flipped&&fish.elapsed>=.8){fish.state='ready';say('완성! 손님에게 건네 주세요.')}else{say('뒤집은 뒤 조금 더 익혀 주세요.')}}draw()}
+  byId('start').addEventListener('click',start);
+  byId('controls').addEventListener('click',event=>{const button=event.target.closest('button[data-action]');if(button)act(button.dataset.action)});
+  state.fish=Array.from({length:6},()=>({state:'empty',type:null,elapsed:0,flipped:false}));draw();stats();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7ed">
+  <meta name="description" content="쓰레기를 주워 지구의 온도를 낮추는 환경 보호 게임">
+  <title>지구의 쓰레기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="지구의 쓰레기 홈"><span aria-hidden="true">🌍</span> 지구의 쓰레기</a>
+      <p>쓰레기를 주워 지구를 지켜요!</p>
+    </header>
+
+    <section class="game-card" aria-label="지구의 쓰레기 게임">
+      <div class="hud" aria-live="polite">
+        <div class="hud-box"><span>점수</span><strong><b id="score">0</b><small>점</small></strong></div>
+        <div class="hud-box bin-hud"><span>쓰레기통</span><strong><b id="binCount">0</b><small>/ 5개</small></strong><div class="bin-meter"><i id="binMeter"></i></div></div>
+        <div class="hud-box temp-hud"><span>지구 온도</span><strong><b id="temperature">20.0</b><small>°C</small></strong><div class="temp-meter" aria-label="지구 온도계"><i id="tempMeter"></i></div><small class="temp-range">20.0°C → 19.0°C</small></div>
+      </div>
+
+      <div class="playfield" id="playfield" aria-label="게임 공간. 가까이 있는 쓰레기를 클릭해 주우세요.">
+        <div class="sun" aria-hidden="true">☀️</div>
+        <div class="cloud cloud-one" aria-hidden="true">☁️</div><div class="cloud cloud-two" aria-hidden="true">☁️</div>
+        <div class="hill hill-back" aria-hidden="true"></div><div class="hill hill-front" aria-hidden="true"></div>
+        <div class="earth" id="earth" aria-label="현재 지구 상태" role="img">🌍</div>
+        <div class="ground" aria-hidden="true"></div>
+        <div class="player" id="player" aria-label="플레이어"><span class="player-face">🙂</span><span class="player-body"></span><span class="player-legs"></span></div>
+        <div class="trash-area" id="trashArea" aria-label="바닥에 떨어진 쓰레기"></div>
+        <div class="toast" id="toast" role="status"></div>
+
+        <section class="overlay" id="startScreen" aria-labelledby="startTitle">
+          <div class="panel"><div class="hero-icon">🌎</div><p class="eyebrow">작은 실천으로 만드는 변화</p><h1 id="startTitle">지구의 쓰레기</h1>
+            <p>바닥의 쓰레기를 주워 쓰레기통을 채워요.<br>쓰레기통을 비울 때마다 10점을 얻고,<br>10점마다 온도가 0.2°C 내려가요.<br><small>50점에 도달하면 20°C에서 19°C가 돼요!</small></p>
+            <button class="primary" id="startBtn">게임 시작 <span>▶</span></button>
+            <div class="instructions"><span>⌨️ 방향키 또는 아래 버튼으로 이동</span><span>🖱️ 가까운 쓰레기를 클릭해 줍기</span><span>🗑️ 쓰레기통이 차면 비우기 버튼 누르기</span></div>
+          </div>
+        </section>
+        <section class="overlay hidden" id="successScreen" aria-labelledby="successTitle">
+          <div class="panel"><div class="hero-icon">🌱</div><p class="eyebrow">MISSION COMPLETE</p><h2 id="successTitle">지구를 지켰어요!</h2><p>지구 온도가 1°C 낮아졌어요.<br>작은 실천이 지구를 더 푸르게 만들어요!</p><div class="result-score"><b id="finalScore">50</b><span>점 · 19.0°C</span></div><button class="primary" id="againBtn">다시하기 <span>↻</span></button></div>
+        </section>
+      </div>
+
+      <div class="controls">
+        <button class="move-btn" id="leftBtn" aria-label="왼쪽 이동">←</button>
+        <p class="hint" id="hint">가까운 쓰레기를 클릭해 주우세요.</p>
+        <button class="move-btn" id="rightBtn" aria-label="오른쪽 이동">→</button>
+        <button class="empty-btn" id="emptyBtn" disabled>🗑️ 쓰레기통 비우기</button>
+      </div>
+    </section>
+    <footer>쓰레기통 5개를 채우면 10점! 50점에 도달하면 성공!</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

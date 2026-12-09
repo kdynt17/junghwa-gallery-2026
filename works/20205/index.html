@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="빗소리와 함께 공부하고, 집중한 시간을 기록하는 FocusMate 공부 타이머">
+  <title>FocusMate — 오늘의 집중</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">f</span><span>focus<span class="brand-light">mate</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="주요 메뉴">
+        <a class="nav-item active" href="#home"><span class="nav-icon">◷</span>집중 타이머</a>
+        <a class="nav-item" href="#insights"><span class="nav-icon">▥</span>집중 기록</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="streak-card"><span class="streak-icon">✦</span><div><small>오늘의 목표</small><strong id="sideGoal">2시간 집중하기</strong></div><span class="streak-arrow">↗</span></div>
+        <div class="profile"><div class="avatar">나</div><div><strong>나의 공부 공간</strong><small>천천히, 꾸준히</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar"><div><span class="breadcrumb">WORKSPACE</span><span class="crumb-slash">/</span><strong>집중 타이머</strong></div><div class="top-date"><span class="live-dot"></span><span id="todayDate"></span></div></header>
+      <section class="welcome-row"><div><p class="eyebrow">YOUR QUIET PLACE</p><h1>오늘도 한 걸음,<br><em>집중을 시작해볼까요?</em></h1><p class="welcome-copy">작은 집중이 모여 큰 변화를 만들어요.</p></div><div class="welcome-note"><span>✦</span><p>서두르지 않아도 괜찮아요.<br><strong>지금 이 순간에 집중해요.</strong></p></div></section>
+
+      <section class="dashboard-grid">
+        <article class="focus-card">
+          <div class="card-heading"><div><span class="section-kicker">FOCUS SESSION</span><h2>집중 타이머</h2></div><button class="icon-button" id="resetBtn" aria-label="타이머 초기화" title="초기화">↺</button></div>
+          <div class="timer-wrap"><div class="timer-ring" id="timerRing"><div class="ring-inner"><span class="timer-status" id="timerStatus">READY TO FOCUS</span><div class="timer-display" id="timerDisplay">00<span>:</span>00</div><span class="timer-caption" id="timerCaption">집중할 시간을 만들어보세요</span></div></div></div>
+          <div class="timer-actions"><button class="start-button" id="startBtn"><span class="play-icon">▶</span><span id="startLabel">집중 시작</span></button><button class="pause-button" id="pauseBtn" hidden>일시정지</button></div>
+          <div class="sound-alert" id="soundAlert" hidden><span>◖</span> 주변 소리가 커져 타이머를 잠시 멈췄어요.</div>
+          <div class="focus-meta"><span><i class="meta-dot"></i>오늘 집중 <strong id="todayFocus">0분</strong></span><span>목표 <strong id="goalSummary">120분</strong></span><span class="auto-pause-hint">큰 소리 감지 시 자동 일시정지</span></div>
+        </article>
+
+        <div class="right-column">
+          <article class="goal-card"><div class="card-heading compact"><div><span class="section-kicker">DAILY INTENTION</span><h2>오늘의 공부 목표</h2></div><span class="goal-spark">✳</span></div><div class="goal-edit"><label class="sr-only" for="goalInput">오늘 공부 목표 (분)</label><input id="goalInput" type="number" min="10" max="720" step="10" value="120"><span>분 집중하기</span><button id="saveGoal" aria-label="목표 저장">↵</button></div><div class="progress-label"><span>목표 달성</span><strong id="goalPercent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><p class="goal-foot"><span id="goalRemaining">목표까지 120분 남았어요</span><span class="goal-check">✓</span></p></article>
+
+          <article class="ambience-card"><div class="ambience-top"><div><span class="section-kicker">AMBIENCE</span><h2>나만의 집중 공간</h2></div><button class="sound-toggle" id="soundToggle" aria-pressed="false"><span class="sound-toggle-dot"></span><span id="soundToggleText">소리 끄기</span></button></div><p class="ambience-copy">원하는 분위기를 골라보세요.</p><div class="ambience-options"><button class="ambience-option selected" data-sound="rain"><span class="ambience-emoji">🌧️</span><span>빗소리</span><i>✓</i></button><button class="ambience-option" data-sound="fire"><span class="ambience-emoji">🔥</span><span>불멍</span><i>✓</i></button><button class="ambience-option" data-sound="quiet"><span class="ambience-emoji">☁️</span><span>고요</span><i>✓</i></button></div><div class="volume-row"><span>◖</span><input id="volumeSlider" type="range" min="0" max="100" value="35" aria-label="분위기 소리 크기"><span class="volume-value">35%</span></div><div class="ambience-foot"><span class="sound-wave"><i></i><i></i><i></i><i></i></span><span id="ambienceLabel">빗소리가 공간을 채우고 있어요</span></div></article>
+        </div>
+      </section>
+
+      <section class="bottom-grid" id="insights"><article class="stats-card"><div class="stats-title"><div><span class="section-kicker">YOUR PROGRESS</span><h2>오늘의 집중 기록</h2></div><span class="today-chip">오늘</span></div><div class="stats-main"><div><strong id="statsTime">0<span>분</span></strong><small>누적 집중 시간</small></div><div class="stats-divider"></div><div><strong id="sessionCount">0<span>회</span></strong><small>완료한 세션</small></div></div><div class="week-chart" aria-label="요일별 집중 시간"><div class="chart-day"><div class="bar-track"><i style="height:26%"></i></div><span>월</span></div><div class="chart-day"><div class="bar-track"><i style="height:46%"></i></div><span>화</span></div><div class="chart-day"><div class="bar-track"><i style="height:34%"></i></div><span>수</span></div><div class="chart-day"><div class="bar-track"><i style="height:62%"></i></div><span>목</span></div><div class="chart-day"><div class="bar-track"><i style="height:44%"></i></div><span>금</span></div><div class="chart-day"><div class="bar-track"><i style="height:18%"></i></div><span>토</span></div><div class="chart-day today"><div class="bar-track"><i id="todayBar" style="height:8%"></i></div><span>일</span></div></div></article>
+        <article class="reward-card"><div class="reward-decoration">✳</div><span class="section-kicker">A LITTLE REWARD</span><h2>집중이 쌓이고 있어요!</h2><p>목표를 향해 나아가는 중이에요.<br>오늘의 나에게 작은 칭찬을 건네보세요.</p><div class="reward-progress"><span>오늘의 집중 씨앗</span><span><strong id="rewardPoints">0</strong> / 120분</span></div><div class="seed-track"><i id="seedFill"></i><span>✿</span></div><div class="reward-message" id="rewardMessage">집중을 시작하면 씨앗이 자라요 <span>♡</span></div></article></section>
+      <section class="premium-banner" aria-label="프리미엄 혜택"><div class="premium-art"><span class="premium-orbit"></span><span class="premium-star">✦</span><span class="premium-book">✧</span></div><div class="premium-copy"><span class="premium-label">FOCUSMATE PREMIUM <span>✦</span></span><h2>공부의 다음 단계,<br><em>AI와 함께 준비해요.</em></h2><p>나에게 맞는 공부 루틴부터 헷갈리는 공식까지,<br class="desktop-only"> 공부할 때 필요한 도움을 한곳에서 만나보세요.</p><button class="premium-button" id="premiumOpen">프리미엄 혜택 보기 <span>↗</span></button></div><div class="premium-points"><div><span class="premium-point-icon">✳</span><div><strong>AI 공부 루틴</strong><small>나에게 맞는 공부 계획 제안</small></div></div><div><span class="premium-point-icon">ƒ</span><div><strong>공식 도우미</strong><small>공부 중 필요한 공식 안내</small></div></div></div></section>
+      <footer><span class="footer-brand">focusmate</span><span>나만의 속도로, 꾸준히.</span><span>오늘의 집중을 응원해요 <b>♥</b></span></footer>
+    </main>
+  </div>
+  <dialog class="premium-dialog" id="premiumDialog" aria-labelledby="premiumDialogTitle"><form method="dialog" class="dialog-card"><button class="dialog-close" aria-label="닫기">×</button><span class="premium-label">FOCUSMATE PREMIUM <span>✦</span></span><h2 id="premiumDialogTitle">공부를 더 잘 이어가도록<br>AI가 도와드려요.</h2><p>프리미엄에서 만날 수 있는 공부 도움 기능을 준비했어요.</p><div class="dialog-benefit"><span>✳</span><div><strong>AI 공부 루틴</strong><small>공부 목표에 맞는 루틴을 제안해요.</small></div></div><div class="dialog-benefit"><span>ƒ</span><div><strong>공식 도우미</strong><small>공부하다 궁금한 공식 내용을 안내해요.</small></div></div><button class="dialog-done">확인</button><small class="dialog-note">프리미엄 기능은 소개용 화면입니다.</small></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

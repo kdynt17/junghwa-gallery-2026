@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>차곡 — 학생 일정 플래너</title>
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✓</span>planner</div>
+      <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" id="bellBtn" aria-label="알림 보기">🔔<i class="dot" id="bellDot"></i></button><button class="primary" id="addBtn">＋ 일정 추가</button></div>
+    </header>
+    <div class="bell-panel" id="bellPanel"><h3>다가오는 일정</h3><p class="soon">앞으로 7일 안에 마감되는 일정이에요.</p><div id="bellList"></div><div class="notif-toggle"><span id="notifStatus">브라우저 알림이 꺼져 있어요</span><button id="notifBtn">알림 켜기</button></div></div>
+    <div class="layout">
+      <section class="card calendar-card">
+        <div class="section-head"><div class="month-title" id="monthTitle"></div><div class="month-nav"><button class="nav-btn" id="prevMonth" aria-label="이전 달">‹</button><button class="nav-btn" id="nextMonth" aria-label="다음 달">›</button></div></div>
+        <div class="weekdays"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+        <div class="days" id="calendar"></div>
+        <div class="calendar-foot"><span class="legend"><i></i>일정이 있는 날</span><span>날짜를 눌러 일정 확인</span></div>
+      </section>
+      <aside class="side">
+        <section class="card welcome"><small id="welcomeDate"></small><h2>차근차근 준비하면<br>괜찮아요 ✨</h2><p id="welcomeText">오늘 할 일을 확인해 볼까요?</p></section>
+        <section class="card priority-card"><div class="card-title"><h3>오늘의 우선순위</h3><span class="tiny-count" id="taskCount"></span></div><p class="subtle">마감일이 빠른 순, 같은 날짜는 중요도 점수가 높은 순이에요.</p><div class="task-list" id="taskList"></div></section>
+        <section class="card selected-card"><div class="card-title"><h3 id="selectedTitle">선택한 날짜</h3><span class="tiny-count" id="selectedCount">0개</span></div><div class="selected-events" id="selectedEvents"></div></section>
+      </aside>
+    </div>
+  </main>
+  <div class="overlay" id="overlay"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">새 일정</h2><button class="close" id="closeModal" aria-label="닫기">×</button></div><form id="eventForm"><input type="hidden" id="editId"><label class="field"><span>일정 이름</span><input id="eventName" maxlength="80" placeholder="예: 과학 수행평가" required></label><label class="field"><span>마감 날짜</span><input id="eventDate" type="date" required></label><label class="field"><span>중요도 <small>(같은 날짜 일정의 순서를 정해요)</small></span><select id="eventImportance" required><option value="" selected disabled>중요도를 선택해 주세요</option><option value="1">1점 · 낮음</option><option value="2">2점</option><option value="3">3점 · 보통</option><option value="4">4점</option><option value="5">5점 · 높음</option></select></label><label class="field"><span>메모 (선택)</span><textarea id="eventNote" maxlength="240" placeholder="준비할 내용이나 참고할 점"></textarea></label><div class="form-actions"><button type="button" class="delete-btn" id="deleteEvent" style="display:none">삭제</button><button type="button" class="secondary" id="cancelModal">취소</button><button class="primary" type="submit">저장하기</button></div></form></section></div>
+  <div class="overlay" id="feedbackOverlay"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle"><div class="modal-head"><h2 id="feedbackTitle">과제 만족도</h2><button class="close" id="closeFeedback" aria-label="닫기">×</button></div><form id="feedbackForm"><p class="subtle" id="feedbackTask"></p><input type="hidden" id="feedbackId"><div class="field"><span>이번 과제는 얼마나 만족스러웠나요?</span><div class="feedback-score"><label><input type="radio" name="rating" value="1"><span>1</span></label><label><input type="radio" name="rating" value="2"><span>2</span></label><label><input type="radio" name="rating" value="3"><span>3</span></label><label><input type="radio" name="rating" value="4"><span>4</span></label><label><input type="radio" name="rating" value="5"><span>5</span></label></div><p class="feedback-hint">1점은 아쉬워요, 5점은 만족스러워요</p></div><label class="field"><span>한 줄 메모 (선택)</span><textarea id="feedbackNote" maxlength="240" placeholder="다음에는 이렇게 해보고 싶어요"></textarea></label><div class="form-actions"><button type="button" class="secondary" id="cancelFeedback">취소</button><button class="primary" type="submit">저장하기</button></div></form></section></div>
+  <div class="toast" id="toast"></div>
+  
+</body>
+</html>

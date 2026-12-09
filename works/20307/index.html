@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <title>급식 줄 순서 알리미</title>
+  <style>
+    :root{color-scheme:light;--ink:#172c49;--muted:#71819a;--blue:#3c70e8;--blue-dark:#2854c6;--line:#e5ebf5;--paper:#fff;--bg:#f3f7ff;--green:#15835e;--green-bg:#e8f8f1;--amber:#a86908;--amber-bg:#fff4da;--shadow:0 16px 45px #253e6d12}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#e5edff 0,transparent 38%),var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,select{font:inherit}button{cursor:pointer}.shell{max-width:1000px;margin:auto;padding:30px 22px 24px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#e5edff;font-size:24px}.brand h1{font-size:20px;letter-spacing:-.6px;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.mode-btn{border:1px solid var(--line);background:#fff;color:#4b5e79;padding:10px 15px;border-radius:12px;font-weight:700;box-shadow:0 3px 10px #253e6d08}.mode-btn:hover,.secondary:hover{border-color:#b8c8eb;background:#f9fbff}.hero{position:relative;border-radius:26px;padding:30px 34px;background:linear-gradient(130deg,#345fcc,#5688ef);color:#fff;box-shadow:0 18px 45px #315cc532;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;right:-38px;top:-140px;box-shadow:0 0 0 26px #ffffff0c,0 0 0 54px #ffffff09}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1px;opacity:.8}.hero h2{font-size:clamp(22px,4vw,32px);margin:10px 0 5px;letter-spacing:-1px}.hero-copy{font-size:14px;margin:0;opacity:.82}.now-card{position:relative;z-index:1;margin-top:24px;background:#fff;color:var(--ink);padding:19px 22px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 25px #173b9022}.now-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:700}.live-dot{width:8px;height:8px;background:#22ba7e;border-radius:50%;box-shadow:0 0 0 4px #22ba7e20}.now-class{font-size:clamp(27px,5vw,40px);font-weight:850;letter-spacing:-1px;margin-top:6px}.now-class.empty{font-size:24px;color:#7c899b}.now-side{max-width:210px;text-align:right;color:var(--muted);font-size:13px;line-height:1.55}.now-side strong{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}.next-banner{margin-top:16px;padding:15px 18px;background:var(--amber-bg);border:1px solid #f4e4be;border-radius:15px;display:flex;align-items:center;gap:13px;color:#7b510c}.next-icon{width:36px;height:36px;flex:none;border-radius:12px;background:#ffe8b6;display:grid;place-items:center;font-size:18px}.next-banner b{display:block;font-size:14px}.next-banner span{font-size:12px;display:block;margin-top:3px;color:#936c2e}.section-head{display:flex;align-items:end;justify-content:space-between;margin:26px 2px 12px}.section-head h3{font-size:16px;margin:0;letter-spacing:-.3px}.section-head p{font-size:12px;color:var(--muted);margin:0}.queue{background:var(--paper);border:1px solid #e8edf6;border-radius:19px;box-shadow:var(--shadow);overflow:hidden}.queue-row{display:flex;align-items:center;gap:13px;padding:14px 18px;border-bottom:1px solid #edf1f7}.queue-row:last-child{border-bottom:0}.queue-number{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:10px;background:#f1f4f9;color:#7b899c;font-size:12px;font-weight:800}.queue-class{font-size:15px;font-weight:750}.queue-status{margin-left:auto;font-size:11px;color:#78869a;background:#f4f6fa;padding:6px 9px;border-radius:99px}.queue-row.is-next .queue-number{background:#fff0ce;color:#ab720f}.queue-row.is-next .queue-status{background:#fff3d9;color:#9b680f}.queue-empty{padding:34px 18px;text-align:center;color:var(--muted);font-size:14px}.bottom-info{margin-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#8a97a9;font-size:11px}.bottom-info strong{color:#667791}.stale-notice{margin-top:10px;padding:11px 14px;border:1px solid #f2d5a5;border-radius:12px;background:#fff6e6;color:#8b5e17;font-size:12px;line-height:1.5}.stale-notice[hidden]{display:none}.admin{margin-top:24px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.admin[hidden]{display:none}.admin-title{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:15px}.admin-title h3{margin:0;font-size:17px}.admin-title p{margin:5px 0 0;font-size:12px;color:var(--muted)}.admin-badge{font-size:11px;color:#315ecb;background:#edf2ff;border-radius:99px;padding:6px 9px;font-weight:800}.controls{display:flex;align-items:end;gap:9px;flex-wrap:wrap;padding:14px;background:#f7f9fd;border-radius:14px}.field{display:grid;gap:5px}.field label{font-size:11px;color:#64738a;font-weight:700}.field select{height:40px;min-width:90px;border:1px solid #dce4f0;border-radius:10px;background:white;color:var(--ink);padding:0 11px}.btn{height:40px;border:0;border-radius:10px;padding:0 14px;font-size:12px;font-weight:800}.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue-dark)}.secondary{background:#fff;border:1px solid var(--line);color:#52637d}.warning{background:#fff5e4;border:1px solid #f1e0bd;color:#956313}.admin-list{margin-top:12px}.admin-row{display:flex;align-items:center;gap:10px;padding:10px 3px;border-bottom:1px solid #eef1f6}.admin-row:last-child{border:0}.admin-row .queue-number{width:26px;height:26px}.admin-row-name{font-weight:700;font-size:13px}.admin-row small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:2px}.row-actions{margin-left:auto;display:flex;gap:5px}.icon-btn{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:white;color:#5b6d85;font-size:14px}.icon-btn:hover:not(:disabled){background:#f1f5ff;border-color:#cbd7f2}.icon-btn:disabled{opacity:.38;cursor:not-allowed}.empty-admin{padding:15px;text-align:center;color:var(--muted);font-size:13px}.notice{font-size:11px;color:var(--muted);line-height:1.55;margin:12px 2px 0}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,15px);background:#18314c;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:0 8px 24px #14274330;opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .auth-backdrop{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:18px;background:#13233f88;backdrop-filter:blur(4px)}.auth-backdrop[hidden]{display:none}.auth-card{width:min(100%,380px);padding:24px;border-radius:20px;background:#fff;box-shadow:0 22px 70px #0b173844}.auth-card h2{margin:0 0 7px;font-size:20px}.auth-card p{margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.5}.auth-card label{display:block;margin-bottom:6px;font-size:12px;font-weight:750}.auth-card input{width:100%;height:44px;border:1px solid #dce4f0;border-radius:11px;padding:0 12px;font-size:18px;letter-spacing:4px;outline:none}.auth-card input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3c70e81a}.auth-error{min-height:19px;margin:7px 0 11px;color:#ba3e3e;font-size:12px}.auth-actions{display:flex;justify-content:flex-end;gap:8px}.auth-actions button{height:40px;padding:0 15px;border-radius:10px;font-weight:750}.auth-cancel{border:1px solid var(--line);background:white;color:#52637d}.auth-submit{border:0;background:var(--blue);color:white}
+    @media(max-width:600px){.shell{padding:20px 14px}.topbar{margin-bottom:18px}.brand-icon{width:40px;height:40px}.brand h1{font-size:17px}.mode-btn{padding:9px 11px;font-size:12px}.hero{padding:24px 18px;border-radius:22px}.now-card{padding:16px;align-items:flex-start}.now-side{max-width:130px;font-size:11px}.now-side strong{font-size:14px}.section-head p{max-width:130px;text-align:right;line-height:1.4}.admin{padding:17px}.controls{gap:8px}.field select{min-width:84px}.controls .btn{flex:1}.bottom-info{line-height:1.5}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon" aria-hidden="true">🍽️</div><div><h1>급식 줄 순서 알리미</h1><p>우리 반은 언제 내려가면 좋을까요?</p></div></div>
+      <button class="mode-btn" id="adminToggle" type="button" aria-expanded="false" aria-controls="adminPanel">관리자 화면 열기</button>
+    </header>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="eyebrow">TODAY · LUNCH LINE</div>
+      <h2 id="heroTitle">급식 줄 상황을 확인해 보세요</h2>
+      <p class="hero-copy">현재 줄의 맨 앞 반과 다음 순서를 알려드려요.</p>
+      <div class="now-card">
+        <div><div class="now-label"><span class="live-dot"></span>현재 맨 앞에 서 있는 반</div><div class="now-class" id="currentClass">순서가 아직 없어요</div></div>
+        <div class="now-side" id="currentHint">관리자가 급식 순서를 등록하면 이곳에 표시됩니다.</div>
+      </div>
+    </section>
+
+    <div class="next-banner" id="nextBanner" hidden>
+      <div class="next-icon" aria-hidden="true">🔔</div>
+      <div><b id="nextTitle">다음 순서 안내</b><span>다음 순서인 반은 미리 급식실로 이동할 준비를 해 주세요.</span></div>
+    </div>
+
+    <div class="section-head"><h3>뒤에서 기다리는 반</h3><p id="queueCount">대기 중인 반 0개</p></div>
+    <section class="queue" id="studentQueue" aria-label="급식 대기 순서"></section>
+    <div class="bottom-info"><span>ℹ️ 순서는 급식지도 선생님이 업데이트합니다.</span><span>마지막 업데이트 <strong id="updatedAt">아직 업데이트되지 않았어요</strong></span></div>
+    <div class="stale-notice" id="staleNotice" role="status" hidden>마지막 정보 갱신 후 10분이 지났어요. 최신 정보가 아닐 수 있으니 선생님께 현재 순서를 확인해 주세요.</div>
+
+    <section class="admin" id="adminPanel" hidden aria-labelledby="adminTitle">
+      <div class="admin-title"><div><h3 id="adminTitle">급식 순서 관리</h3><p>반을 추가하고 순서를 바꾸거나, 급식이 끝난 반을 넘기세요.</p></div><span class="admin-badge">관리자</span></div>
+      <div class="controls">
+        <div class="field"><label for="gradeSelect">학년</label><select id="gradeSelect"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select></div>
+        <div class="field"><label for="classSelect">반</label><select id="classSelect"></select></div>
+        <button class="btn primary" id="addEnd" type="button">맨 뒤에 추가</button>
+        <button class="btn secondary" id="addNext" type="button">다음 순서로 추가</button>
+        <button class="btn warning" id="advance" type="button">현재 반 급식 완료</button>
+        <button class="btn secondary" id="resetOrder" type="button">순서 초기화 · 3학년 6반부터</button>
+      </div>
+      <div class="admin-list" id="adminList" aria-label="관리자 급식 순서"></div>
+      <p class="notice">※ 이 시연용 웹앱은 순서 데이터를 현재 브라우저에 저장합니다. 같은 기기의 브라우저에서 다시 열면 저장한 순서가 유지됩니다.</p>
+    </section>
+    <footer class="bottom-info" style="justify-content:center;margin-top:26px">급식실에서는 선생님의 안내를 따라 주세요.</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="auth-backdrop" id="authDialog" hidden>
+    <form class="auth-card" id="authForm" aria-labelledby="authTitle">
+      <h2 id="authTitle">관리자 비밀번호</h2>
+      <p>관리자 화면을 열려면 비밀번호를 입력해 주세요.</p>
+      <label for="authPassword">비밀번호</label>
+      <input id="authPassword" type="password" inputmode="numeric" autocomplete="off" required>
+      <div class="auth-error" id="authError" role="alert"></div>
+      <div class="auth-actions"><button class="auth-cancel" id="authCancel" type="button">취소</button><button class="auth-submit" type="submit">확인</button></div>
+    </form>
+  </div>
+  <script>
+    (()=>{
+      const KEY='lunch-line-order-v2';
+      const defaults=[
+        ...Array.from({length:6},(_,i)=>({grade:3,room:6-i})),
+        ...Array.from({length:6},(_,i)=>({grade:2,room:6-i})),
+        ...Array.from({length:5},(_,i)=>({grade:1,room:5-i}))
+      ];
+      const $=id=>document.getElementById(id);
+      const els={current:$('currentClass'),hint:$('currentHint'),banner:$('nextBanner'),next:$('nextTitle'),queue:$('studentQueue'),count:$('queueCount'),updated:$('updatedAt'),toggle:$('adminToggle'),panel:$('adminPanel'),grade:$('gradeSelect'),room:$('classSelect'),addEnd:$('addEnd'),addNext:$('addNext'),advance:$('advance'),resetOrder:$('resetOrder'),adminList:$('adminList'),toast:$('toast'),authDialog:$('authDialog'),authForm:$('authForm'),authPassword:$('authPassword'),authError:$('authError')};
+      const PASSWORD='0000', STALE_AFTER=10*60*1000;
+      let state=load(); let toastTimer;
+      function load(){try{const parsed=JSON.parse(localStorage.getItem(KEY));if(parsed&&Array.isArray(parsed.order))return{order:parsed.order.filter(validClass),updatedAt:typeof parsed.updatedAt==='string'?parsed.updatedAt:''}}catch{}return{order:defaults.map(c=>({...c})),updatedAt:''}}
+      function validClass(c){return c&&Number.isInteger(c.grade)&&c.grade>=1&&c.grade<=3&&Number.isInteger(c.room)&&c.room>=1&&c.room<=(c.grade===1?5:6)}
+      function save(){state.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}render()}
+      function label(c){return `${c.grade}학년 ${c.room}반`}
+      function key(c){return `${c.grade}-${c.room}`}
+      function showToast(message){els.toast.textContent=message;els.toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>els.toast.classList.remove('show'),2200)}
+      function refreshStaleNotice(){const last=Date.parse(state.updatedAt);$('staleNotice').hidden=!state.updatedAt||Number.isNaN(last)||Date.now()-last<=STALE_AFTER}
+      function updateRoomOptions(){const grade=Number(els.grade.value),max=grade===1?5:6;els.room.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1}반</option>`).join('')}
+      function render(){
+        const order=state.order, current=order[0], next=order[1];
+        if(current){els.current.classList.remove('empty');els.current.textContent=label(current);els.hint.innerHTML=next?`다음 순서는 <strong>${label(next)}</strong>이에요.`:'현재 줄의 마지막 반이에요.'}
+        else{els.current.classList.add('empty');els.current.textContent='순서가 아직 없어요';els.hint.textContent='관리자가 급식 순서를 등록하면 이곳에 표시됩니다.'}
+        els.banner.hidden=!next;if(next)els.next.textContent=`다음 순서: ${label(next)}`;
+        const waiting=order.slice(1), visibleWaiting=waiting.slice(0,3);
+        els.count.textContent=waiting.length>3?`대기 중 ${waiting.length}개 · 앞의 3개 표시`:`대기 중인 반 ${waiting.length}개`;
+        els.queue.innerHTML=visibleWaiting.length?visibleWaiting.map((c,i)=>`<div class="queue-row ${i===0?'is-next':''}"><span class="queue-number">${i+1}</span><span class="queue-class">${label(c)}</span><span class="queue-status">${i===0?'다음 순서':'대기 중'}</span></div>`).join(''):`<div class="queue-empty">${current?'뒤에서 기다리는 반이 없어요.':'관리자가 순서를 등록하면 여기에 표시됩니다.'}</div>`;
+        els.updated.textContent=state.updatedAt?new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(state.updatedAt)):'아직 업데이트되지 않았어요';
+        els.adminList.innerHTML=order.length?order.map((c,i)=>`<div class="admin-row"><span class="queue-number">${i===0?'지금':i}</span><div class="admin-row-name">${label(c)}<small>${i===0?'현재 급식 중':i===1?'다음 순서':'대기 중'}</small></div><div class="row-actions"><button class="icon-btn" type="button" data-action="up" data-index="${i}" aria-label="${label(c)} 위로 이동" ${i===0?'disabled':''}>↑</button><button class="icon-btn" type="button" data-action="down" data-index="${i}" aria-label="${label(c)} 아래로 이동" ${i===order.length-1?'disabled':''}>↓</button><button class="icon-btn" type="button" data-action="remove" data-index="${i}" aria-label="${label(c)} 순서에서 삭제">×</button></div></div>`).join(''):`<div class="empty-admin">등록된 반이 없습니다. 위에서 반을 추가해 주세요.</div>`;
+        els.advance.disabled=!current;
+        refreshStaleNotice();
+      }
+      function addClass(position){const c={grade:Number(els.grade.value),room:Number(els.room.value)};if(state.order.some(item=>key(item)===key(c))){showToast(`${label(c)}은(는) 이미 순서에 있어요.`);return}if(position==='next'&&state.order.length)state.order.splice(1,0,c);else state.order.push(c);save();showToast(`${label(c)}을(를) 순서에 추가했어요.`)}
+      els.grade.addEventListener('change',updateRoomOptions);els.addEnd.addEventListener('click',()=>addClass('end'));els.addNext.addEventListener('click',()=>addClass('next'));
+      els.advance.addEventListener('click',()=>{if(!state.order.length)return;const finished=state.order.shift();save();showToast(`${label(finished)} 급식을 완료 처리했어요.`)});
+      els.resetOrder.addEventListener('click',()=>{state.order=defaults.map(c=>({...c}));save();showToast('3학년 6반부터 초기 순서로 되돌렸어요.')});
+      els.adminList.addEventListener('click',event=>{const button=event.target.closest('button[data-action]');if(!button)return;const i=Number(button.dataset.index),action=button.dataset.action;if(action==='remove'){const removed=state.order.splice(i,1)[0];save();showToast(`${label(removed)}을(를) 순서에서 삭제했어요.`)}else{const target=action==='up'?i-1:i+1;if(target<0||target>=state.order.length)return;[state.order[i],state.order[target]]=[state.order[target],state.order[i]];save();showToast('급식 순서를 바꿨어요.')}});
+      function closeAuth(){els.authDialog.hidden=true;els.authForm.reset();els.authError.textContent=''}
+      els.toggle.addEventListener('click',()=>{const open=els.panel.hidden;if(open){els.authDialog.hidden=false;els.authPassword.focus();return}els.panel.hidden=true;els.toggle.setAttribute('aria-expanded','false');els.toggle.textContent='관리자 화면 열기'});
+      els.authForm.addEventListener('submit',event=>{event.preventDefault();if(els.authPassword.value!==PASSWORD){els.authError.textContent='비밀번호가 맞지 않아요. 다시 입력해 주세요.';els.authPassword.select();return}closeAuth();els.panel.hidden=false;els.toggle.setAttribute('aria-expanded','true');els.toggle.textContent='관리자 화면 닫기';els.panel.scrollIntoView({behavior:'smooth',block:'start'})});
+      $('authCancel').addEventListener('click',closeAuth);
+      els.authDialog.addEventListener('click',event=>{if(event.target===els.authDialog)closeAuth()});
+      window.addEventListener('storage',event=>{if(event.key===KEY){state=load();render()}});
+      setInterval(refreshStaleNotice,30000);
+      updateRoomOptions();render();
+    })();
+  </script>
+</body>
+</html>

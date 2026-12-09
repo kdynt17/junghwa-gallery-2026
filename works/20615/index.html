@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111b">
+  <title>미궁의 군주 · 플레이어 테스트</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">♜</div>
+      <div class="brand-copy">
+        <p class="eyebrow">100F · ABYSSAL TOWER</p>
+        <h1>미궁의 군주</h1>
+      </div>
+      <div class="top-status"><span class="status-dot"></span><span id="load-status">플레이어 시스템 준비 중</span></div>
+    </header>
+
+    <section class="game-layout" aria-label="플레이어 시스템 테스트">
+      <div class="stage-frame">
+        <div class="stage-heading">
+          <span class="floor-kicker">PLAYER TEST ROOM</span>
+          <span class="stage-tag"><i></i> DEVELOPMENT BUILD</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="game" width="1280" height="720" aria-label="미궁의 군주 플레이어 테스트 장면"></canvas>
+          <div id="loading-cover" class="loading-cover">
+            <div class="loader"></div>
+            <p>기획서 능력치 데이터를 불러오는 중…</p>
+          </div>
+          <div id="death-overlay" class="death-overlay is-hidden">
+            <div class="death-card"><span class="death-symbol">✦</span><h2>쓰러졌습니다</h2><p>R 키 또는 다시 시작으로 테스트를 초기화하세요.</p><button id="death-restart" class="button button-primary">다시 시작</button></div>
+          </div>
+          <div class="canvas-caption"><span>탑 내부 · 테스트 구역</span><span class="coords" id="coordinates">X 0 · Y 0</span></div>
+        </div>
+        <div class="stage-footer">
+          <span><b class="keycap">WASD</b> / <b class="keycap">↑ ↓ ← →</b> 이동</span>
+          <span><b class="keycap">SPACE</b> 기본 공격</span>
+          <span><b class="keycap">H</b> 피격 테스트</span>
+          <span><b class="keycap">R</b> 다시 시작</span>
+        </div>
+      </div>
+
+      <aside class="control-panel">
+        <section class="panel-section hero-section">
+          <div class="section-label"><span>PLAYER STATUS</span><span class="live-pill"><i></i> LIVE</span></div>
+          <div class="hero-name-row"><div><h2>도전자</h2><p id="state-label">대기</p></div><div class="level-badge">TEST</div></div>
+          <label class="bar-label" for="hp-bar"><span>HP</span><strong id="hp-text">— / —</strong></label>
+          <div class="meter hp-meter"><div id="hp-bar" class="meter-fill"></div></div>
+          <div class="stat-row"><div class="stat-chip"><span>공격력</span><strong id="attack-text">—</strong></div><div class="stat-chip"><span>진행 층</span><strong id="floor-text">1F</strong></div></div>
+        </section>
+
+        <section class="panel-section setup-section">
+          <div class="section-label"><span>TEST CONFIG</span><span class="tiny-mark">01</span></div>
+          <label class="field-label" for="floor-input">능력치 구간 테스트</label>
+          <div class="field-combo"><input id="floor-input" type="number" min="1" max="100" value="1" inputmode="numeric"><span>층</span><button id="apply-floor" class="icon-button" type="button" aria-label="층 적용">↵</button></div>
+          <label class="field-label" for="job-select">테스트 직업 <small>공격 간격 확인용</small></label>
+          <select id="job-select"></select>
+          <div class="attack-stat"><span>기본 공격 간격</span><strong id="interval-text">—</strong></div>
+          <div class="cooldown-track"><div id="cooldown-fill"></div></div>
+        </section>
+
+        <section class="panel-section target-section">
+          <div class="section-label"><span>TRAINING TARGET</span><span class="target-icon">◇</span></div>
+          <div class="target-name-row"><div class="target-glyph">✧</div><div><h3>훈련 표적</h3><p>테스트 전용 · AI 없음</p></div></div>
+          <label class="bar-label"><span>표적 내구도</span><strong id="target-hp-text">— / —</strong></label>
+          <div class="meter target-meter"><div id="target-hp-bar" class="meter-fill"></div></div>
+          <p class="hint-text" id="target-hint">방향을 맞춰 기본 공격을 시험해 보세요.</p>
+        </section>
+
+        <section class="panel-section actions-section">
+          <button id="attack-button" class="button button-primary" type="button"><span class="button-icon">⚔</span><span>기본 공격<small>SPACE</small></span></button>
+          <div class="button-row"><button id="damage-button" class="button button-secondary" type="button">피격 테스트 <small>H</small></button><button id="restart-button" class="button button-quiet" type="button" aria-label="테스트 다시 시작">↻</button></div>
+        </section>
+        <div class="panel-note"><span>ⓘ</span><p>이 화면은 플레이어 시스템 검증용입니다. 이동 속도와 공격 범위는 임시 테스트 값입니다.</p></div>
+      </aside>
+    </section>
+
+    <footer class="app-footer"><span>미궁의 군주 <i>·</i> 플레이어 시스템 프로토타입</span><span>Godot 설계 데이터를 읽는 웹 테스트 앱</span></footer>
+  </main>
+</body>
+</html>

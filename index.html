@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중화중학교 2학년 웹 프로젝트 전시관</title>
+<meta name="description" content="2026학년도 중화중학교 2학년 학생들이 기획서를 쓰고 직접 만든 웹 작품을 반별, 번호순으로 모은 온라인 전시관입니다.">
+<meta property="og:title" content="중화중학교 2학년 웹 프로젝트 전시관">
+<meta property="og:description" content="2026학년도 중화중학교 2학년 학생들이 기획서를 쓰고 직접 만든 웹 작품을 반별, 번호순으로 모은 온라인 전시관입니다.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#f4f9ff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#hall">작품 목록으로 건너뛰기</a>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="맨 위로">
+    <span class="seal" aria-hidden="true">중</span>
+    <span class="brand-t"><b>중화중학교</b><span>2학년 웹 프로젝트 전시관</span></span>
+  </a>
+  <nav class="top-cls" aria-label="반 바로가기"></nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="tapes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-copy">
+      <p class="hero-school"><span class="seal sm" aria-hidden="true">중</span>2026학년도 중화중학교 2학년</p>
+      <h1 id="hero-h">
+        <span class="ln">우리가 기획하고</span>
+        <span class="ln">직접 코딩한</span>
+        <span class="ln big"><span class="count" data-total>0</span>개의 웹</span>
+      </h1>
+      <p class="hero-note">1반부터 6반까지, 기획서 한 장에서 시작했어요</p>
+      <div class="hero-act">
+        <a class="btn" href="#hall">작품 보러 가기</a>
+        <button class="btn ghost" type="button" data-random>아무 작품이나 열기</button>
+      </div>
+    </div>
+    <div class="wall" aria-hidden="true">
+      <div class="wall-in"><div class="col"></div><div class="col"></div><div class="col"></div></div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">스크롤</div>
+  </section>
+
+  <section class="story" aria-labelledby="story-h">
+    <div class="story-pin">
+      <div class="story-text">
+        <h2 id="story-h">작품은 이렇게 만들어졌어요</h2>
+        <ol class="steps">
+          <li data-step="0"><b>기획서 쓰기</b><span>누가 쓸지, 왜 필요한지, 다른 앱과 무엇이 다른지 먼저 적었어요.</span></li>
+          <li data-step="1"><b>직접 코딩하기</b><span>인공지능과 함께 HTML, CSS, 자바스크립트로 화면을 만들었어요.</span></li>
+          <li data-step="2"><b>전시하기</b><span>완성한 작품을 반별로 모았어요. 눌러서 바로 써 볼 수 있어요.</span></li>
+        </ol>
+      </div>
+      <div class="story-stage" aria-hidden="true">
+        <div class="sheet s-plan">
+          <p class="sheet-h">프로젝트 기획서</p>
+          <p class="sheet-who"></p>
+          <dl>
+            <dt>프로젝트 이름</dt><dd class="sp-title"></dd>
+            <dt>사용자</dt><dd class="sp-user"></dd>
+            <dt>차별성</dt><dd class="sp-diff"></dd>
+          </dl>
+        </div>
+        <div class="sheet s-code"><pre><code></code></pre></div>
+        <div class="sheet s-web"><div class="bar"><i></i><i></i><i></i><span class="sw-url"></span></div><img alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="classes" aria-label="반별 작품 수">
+    <div class="cls-row"></div>
+  </section>
+
+  <section class="hall" id="hall" aria-labelledby="hall-h">
+    <div class="hall-head">
+      <h2 id="hall-h">전시실</h2>
+      <p>반을 고르고 작품을 누르면 이 화면 안에서 열려요. 옆에는 학생이 쓴 기획서 요약이 함께 나와요.</p>
+    </div>
+    <div class="hall-tabs" role="tablist" aria-label="반 선택"></div>
+    <div class="hall-body"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="seal" aria-hidden="true">중</span>
+  <p><b>중화중학교 2학년 웹 프로젝트 전시관</b><br>2026학년도 인공지능 수업 · 학생 이름은 가운데 글자를 가렸어요.</p>
+</footer>
+
+<div class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+  <div class="v-bar">
+    <button class="v-back" type="button" data-close>← 목록으로</button>
+    <div class="v-label"><span class="v-cls"></span><b id="v-title"></b></div>
+    <div class="v-ctrl">
+      <button type="button" data-prev aria-label="이전 작품">‹</button>
+      <span class="v-pos"></span>
+      <button type="button" data-next aria-label="다음 작품">›</button>
+      <button type="button" class="v-wide" data-wide aria-pressed="false">크게 보기</button>
+      <button type="button" class="v-x" data-close aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="v-main">
+    <div class="v-frame"><iframe title="학생 작품" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock allow-downloads" allow="fullscreen; autoplay; gamepad; camera; microphone; clipboard-write"></iframe></div>
+    <aside class="v-side" aria-label="기획서 요약">
+      <p class="v-side-h">기획서 요약</p>
+      <section><h3>어떤 작품인가요</h3><p class="v-intro"></p></section>
+      <section><h3>누구를 위해 만들었나요</h3><p class="v-user"></p></section>
+      <section class="note"><h3>다른 앱과 다른 점</h3><p class="v-diff"></p></section>
+    </aside>
+  </div>
+</div>
+
+<script src="assets/works.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

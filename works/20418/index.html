@@ -1,0 +1,204 @@
+﻿<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aim or Lose</title>
+<style>
+:root{color-scheme:dark;--bg:#091016;--panel:#111c25;--line:#283741;--mint:#a9f4d0;--red:#ff6675;--muted:#a0b0b7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7f6;font-family:system-ui,"Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center}.app{width:min(1100px,96vw);padding:18px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.brand{font-size:19px;font-weight:900;letter-spacing:.08em}.brand span{color:var(--mint)}.sub{font-size:12px;color:var(--muted);margin-top:3px}.hud{display:flex;gap:12px}.meter{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-width:145px}.meter-label{font-size:10px;color:var(--muted);letter-spacing:.12em}.meter-value{font-size:16px;font-weight:800;margin-top:4px}.bar{height:6px;background:#26343d;border-radius:9px;margin-top:7px;overflow:hidden}.bar i{height:100%;display:block;background:var(--mint);transition:width .16s}.bar.red i{background:var(--red)}.stage{position:relative;border:1px solid #394954;border-radius:14px;overflow:hidden;background:#14212a;box-shadow:0 20px 70px #0008}.stage canvas{display:block;width:100%;aspect-ratio:16/9;touch-action:none}.cross{position:absolute;left:50%;top:50%;width:21px;height:21px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}.cross:before,.cross:after{content:"";position:absolute;background:#e7fff5;box-shadow:0 0 5px #9affd8}.cross:before{height:2px;width:21px;left:0;top:9px}.cross:after{width:2px;height:21px;left:9px;top:0}#scopeOverlay{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}#scopeOverlay[hidden]{display:none!important}#scopeOverlay{position:absolute;inset:0;display:grid;place-items:center;z-index:9;pointer-events:none}.scope-lens{position:relative;width:min(72vw,68vh,500px);aspect-ratio:1;border:10px solid #101820;border-radius:50%;outline:2px solid #d8fff0;box-shadow:0 0 0 200vmax #000b,inset 0 0 34px #d5fff455;background:radial-gradient(circle,transparent 48%,#111b2488 100%)}.scope-line{position:absolute;background:#e8fff2c9;box-shadow:0 0 3px #000}.scope-line.horizontal{left:0;right:0;top:50%;height:1px}.scope-line.vertical{top:0;bottom:0;left:50%;width:1px}.scope-center{position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border:1px solid #fff;border-radius:50%;background:#10182088}.toast{position:absolute;left:50%;top:19%;transform:translateX(-50%);padding:8px 14px;border-radius:7px;background:#071016c9;color:var(--mint);font-weight:800;letter-spacing:.08em;opacity:0;transition:opacity .15s;pointer-events:none}.toast.on{opacity:1}#zoomHud{position:absolute;right:16px;top:15px;z-index:10;padding:7px 10px;border:1px solid #d7eee2aa;border-radius:7px;background:#091016bb;color:#b9ffdf;font:700 13px system-ui;pointer-events:none}#zoomHud[hidden]{display:none}.overlay{position:absolute;inset:0;background:#081118d9;display:grid;place-items:center;padding:18px}.overlay[hidden]{display:none}.card{width:min(440px,96%);padding:25px;background:#101a22f2;border:1px solid #3b4b56;border-radius:14px;text-align:center;box-shadow:0 14px 50px #0008}.card h1{font-size:clamp(32px,6vw,48px);margin:0;letter-spacing:-.06em}.card h1 span{color:var(--mint)}.card p{color:#b0bdc2;line-height:1.65;font-size:14px}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:17px}button{border:1px solid #53636d;border-radius:8px;background:#192832;color:#f5f7f6;padding:10px 15px;font:700 14px system-ui;cursor:pointer}button:hover{border-color:var(--mint)}button.primary{background:var(--mint);color:#0d1b17;border-color:var(--mint)}button.selected{outline:2px solid var(--mint);outline-offset:2px}.match-report{margin:14px 0 4px;padding:14px;border:1px solid #34454e;border-radius:10px;background:#0d151be8;color:#dbe6e4;font-size:12px;line-height:1.65;text-align:left}.match-report h3{margin:0 0 8px;color:#a9f4d0;font-size:14px}.match-report ul{margin:6px 0 0;padding-left:18px}.match-report .stats{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-bottom:9px}.match-report b{color:#f4f7f6}.card{max-height:90vh;overflow-y:auto}.choices{display:flex;justify-content:center;gap:8px;margin:15px 0}.settings{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#c4d1d3;margin:16px}.settings input{accent-color:var(--mint)}.bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:11px;color:var(--muted);font-size:12px}.bottom b{color:#e7eeee}.mobile{display:none;gap:8px;margin-top:10px;justify-content:center}.mobile button{min-width:55px}@media(max-width:680px){.app{padding:10px}.top{align-items:flex-start;gap:8px}.hud{gap:5px}.meter{min-width:95px;padding:7px}.meter-value{font-size:13px}.sub{max-width:180px}.bottom{font-size:10px}.mobile{display:flex}.bottom .desktop{display:none}}
+.match-report{margin:14px 0 4px;padding:14px;border:1px solid #34454e;border-radius:10px;background:#0d151be8;color:#dbe6e4;font-size:12px;line-height:1.65;text-align:left}.match-report h3{margin:0 0 8px;color:#a9f4d0;font-size:14px}.match-report ul{margin:6px 0 0;padding-left:18px}.match-report .stats{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-bottom:9px}.match-report b{color:#f4f7f6}.card{max-height:90vh;overflow-y:auto}
+#result.overlay{padding:8px}.result-card{width:min(720px,98%);height:auto;max-height:calc(100% - 16px);min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:3px;padding:10px 16px}.result-card #resultIcon{font-size:24px!important;line-height:1}.result-card #tauntArt{width:100px!important;height:76px!important;margin:0 auto 2px!important;flex:0 0 auto}.result-card h1{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:2px 0}.result-card #resultCopy{margin:2px 0;font-size:13px}.result-card .match-report{flex:0 1 auto;min-height:0;max-height:min(32vh,220px);overflow-y:auto;margin:5px 0;padding:9px 12px}.result-card .actions{flex:0 0 auto;margin:3px 0 0;padding:8px 0 0;border-top:1px solid #34454e;background:#101a22}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div><div class="brand">AIM <span>OR</span> LOSE</div><div class="sub">움직이는 AI와 1대1로 겨루는 조준 훈련</div></div><div class="hud"><div class="meter"><div class="meter-label">플레이어</div><div class="meter-value" id="playerText">100 HP</div><div class="bar"><i id="playerBar" style="width:100%"></i></div></div><div class="meter"><div class="meter-label">AI 상대 · <span id="levelText">초급</span> · <small id="aiState">대기 중</small></div><div class="meter-value" id="aiText">100 HP</div><div class="bar red"><i id="aiBar" style="width:100%"></i></div></div><div class="meter"><div class="meter-label"><span id="weaponHud">소총</span> · 탄약</div><div class="meter-value" id="ammo">12 / 12</div></div></div></header>
+<section class="stage"><canvas id="view" width="960" height="540" aria-label="Aim or Lose FPS game"></canvas><div id="zoomHud" hidden>1×</div><div class="cross"></div><div id="scopeOverlay" hidden aria-hidden="true"><div class="scope-lens"><i class="scope-line horizontal"></i><i class="scope-line vertical"></i><i class="scope-center"></i></div></div><div class="toast" id="toast">명중!</div>
+<div class="overlay" id="menu"><div class="card"><h1>Aim <span>or</span> Lose</h1><p>움직이는 AI와 대결하며 조준 실력을 연습하세요.<br>한쪽의 체력이 0이 되면 대결이 끝납니다.</p><div class="choices"><button data-level="beginner" class="selected">초급</button><button data-level="intermediate">중급</button><button data-level="advanced">고급</button><button data-level="impossible">불가능</button></div><div class="choices" aria-label="무기 선택"><button data-weapon="rifle" class="selected">소총 · 몸 5 / 헤드 7.5</button><button data-weapon="sniper">저격총 · 몸 10 / 헤드 20 · 탄창 3발</button></div><div class="settings">마우스 감도 <input id="sensitivity" type="range" min="30" max="150" value="80"><span id="sensValue">80%</span></div><div class="actions"><button class="primary" id="start">대결 시작</button></div><p style="font-size:11px;margin-bottom:0">WASD 이동 · 마우스 조준 · 왼쪽 클릭 사격 · R 재장전 · Space 달리기</p></div></div><div class="overlay" id="result" hidden><div class="card result-card"><div id="resultIcon" style="font-size:42px">?룇</div><svg id="tauntArt" hidden viewBox="0 0 220 170" role="img" aria-label="AI 도발 승리 포즈" style="width:190px;height:145px;margin:0 auto 8px"><ellipse cx="110" cy="158" rx="66" ry="8" fill="#0005"/><path d="M82 84 61 111 48 97 66 67M138 84l20 20 20-14 7 8-23 24-34-14" fill="none" stroke="#d9e6e8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="m84 76 52 0 13 66H70z" fill="#cf5364" stroke="#f5f7f6" stroke-width="3"/><path d="M99 135h-20l-7 19h37l2-8M132 135h18l12 19h-37l-3-8" fill="#303b42" stroke="#f5f7f6" stroke-width="3" stroke-linejoin="round"/><circle cx="110" cy="49" r="29" fill="#edc5a1" stroke="#f5f7f6" stroke-width="3"/><path d="M81 48q3-35 31-31 23 1 29 25l-10-7-9 5-9-8-12 9-13-4z" fill="#242b30"/><path d="M100 50h4m14 0h4" stroke="#27333a" stroke-width="4" stroke-linecap="round"/><path d="M103 63q8 9 16 0" fill="none" stroke="#873e49" stroke-width="3" stroke-linecap="round"/><path d="M164 28h43v25h-24l-11 9v-9h-8z" fill="#a9f4d0"/><text x="185" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#12211b">GG!</text><path d="M185 77v-16m0 0-7 7m7-7 7 7" stroke="#ffcf7a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 id="resultTitle">?밸━!</h1><p id="resultCopy"></p><div id="matchReport" class="match-report"></div><div class="actions"><button class="primary" id="again">다시 하기</button><button id="change">난이도 변경</button><button id="home">메인 메뉴</button></div></div></div>
+</section>
+<div class="bottom"><div><b>WASD</b> 이동 · 마우스 조준 · <b>왼쪽 클릭</b> 사격 · <b>R</b> 재장전 · <b>Space</b> 달리기 · 저격총은 오른쪽 클릭으로 조준, 휠로 1~7배 확대 · <b>Esc</b> 포인터 해제</div><div class="desktop">엄폐물 뒤에 숨으면 AI의 공격을 막을 수 있습니다.</div></div><div class="mobile"><button data-move="left">←</button><button data-move="forward">↑</button><button data-move="back">↓</button><button data-move="right">→</button><button id="mobileFire">사격</button></div>
+</main>
+<script>
+(()=>{'use strict';
+const canvas=document.querySelector('#view'),ctx=canvas.getContext('2d'),menu=document.querySelector('#menu'),result=document.querySelector('#result');
+const $=id=>document.getElementById(id),keys=new Set(),covers=[{x:-5,y:7,w:3.2,d:1.4,h:1.25},{x:4,y:11,w:3.2,d:1.4,h:1.25},{x:0,y:-3,w:3.6,d:1.4,h:1.25}],levels={beginner:{moveRange:3.5,moveSpeed:1.25,accuracy:.48,aimTime:.65,movingPenalty:.12,aim:1.55,delay:1.2,dodge:.4},intermediate:{moveRange:5.5,moveSpeed:1.8,accuracy:.54,aimTime:.65,movingPenalty:.05,aim:2,delay:.88,dodge:.65},advanced:{moveRange:7.5,moveSpeed:2.4,accuracy:.644,aimTime:.45,movingPenalty:.05,aim:2.65,delay:.68,dodge:.9},impossible:{moveRange:10,moveSpeed:3,accuracy:.75,aimTime:.3,movingPenalty:.04,aim:3.4,delay:.42,dodge:1.25}},weapons={rifle:{name:'소총',mag:12,rate:.22,body:5,head:7.5},sniper:{name:'저격총',mag:3,rate:2,body:10,head:20}};
+let aimX=50,aimY=50,zoom=1,scoped=false,scopeMouseX=0,scopeMouseY=0,shotTargetX=480,shotTargetY=270,walkPhase=0,walkBlend=0;let stats=createStats();let weapon='rifle',level='beginner',player={x:0,y:0,hp:100},bot={x:0,y:0,hp:100,phase:0},yaw=0,pitch=0,ammo=12,reloading=false,run=false,last=0,fireClock=0,botClock=0,aimTimer=0,botAiming=false,botState='observe',active=false,sens=.8,flash=0,toastTimer=0,shotRay=0;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));function createStats(){return{shots:0,hits:0,headshots:0,misses:0,blocked:0,rangeMisses:0,aimErrorX:0,aimErrorY:0,missSamples:[]}}
+document.querySelectorAll('[data-level]').forEach((b,i)=>{b.dataset.level=['beginner','intermediate','advanced','impossible'][i];b.onclick=()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===b));$('levelText').textContent=level}});
+$('sensitivity').oninput=e=>{sens=+e.target.value/100;$('sensValue').textContent=e.target.value+'%'};
+document.querySelectorAll("[data-weapon]").forEach(b=>b.onclick=()=>{weapon=b.dataset.weapon;zoom=1;scoped=false;document.getElementById('zoomHud').hidden=true;document.querySelectorAll("[data-weapon]").forEach(x=>x.classList.toggle("selected",x===b));document.getElementById("weaponHud").textContent=weapons[weapon].name});function updateHud(){$('playerText').textContent=Math.ceil(player.hp)+' HP';$('aiText').textContent=Math.ceil(bot.hp)+' HP';$('playerBar').style.width=player.hp+'%';$('aiBar').style.width=bot.hp+'%';$('ammo').textContent=reloading?'재장전 중':ammo+' / '+weapons[weapon].mag;$('levelText').textContent=({beginner:'\uCD08\uAE09',intermediate:'\uC911\uAE09',advanced:'\uACE0\uAE09',impossible:'\uBD88\uAC00\uB2A5'})[level]||level}
+function reset(){aimX=50;aimY=50;zoom=1;scoped=false;document.getElementById('zoomHud').hidden=true;document.getElementById('scopeOverlay').hidden=true;document.querySelector('.cross').hidden=false;document.querySelector('.cross').style.left='50%';document.querySelector('.cross').style.top='50%';keys.clear();stats=createStats();walkPhase=0;walkBlend=0;player={x:0,y:0,hp:100};bot={x:0,y:18,hp:100,phase:Math.random()*6,evade:0,evadeDir:1};yaw=0;pitch=0;ammo=weapons[weapon].mag;reloading=false;run=false;fireClock=0;botClock=1;aimTimer=0;botAiming=false;botState='observe';active=true;last=0;menu.hidden=true;result.hidden=true;canvas.focus();updateHud();requestAnimationFrame(loop)}
+$('start').onclick=reset;$('again').onclick=reset;$('change').onclick=()=>{result.hidden=true;menu.hidden=false};$('home').onclick=()=>{result.hidden=true;menu.hidden=false};
+
+canvas.tabIndex=0;canvas.addEventListener('click',()=>{if(active)shoot()});
+canvas.addEventListener('mousemove',e=>{if(!active)return;if(scoped&&weapon==='sniper'){const bounds=canvas.getBoundingClientRect();yaw+=(e.clientX-scopeMouseX)*sens*.003/zoom;pitch=clamp(pitch+(e.clientY-scopeMouseY)*sens*.003/zoom,-.55,.55);aimX=clamp((e.clientX-bounds.left)/bounds.width*100,0,100);aimY=clamp((e.clientY-bounds.top)/bounds.height*100,0,100);scopeMouseX=e.clientX;scopeMouseY=e.clientY;return}const r=canvas.getBoundingClientRect(),nx=clamp((e.clientX-r.left)/r.width,0,1),ny=clamp((e.clientY-r.top)/r.height,0,1);aimX=nx*100;aimY=ny*100;document.querySelector('.cross').style.left=aimX+'%';document.querySelector('.cross').style.top=aimY+'%';yaw=Math.atan((nx-.5)*2.05*sens);pitch=clamp((ny-.5)*.9*sens,-.45,.45)});
+canvas.addEventListener("contextmenu",e=>{if(weapon==="sniper")e.preventDefault()});canvas.addEventListener("pointerdown",e=>{if(active&&weapon==="sniper"&&e.button===2){e.preventDefault();scoped=true;scopeMouseX=e.clientX;scopeMouseY=e.clientY;document.querySelector(".cross").hidden=true;document.getElementById("zoomHud").hidden=false;document.getElementById("scopeOverlay").hidden=false;document.getElementById("zoomHud").textContent=zoom+"×"}});document.addEventListener("pointerup",e=>{if(e.button===2){scoped=false;document.querySelector(".cross").hidden=false;document.getElementById("zoomHud").hidden=true;document.getElementById("scopeOverlay").hidden=true}});canvas.addEventListener("wheel",e=>{if(scoped&&weapon==="sniper"){e.preventDefault();zoom=Math.max(1,Math.min(7,zoom+(e.deltaY<0?1:-1)));document.getElementById("zoomHud").textContent=zoom+"×"}},{passive:false});document.addEventListener('keydown',e=>{const code=e.code||({w:'KeyW',a:'KeyA',s:'KeyS',d:'KeyD',' ':'Space'}[String(e.key).toLowerCase()]);if(['KeyW','KeyA','KeyS','KeyD','Space'].includes(code))e.preventDefault();if(active&&['KeyW','KeyA','KeyS','KeyD','Space'].includes(code))keys.add(code);if(code==='KeyR')reload() },true);
+document.addEventListener('keyup',e=>{const code=e.code||({w:'KeyW',a:'KeyA',s:'KeyS',d:'KeyD',' ':'Space'}[String(e.key).toLowerCase()]);keys.delete(code)},true);window.addEventListener('blur',()=>keys.clear());
+function reload(){if(!active||reloading||ammo===weapons[weapon].mag)return;reloading=true;updateHud();setTimeout(()=>{if(active){ammo=weapons[weapon].mag;reloading=false;updateHud()}},1150)}
+function showToast(text){const t=$('toast');t.textContent=text;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),500)}
+function shoot(){
+if(!active||reloading||fireClock>0)return;if(ammo<=0){reload();return}
+ammo--;fireClock=weapons[weapon].rate;flash=.09;shotRay=.14;shotTargetX=scoped?480:aimX/100*960;shotTargetY=scoped?270:aimY/100*540;bot.evade=.45*levels[level].dodge;bot.evadeDir=Math.random()<.5?-1:1;
+const mouseX=aimX,mouseY=aimY,dx=bot.x-player.x,dy=bot.y-player.y,dist=Math.hypot(dx,dy),angle=Math.atan2(dx,dy),offset=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw)),targetAngle=Math.atan2(.95,dist)-pitch;
+stats.shots++;
+if(lineHitsCover(player.x,player.y,bot.x,bot.y)){stats.misses++;stats.blocked++;stats.missSamples.push({x:mouseX,y:mouseY,offset:0,vertical:0,reason:'\uC5C4\uD3D0\uBB3C'});showToast('엄폐물에 막힘');updateHud();return}
+if(Math.abs(offset)<.06&&Math.abs(targetAngle)<.16&&dist<28){
+const head=Math.abs(targetAngle)<.048;stats.hits++;if(head)stats.headshots++;bot.hp=Math.max(0,bot.hp-(head?weapons[weapon].head:weapons[weapon].body));showToast((head?'헤드샷!  -':'명중!  -')+(head?weapons[weapon].head:weapons[weapon].body));if(bot.hp<=0)finish(true)
+}else{
+stats.misses++;let reason='aim';if(dist>=28){stats.rangeMisses++;reason='range'}else if(Math.abs(offset)>.06)reason='horizontal';else if(Math.abs(targetAngle)>.16)reason='vertical';
+stats.aimErrorX+=offset;stats.aimErrorY+=targetAngle;stats.missSamples.push({x:mouseX,y:mouseY,offset,vertical:targetAngle,reason});showToast('빗나감 · '+({cover:'엄폐물',range:'사거리 밖',horizontal:'좌우',vertical:'상하'}[reason]||'조준'))
+}
+updateHud()
+}
+$('mobileFire').onclick=shoot;document.querySelectorAll('[data-move]').forEach(b=>{const code={left:'KeyA',right:'KeyD',forward:'KeyW',back:'KeyS'}[b.dataset.move];b.onpointerdown=e=>{e.preventDefault();keys.add(code)};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys.delete(code)))});
+function createCoachReport(){
+const accuracy=stats.shots?stats.hits/stats.shots*100:0,miss=stats.missSamples,aimMiss=miss.filter(s=>s.reason!=='cover'),avgX=miss.length?miss.reduce((n,s)=>n+s.x,0)/miss.length:50,avgY=miss.length?miss.reduce((n,s)=>n+s.y,0)/miss.length:50,avgH=aimMiss.length?aimMiss.reduce((n,s)=>n+s.offset,0)/aimMiss.length:0,avgV=aimMiss.length?aimMiss.reduce((n,s)=>n+s.vertical,0)/aimMiss.length:0,notes=[];
+if(stats.blocked)notes.push('엄폐물에 막힌 탄이 '+stats.blocked+'발이에요. 상자 옆으로 이동해 시야를 확보한 뒤 쏴 보세요.');
+if(stats.rangeMisses)notes.push('사거리 밖에서 빗나간 탄이 '+stats.rangeMisses+'발이에요. 상대에게 조금 더 가까이 다가가 보세요.');
+if(aimMiss.length&&Math.abs(avgH)>.025)notes.push(avgH>0?'상대가 조준점보다 오른쪽에 있을 때 빗나가는 경향이 있어요. 마우스를 조금 더 오른쪽으로 따라가 보세요.':'상대가 조준점보다 왼쪽에 있을 때 빗나가는 경향이 있어요. 마우스를 조금 더 왼쪽으로 따라가 보세요.');
+if(aimMiss.length&&Math.abs(avgV)>.045)notes.push(avgV>0?'상대가 조준점보다 아래에 있을 때 빗나가는 경향이 있어요. 조준점을 조금 아래로 내려 보세요.':'상대가 조준점보다 위에 있을 때 빗나가는 경향이 있어요. 조준점을 조금 위로 올려 보세요.');
+if(aimMiss.length&&!notes.length)notes.push('조준점이 상대 근처에 있었어요. 상대의 이동 방향을 따라간 다음 짧게 멈춰 발사해 보세요.');
+if(!miss.length&&stats.shots)notes.push('빗나간 탄이 없어요. 지금 조준 습관을 유지해 보세요.');
+if(!stats.shots)notes.push('이번 대결에서 발사한 탄이 없어요. 조준 연습을 한 뒤 다시 도전해 보세요.');
+const reasonName=r=>({cover:'엄폐물에 막힘',range:'사거리 밖',horizontal:'좌우 조준 오차',vertical:'상하 조준 오차',aim:'조준 오차'})[r]||'조준 오차';
+const examples=miss.slice(0,4).map(s=>'<li>'+reasonName(s.reason)+' · 조준 위치: X '+s.x.toFixed(0)+'%, Y '+s.y.toFixed(0)+'%</li>').join('');
+const reasonCounts={};miss.forEach(s=>reasonCounts[s.reason]=(reasonCounts[s.reason]||0)+1);const breakdown=Object.entries(reasonCounts).map(([r,n])=>reasonName(r)+' '+n+'발').join(' · ');
+let html='<h3>AI 조준 코치</h3><div class="stats"><div><b>발사</b> '+stats.shots+'발</div><div><b>명중</b> '+stats.hits+'발 ('+accuracy.toFixed(1)+'%)</div><div><b>헤드샷</b> '+stats.headshots+'발</div><div><b>빗나감</b> '+stats.misses+'발</div></div>';
+if(miss.length)html+='<div><b>빗나간 상황 유형</b><p>'+breakdown+'</p><b>빗나간 조준 방향</b><ul>'+examples+'</ul><p>빗나간 순간 포인터 평균 위치: '+('X '+avgX.toFixed(0)+'%, Y '+avgY.toFixed(0)+'%')+'</p></div>';
+html+='<div><b>다음 판 보완점</b><ul>'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul></div>';return html
+}function finish(win){active=false;keys.clear();scoped=false;document.getElementById('zoomHud').hidden=true;document.querySelector('.cross').hidden=false;$('resultIcon').hidden=!win;$('tauntArt').hidden=win;$('resultTitle').textContent=win?'승리!':'패배';$('resultCopy').textContent=win?'멋진 대결이었어요. 조준 실력이 좋아지고 있어요!':'AI가 이겼어요. 다시 도전해 보세요!';document.getElementById('matchReport').innerHTML=createCoachReport();result.hidden=false}
+function insideCover(x,y,pad=0){return covers.some(c=>Math.abs(x-c.x)<c.w/2+pad&&Math.abs(y-c.y)<c.d/2+pad)}
+function lineHitsCover(ax,ay,bx,by){
+for(const c of covers){const minX=c.x-c.w/2,maxX=c.x+c.w/2,minY=c.y-c.d/2,maxY=c.y+c.d/2,dx=bx-ax,dy=by-ay;let lo=0,hi=1;for(const [origin,delta,min,max] of [[ax,dx,minX,maxX],[ay,dy,minY,maxY]]){if(Math.abs(delta)<1e-8){if(origin<min||origin>max){lo=2;break}}else{let a=(min-origin)/delta,b=(max-origin)/delta;if(a>b)[a,b]=[b,a];lo=Math.max(lo,a);hi=Math.min(hi,b)}}if(lo<=hi&&hi>=0&&lo<=1)return c}return null
+}
+function drawCovers(w,h,horizon){
+const visible=covers.map(c=>{const dx=c.x-player.x,dy=c.y-player.y,dist=Math.hypot(dx,dy),angle=Math.atan2(dx,dy),rel=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw));return{c,dist,rel}}).filter(o=>Math.abs(o.rel)<1.25).sort((a,b)=>b.dist-a.dist);
+for(const o of visible){const c=o.c,scale=clamp(270/(o.dist+1),8,110),sx=w/2+Math.tan(o.rel)*w*.48,base=horizon+clamp(900/(o.dist+1),10,h-horizon+20),width=scale*c.w*.38,height=scale*c.h*.62,depth=scale*c.d*.24,left=sx-width/2,top=base-height;
+ctx.fillStyle='#17252b';ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left+depth,top-depth*.55);ctx.lineTo(left+width+depth,top-depth*.55);ctx.lineTo(left+width,top);ctx.closePath();ctx.fill();
+ctx.fillStyle='#65777b';ctx.fillRect(left,top,width,height);
+ctx.fillStyle='#43555b';ctx.beginPath();ctx.moveTo(left+width,top);ctx.lineTo(left+width+depth,top-depth*.55);ctx.lineTo(left+width+depth,base-depth*.55);ctx.lineTo(left+width,base);ctx.closePath();ctx.fill();
+ctx.strokeStyle='#9caa9e';ctx.lineWidth=Math.max(1,scale*.018);ctx.strokeRect(left,top,width,height);
+ctx.strokeStyle='#36464b';ctx.lineWidth=Math.max(1,scale*.025);for(let k=1;k<4;k++){const yy=top+height*k/4;ctx.beginPath();ctx.moveTo(left+2,yy);ctx.lineTo(left+width-2,yy);ctx.stroke()}
+}
+}function projectGround(wx,wy,w,h,horizon){const dx=wx-player.x,dy=wy-player.y,dist=Math.hypot(dx,dy),a=Math.atan2(dx,dy),rel=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw));if(Math.abs(rel)>1.28)return null;return{x:w/2+Math.tan(rel)*w*.48,y:horizon+clamp(900/(dist+1),10,h-horizon+20),scale:clamp(270/(dist+1),3,110)}}
+function drawTrainingArena(w,h,horizon){
+const edges=[[[-18,-14],[18,-14]],[[-18,28],[18,28]],[[-18,-14],[-18,28]],[[18,-14],[18,28]]];ctx.save();ctx.setLineDash([10,8]);ctx.lineWidth=3;ctx.strokeStyle='#f0b84c';for(const edge of edges){let prev=null;for(let i=0;i<=48;i++){const t=i/48,p=projectGround(edge[0][0]+(edge[1][0]-edge[0][0])*t,edge[0][1]+(edge[1][1]-edge[0][1])*t,w,h,horizon);if(p&&prev){ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(p.x,p.y);ctx.stroke()}prev=p}}ctx.setLineDash([]);ctx.strokeStyle='#bdc9bd';ctx.lineWidth=2;const posts=[];for(let x=-18;x<=18;x+=4){posts.push([x,-14],[x,28])}for(let y=-14;y<=28;y+=4){posts.push([-18,y],[18,y])}for(const [x,y] of posts){const p=projectGround(x,y,w,h,horizon);if(p){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,p.y-p.scale*1.6);ctx.stroke()}}ctx.restore()
+}
+function drawBullet(w,h){
+if(shotRay<=0)return;const bobX=Math.sin(walkPhase)*7*walkBlend,bobY=(run?13:5)*Math.abs(Math.cos(walkPhase*.5))*walkBlend,sx=(820+bobX-(weapon==='sniper'?297:227))*w/960,sy=(438+bobY-2)*h/540,tx=scoped?w/2:shotTargetX*w/960,ty=scoped?h/2:shotTargetY*h/540,progress=1-shotRay/.14,tail=Math.max(0,progress-.17),x1=sx+(tx-sx)*tail,y1=sy+(ty-sy)*tail,x2=sx+(tx-sx)*progress,y2=sy+(ty-sy)*progress;ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.shadowColor='#ffd37a';ctx.shadowBlur=16;ctx.strokeStyle='#ffdf93';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='#fff8dc';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.fillStyle='#fff2bd';ctx.beginPath();ctx.arc(x2,y2,3,0,Math.PI*2);ctx.fill();ctx.restore()
+}
+function drawScope(w,h){
+const cx=w/2,cy=h/2,r=Math.min(w,h)*.43;ctx.save();
+const shade=ctx.createRadialGradient(cx,cy,r*.9,cx,cy,r*1.08);shade.addColorStop(0,'rgba(2,7,10,0)');shade.addColorStop(.88,'rgba(2,7,10,0)');shade.addColorStop(1,'rgba(2,7,10,.96)');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+ctx.beginPath();ctx.arc(cx,cy,r*.96,0,Math.PI*2);ctx.clip();const glass=ctx.createRadialGradient(cx,cy,0,cx,cy,r);glass.addColorStop(0,'rgba(115,160,130,.02)');glass.addColorStop(1,'rgba(45,80,64,.12)');ctx.fillStyle=glass;ctx.fillRect(0,0,w,h);ctx.restore();
+ctx.save();ctx.lineCap='round';ctx.strokeStyle='#d7e6d8';ctx.shadowColor='#0b1510';ctx.shadowBlur=4;ctx.lineWidth=Math.max(1.5,w/600);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.lineWidth=Math.max(1,w/900);ctx.beginPath();ctx.moveTo(cx,cy-r*.93);ctx.lineTo(cx,cy-18);ctx.moveTo(cx,cy+18);ctx.lineTo(cx,cy+r*.93);ctx.moveTo(cx-r*.93,cy);ctx.lineTo(cx-18,cy);ctx.moveTo(cx+18,cy);ctx.lineTo(cx+r*.93,cy);ctx.stroke();
+for(let n=1;n<=5;n++){const d=r*n*.13,len=Math.max(4,w*.006);ctx.beginPath();ctx.moveTo(cx-len,cy-d);ctx.lineTo(cx+len,cy-d);ctx.moveTo(cx-len,cy+d);ctx.lineTo(cx+len,cy+d);ctx.moveTo(cx-d,cy-len);ctx.lineTo(cx-d,cy+len);ctx.moveTo(cx+d,cy-len);ctx.lineTo(cx+d,cy+len);ctx.stroke()}
+ctx.shadowBlur=0;ctx.fillStyle='#ff6f78';ctx.beginPath();ctx.arc(cx,cy,Math.max(2,w*.0035),0,Math.PI*2);ctx.fill();ctx.restore()
+}
+function drawWeapon(w,h){
+const bobX=Math.sin(walkPhase)*7*walkBlend,bobY=(run?13:5)*Math.abs(Math.cos(walkPhase*.5))*walkBlend;
+ctx.save();ctx.scale(w/960,h/540);ctx.translate(820+bobX,438+bobY);ctx.rotate(-.045+Math.sin(walkPhase)*.014*walkBlend);
+const isSniper=weapon==='sniper',barrel=isSniper?275:205;
+// forearms and sleeves behind the rifle
+const sleeve=ctx.createLinearGradient(-130,20,210,140);sleeve.addColorStop(0,'#859097');sleeve.addColorStop(.38,'#53616a');sleeve.addColorStop(1,'#202b31');ctx.fillStyle=sleeve;
+ctx.beginPath();ctx.moveTo(-72,120);ctx.lineTo(-155,30);ctx.lineTo(-140,2);ctx.lineTo(-107,8);ctx.lineTo(-22,81);ctx.lineTo(5,153);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.moveTo(73,48);ctx.lineTo(160,55);ctx.lineTo(230,142);ctx.lineTo(157,160);ctx.lineTo(72,96);ctx.closePath();ctx.fill();
+// barrel, muzzle brake and handguard
+const metal=ctx.createLinearGradient(0,-38,0,55);metal.addColorStop(0,'#a4afb0');metal.addColorStop(.12,'#252f35');metal.addColorStop(.46,'#657176');metal.addColorStop(.72,'#323e44');metal.addColorStop(1,'#11181d');ctx.fillStyle=metal;ctx.fillRect(-barrel,-10,barrel+112,17);ctx.fillStyle='#182126';ctx.fillRect(-barrel-22,-16,29,29);ctx.fillStyle='#303b40';ctx.fillRect(-158,-21,113,36);for(let i=0;i<6;i++){ctx.fillStyle='#9aa7a7';ctx.fillRect(-148+i*17,-19,3,31)}
+// receiver and stock
+ctx.fillStyle=metal;ctx.beginPath();ctx.moveTo(-52,-22);ctx.lineTo(65,-21);ctx.lineTo(96,-2);ctx.lineTo(88,39);ctx.lineTo(-49,42);ctx.closePath();ctx.fill();ctx.strokeStyle='#0e151a';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#1b252a';ctx.fillRect(-25,-9,48,17);ctx.fillStyle='#829093';ctx.fillRect(-19,-5,34,3);
+ctx.fillStyle='#202a2e';ctx.beginPath();ctx.moveTo(76,-15);ctx.lineTo(161,-7);ctx.lineTo(205,15);ctx.lineTo(195,44);ctx.lineTo(87,29);ctx.closePath();ctx.fill();ctx.strokeStyle='#10171b';ctx.lineWidth=3;ctx.stroke();
+// grip and optic
+ctx.fillStyle='#20292e';ctx.beginPath();ctx.moveTo(-2,32);ctx.lineTo(36,34);ctx.lineTo(29,91);ctx.lineTo(-5,88);ctx.closePath();ctx.fill();ctx.fillStyle='#151d22';ctx.fillRect(-34,-31,99,10);
+if(isSniper){ctx.fillStyle='#141c21';ctx.fillRect(-66,-52,105,22);ctx.fillStyle='#708388';ctx.fillRect(-57,-48,85,5);ctx.fillStyle='#27353b';ctx.fillRect(-62,-31,9,14);ctx.fillRect(24,-31,9,14);ctx.fillStyle='#a9c8b3';ctx.beginPath();ctx.arc(-53,-40,5,0,Math.PI*2);ctx.arc(27,-40,5,0,Math.PI*2);ctx.fill()}else{ctx.fillStyle='#172126';ctx.fillRect(2,-49,45,18);ctx.fillStyle='#9cc7a9';ctx.fillRect(10,-44,28,5)}
+// both gloved hands visibly wrap the foregrip and pistol grip
+ctx.fillStyle='#29343a';ctx.beginPath();ctx.ellipse(-119,4,24,14,-.35,0,Math.PI*2);ctx.ellipse(8,31,19,13,.1,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#899397';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-136,7);ctx.lineTo(-111,12);ctx.moveTo(-131,1);ctx.lineTo(-108,6);ctx.moveTo(1,33);ctx.lineTo(18,37);ctx.stroke();
+// muzzle flare
+if(flash>0){const glow=ctx.createRadialGradient(-barrel-25,-2,1,-barrel-25,-2,34);glow.addColorStop(0,'#fff9d1');glow.addColorStop(.28,'#ffc35dcc');glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(-barrel-25,-2,34,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff5c6';ctx.beginPath();ctx.moveTo(-barrel-16,-8);ctx.lineTo(-barrel-65,-22);ctx.lineTo(-barrel-40,-2);ctx.lineTo(-barrel-68,12);ctx.lineTo(-barrel-12,4);ctx.closePath();ctx.fill()}
+ctx.restore()
+}function drawHuman(x,base,w,h){
+ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+const lw=Math.max(2,w*.17),outline=Math.max(1,w*.025);
+ctx.fillStyle='#26353d';ctx.lineWidth=lw;
+// trouser legs and boots
+ctx.strokeStyle='#34434a';ctx.beginPath();ctx.moveTo(x-w*.16,base-h*.43);ctx.lineTo(x-w*.2,base-h*.08);ctx.moveTo(x+w*.16,base-h*.43);ctx.lineTo(x+w*.2,base-h*.08);ctx.stroke();
+ctx.fillStyle='#18242a';ctx.beginPath();ctx.ellipse(x-w*.23,base-h*.045,w*.15,h*.035,-.08,0,Math.PI*2);ctx.ellipse(x+w*.23,base-h*.045,w*.15,h*.035,.08,0,Math.PI*2);ctx.fill();
+// arms behind the jacket, bent to hold a compact rifle
+ctx.strokeStyle='#bd5360';ctx.lineWidth=Math.max(2,w*.18);ctx.beginPath();ctx.moveTo(x-w*.31,base-h*.9);ctx.lineTo(x-w*.48,base-h*.64);ctx.lineTo(x-w*.22,base-h*.57);ctx.moveTo(x+w*.31,base-h*.9);ctx.lineTo(x+w*.47,base-h*.67);ctx.lineTo(x+w*.2,base-h*.59);ctx.stroke();
+// neck
+ctx.fillStyle='#dcae8c';ctx.fillRect(x-w*.09,base-h*.96,w*.18,h*.16);
+// jacket torso with shoulders and a natural waist
+const jacket=ctx.createLinearGradient(x-w*.5,0,x+w*.5,0);jacket.addColorStop(0,'#763744');jacket.addColorStop(.45,'#c25461');jacket.addColorStop(1,'#7b3641');ctx.fillStyle=jacket;ctx.strokeStyle='#301f28';ctx.lineWidth=outline;ctx.beginPath();ctx.moveTo(x-w*.25,base-h*.91);ctx.quadraticCurveTo(x-w*.48,base-h*.89,x-w*.48,base-h*.76);ctx.lineTo(x-w*.36,base-h*.43);ctx.quadraticCurveTo(x,base-h*.36,x+w*.36,base-h*.43);ctx.lineTo(x+w*.48,base-h*.76);ctx.quadraticCurveTo(x+w*.48,base-h*.89,x+w*.25,base-h*.91);ctx.closePath();ctx.fill();ctx.stroke();
+// seams, collar and belt
+ctx.strokeStyle='#f1b5a6';ctx.lineWidth=Math.max(1,w*.025);ctx.beginPath();ctx.moveTo(x,base-h*.87);ctx.lineTo(x,base-h*.42);ctx.moveTo(x-w*.12,base-h*.9);ctx.lineTo(x,base-h*.82);ctx.lineTo(x+w*.12,base-h*.9);ctx.stroke();
+ctx.fillStyle='#303d43';ctx.fillRect(x-w*.34,base-h*.46,w*.68,h*.055);
+// small chest rig
+ctx.fillStyle='#36434a';ctx.fillRect(x-w*.24,base-h*.76,w*.48,h*.16);ctx.strokeStyle='#829196';ctx.lineWidth=Math.max(1,w*.02);ctx.strokeRect(x-w*.24,base-h*.76,w*.48,h*.16);
+// hands and compact weapon
+ctx.strokeStyle='#dcae8c';ctx.lineWidth=Math.max(2,w*.09);ctx.beginPath();ctx.moveTo(x-w*.22,base-h*.57);ctx.lineTo(x+w*.17,base-h*.61);ctx.stroke();
+ctx.fillStyle='#20292e';ctx.fillRect(x+w*.02,base-h*.66,w*.48,h*.055);ctx.fillRect(x+w*.18,base-h*.62,w*.1,h*.1);ctx.fillStyle='#75868a';ctx.fillRect(x+w*.38,base-h*.68,w*.14,h*.025);
+ctx.fillStyle='#dcae8c';ctx.beginPath();ctx.arc(x+w*.2,base-h*.59,w*.055,0,Math.PI*2);ctx.arc(x-w*.22,base-h*.57,w*.055,0,Math.PI*2);ctx.fill();
+// face, ears, eyes, nose and hair
+const skin=ctx.createRadialGradient(x-w*.08,base-h*1.12,1,x,base-h*1.05,w*.28);skin.addColorStop(0,'#f0c9a8');skin.addColorStop(1,'#9c6655');ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(x,base-h*1.055,w*.235,h*.205,0,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.ellipse(x-w*.235,base-h*1.04,w*.045,h*.07,0,0,Math.PI*2);ctx.ellipse(x+w*.235,base-h*1.04,w*.045,h*.07,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#29272a';ctx.beginPath();ctx.moveTo(x-w*.24,base-h*1.07);ctx.quadraticCurveTo(x-w*.28,base-h*1.34,x,base-h*1.29);ctx.quadraticCurveTo(x+w*.3,base-h*1.3,x+w*.24,base-h*1.05);ctx.lineTo(x+w*.13,base-h*1.13);ctx.lineTo(x,base-h*1.1);ctx.lineTo(x-w*.12,base-h*1.13);ctx.closePath();ctx.fill();
+ctx.fillStyle='#332b27';ctx.beginPath();ctx.ellipse(x-w*.085,base-h*1.055,Math.max(1,w*.025),Math.max(1,h*.012),0,0,Math.PI*2);ctx.ellipse(x+w*.085,base-h*1.055,Math.max(1,w*.025),Math.max(1,h*.012),0,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle='#8a4e44';ctx.lineWidth=Math.max(1,w*.018);ctx.beginPath();ctx.moveTo(x,base-h*1.04);ctx.lineTo(x-w*.018,base-h*.99);ctx.lineTo(x+w*.035,base-h*.99);ctx.moveTo(x-w*.07,base-h*.94);ctx.quadraticCurveTo(x,base-h*.91,x+w*.07,base-h*.94);ctx.stroke();
+ctx.restore();
+}function draw(){
+const w=canvas.width,h=canvas.height,horizon=h*.48+pitch*125,grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#182936');grad.addColorStop(.49,'#435764');grad.addColorStop(.491,'#28353b');grad.addColorStop(1,'#111a20');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);const renderZoom=scoped&&weapon==='sniper'?zoom:1;ctx.save();ctx.translate(w/2,h/2);ctx.scale(renderZoom,renderZoom);ctx.translate(-w/2,-h/2);
+ctx.fillStyle='#b5d3d5';ctx.globalAlpha=.45;ctx.beginPath();ctx.arc(770,105,38,0,7);ctx.fill();ctx.globalAlpha=1;
+// arena walls and floor perspective lines
+ctx.strokeStyle='#7e9aa044';ctx.lineWidth=1;for(let i=-8;i<=8;i++){const x=w/2+i*58-yaw*155-player.x*18;ctx.beginPath();ctx.moveTo(x,horizon);ctx.lineTo(w/2+i*190-player.x*42,h);ctx.stroke()}for(let j=1;j<8;j++){const y=horizon+(h-horizon)*j*j/64-player.y*7;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+drawTrainingArena(w,h,horizon);const dx=bot.x-player.x,dy=bot.y-player.y,dist=Math.hypot(dx,dy),angle=Math.atan2(dx,dy),rel=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw));
+if(Math.abs(rel)<1.25){const sx=w/2+Math.tan(rel)*w*.48,scale=clamp(270/(dist+1),9,100),base=horizon+clamp(900/(dist+1),10,h-horizon+20),bw=scale*.72,bh=scale*1.65;
+ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(sx,base,scale*.6,scale*.13,0,0,7);ctx.fill();
+drawHuman(sx,base,bw,bh);ctx.fillStyle='#ff6978';ctx.fillRect(sx-bw*.4,base-bh*1.3,bw*.8,4);ctx.fillStyle='#a7f4d0';ctx.fillRect(sx-bw*.4,base-bh*1.3,bw*.8*bot.hp/100,4);
+}
+drawCovers(w,h,horizon);const vignette=ctx.createRadialGradient(w/2,h/2,h*.18,w/2,h/2,h*.8);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'#0009');ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+if(flash>0){ctx.fillStyle='#fff9';ctx.beginPath();ctx.moveTo(w*.62,h);ctx.lineTo(w*.49,h*.6);ctx.lineTo(w*.69,h);ctx.fill()}
+ctx.restore();drawBullet(w,h);drawWeapon(w,h);if(scoped&&weapon==='sniper')drawScope(w,h)
+}
+function loop(t){if(!active)return;const dt=Math.min((t-last)/1000||.016,.04);last=t;fireClock=Math.max(0,fireClock-dt);flash=Math.max(0,flash-dt);shotRay=Math.max(0,shotRay-dt);
+const running=keys.has('Space'),speed=(running?10.2:6.5)*dt;let f=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0),s=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0),len=Math.hypot(f,s)||1;f/=len;s/=len;run=running;const moving=Math.abs(f)+Math.abs(s)>.001;if(moving)walkPhase+=dt*(running?14:9);walkBlend+=((moving?1:0)-walkBlend)*Math.min(1,dt*6);const nextX=clamp(player.x+Math.cos(yaw)*s*speed+Math.sin(yaw)*f*speed,-18,18),nextY=clamp(player.y+Math.cos(yaw)*f*speed-Math.sin(yaw)*s*speed,-14,20);if(!insideCover(nextX,player.y,.42))player.x=nextX;if(!insideCover(player.x,nextY,.42))player.y=nextY;
+const cfg=levels[level];bot.phase+=dt*cfg.moveSpeed;bot.evade=Math.max(0,bot.evade-dt);const tacticalDistance=Math.hypot(bot.x-player.x,bot.y-player.y),blockedBefore=!!lineHitsCover(bot.x,bot.y,player.x,player.y);if(bot.hp<32&&tacticalDistance<11)botState='retreat';else if(blockedBefore)botState='flank';else if(tacticalDistance>15)botState='approach';else botState='strafe';let bx=player.x+Math.sin(bot.phase)*cfg.moveRange+bot.evadeDir*bot.evade*cfg.dodge*12,by=player.y+Math.max(5,12+Math.sin(bot.phase*.5)*cfg.moveRange*.45);if(botState==='approach'){bx=player.x+Math.sin(bot.phase)*cfg.moveRange*.45;by=player.y+10}else if(botState==='flank'){const side=Math.sin(bot.phase)>=0?1:-1,dxBot=bot.x-player.x,dyBot=bot.y-player.y,dl=Math.max(1,tacticalDistance);bx=bot.x-dyBot/dl*side*cfg.moveRange;by=bot.y+dxBot/dl*side*cfg.moveRange}else if(botState==='retreat'){const dxBot=bot.x-player.x,dyBot=bot.y-player.y,dl=Math.max(1,tacticalDistance);bx=player.x+dxBot/dl*Math.min(cfg.moveRange,8);by=player.y+dyBot/dl*Math.min(cfg.moveRange,12)}bx=clamp(bx,player.x-9,player.x+9);by=clamp(by,player.y+6,player.y+18);const botNextX=clamp(bot.x+(bx-bot.x)*Math.min(1,dt*cfg.moveSpeed*.55),-18,18),botNextY=clamp(bot.y+(by-bot.y)*Math.min(1,dt*cfg.moveSpeed*.55),-14,28);if(!insideCover(botNextX,botNextY,.35)){bot.x=botNextX;bot.y=botNextY}
+if(!botAiming){botClock-=dt;if(botClock<=0){if(lineHitsCover(bot.x,bot.y,player.x,player.y)){botClock=.35;showToast('재장전 완료!')}else{botAiming=true;aimTimer=cfg.aimTime;showToast('AI가 조준 중이에요. 계속 움직이세요!')}}}else{aimTimer-=dt;if(lineHitsCover(bot.x,bot.y,player.x,player.y)){botAiming=false;botClock=.35;showToast('엄폐물이 공격을 막았습니다!')}else if(aimTimer<=0){botAiming=false;botClock=cfg.delay;const playerMoving=keys.has('KeyW')||keys.has('KeyA')||keys.has('KeyS')||keys.has('KeyD'),shotDistance=Math.hypot(bot.x-player.x,bot.y-player.y),hitChance=clamp(cfg.accuracy-(playerMoving?cfg.movingPenalty:0)-Math.max(0,shotDistance-10)*.012,.03,.92),hit=Math.random()<hitChance;if(hit){player.hp=Math.max(0,player.hp-(3+cfg.aim*2));showToast('AI 명중!')}else showToast('AI가 빗나갔어요!')}}if(player.hp<=0)finish(false)
+document.getElementById('aiState').textContent=botAiming?'조준 중':'이동 중';updateHud();draw();if(active)requestAnimationFrame(loop)}
+draw();updateHud();
+})();
+</script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

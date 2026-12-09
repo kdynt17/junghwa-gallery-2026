@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "야스오: 협곡 결투",
+  "short_name": "협곡 결투",
+  "description": "야스오를 조작해 상대 챔피언과 싸우는 액션 게임",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

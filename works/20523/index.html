@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f7ff" />
+  <title>숙제왕 | 모르는 문제를 쉽게</title>
+  <style>
+    :root{--ink:#182640;--muted:#77839a;--blue:#4968e8;--blue-dark:#354fca;--line:#e8ecf5;--paper:#fff;--bg:#f5f7fc;--mint:#e9f8f2}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Pretendard","Noto Sans KR",system-ui,sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:24px 28px 56px}
+    header{height:62px;display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;letter-spacing:-.7px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#fff0bd;font-size:23px;box-shadow:0 4px 12px #f4d97966}.brand span:last-child{color:var(--blue)}.header-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e9edff;color:var(--blue);font-weight:800}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:26px;margin-bottom:30px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#e9edff;color:var(--blue);font-size:12px;font-weight:750;padding:8px 12px;border-radius:999px}.hero h1{font-size:42px;line-height:1.25;letter-spacing:-2px;margin:17px 0 12px}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{color:var(--muted);line-height:1.7;margin:0;font-size:15px}.hero-art{justify-self:end;width:220px;height:178px;border-radius:34px;background:linear-gradient(145deg,#e9edff,#f3f0ff);position:relative;display:grid;place-items:center;font-size:78px;transform:rotate(2deg)}.hero-art:before,.hero-art:after{content:"✦";position:absolute;color:#f4bf3c;font-size:28px}.hero-art:before{top:20px;left:25px}.hero-art:after{bottom:20px;right:27px;font-size:20px}
+    .workspace{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 30px #26375b08}.main-card{padding:24px}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.section-title h2{font-size:17px;letter-spacing:-.4px;margin:0}.step{color:#9aa4b8;font-size:12px;font-weight:650}.dropzone{border:1.5px dashed #c9d2e8;background:#fafbff;border-radius:18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:.2s}.dropzone.drag{border-color:var(--blue);background:#f1f4ff}.upload-icon{width:51px;height:51px;border-radius:16px;background:#e9edff;display:grid;place-items:center;font-size:24px;margin-bottom:12px}.dropzone strong{font-size:15px}.dropzone p{font-size:12px;color:var(--muted);margin:7px 0 0}.upload-actions{display:flex;gap:10px;margin-top:15px}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:750;transition:.18s}.btn-primary{background:var(--blue);color:white;box-shadow:0 5px 12px #4968e833}.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px)}.btn-light{background:#f0f2f8;color:#45516a}.btn-light:hover{background:#e8ebf4}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.file-input{display:none}.preview{display:none;margin-top:16px;border:1px solid var(--line);border-radius:15px;padding:12px;align-items:center;gap:13px}.preview img{width:66px;height:66px;object-fit:cover;border-radius:10px;background:#f1f3f8}.preview-info{min-width:0;flex:1}.preview-info strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.preview-info small{display:block;color:var(--muted);margin-top:5px}.remove{border:0;background:transparent;color:#9aa4b8;font-size:20px;padding:6px}.solve-row{display:flex;justify-content:flex-end;margin-top:16px}.solve-row .btn{min-width:145px}.result{display:none;margin-top:20px;padding:18px;border-radius:16px;background:#f7f8ff;border:1px solid #e7eaff}.result-head{display:flex;align-items:center;gap:9px;font-weight:800;margin-bottom:10px}.result-tag{font-size:11px;color:#278263;background:var(--mint);padding:5px 8px;border-radius:8px}.result-body{font-size:14px;line-height:1.8;color:#4d5a71;white-space:pre-wrap}.result-body strong{color:var(--ink)}
+    .side{display:grid;gap:16px}.help-card{padding:20px}.help-card h3{margin:0 0 14px;font-size:15px}.tip{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.tip-icon{width:32px;height:32px;flex:none;border-radius:10px;background:#f2f4fb;display:grid;place-items:center}.tip strong{font-size:12px}.tip p{font-size:11px;line-height:1.55;color:var(--muted);margin:4px 0 0}.question-card{padding:20px;background:#fff}.question-card h3{font-size:15px;margin:0 0 7px}.question-card p{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 13px}.question-box{display:flex;gap:6px;background:#f6f7fb;border-radius:12px;padding:6px}.question-box input{min-width:0;flex:1;background:transparent;border:0;outline:0;padding:7px;font-size:12px}.question-box button{width:34px;height:34px;border:0;border-radius:9px;background:var(--blue);color:white;font-size:17px}.chat-response{display:none;margin-top:10px;background:#eef1ff;border-radius:12px;padding:11px;color:#485774;font-size:12px;line-height:1.6}.notice{display:flex;gap:9px;align-items:flex-start;padding:13px;border-radius:14px;background:#fff8e7;color:#816327;font-size:11px;line-height:1.6}.notice b{font-size:15px}
+    footer{text-align:center;color:#a0a9bb;font-size:11px;margin-top:28px}
+    @media(max-width:760px){.app{padding:15px 15px 38px}header{margin-bottom:25px}.hero{grid-template-columns:1fr;margin-bottom:23px}.hero h1{font-size:34px}.hero-art{display:none}.workspace{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.notice{grid-column:1/-1}.main-card{padding:17px}.dropzone{min-height:175px}}
+    @media(max-width:460px){.header-right .hello{display:none}.hero h1{font-size:30px}.side{grid-template-columns:1fr}.notice{grid-column:auto}.upload-actions{width:100%}.upload-actions button{flex:1;padding:11px 8px;font-size:12px}.section-title h2{font-size:15px}}
+    .typed-question{margin-top:20px}.typed-question label{font-size:13px;font-weight:750;display:block;margin-bottom:8px}.typed-question textarea{display:block;width:100%;resize:vertical;border:1px solid #e5e8f0;border-radius:12px;padding:12px;color:var(--ink);outline:none}.typed-question textarea:focus{border-color:#8798f1;box-shadow:0 0 0 3px #4968e81a}.typed-question small{display:block;color:var(--muted);font-size:11px;margin-top:7px}
+    /* Scan-first study layout inspired by homework helper workflows */
+    body{background:#fff}.app{max-width:1180px;padding-top:18px}header{border-bottom:1px solid #f0f1f5;margin-bottom:32px;padding-bottom:12px}.brand-mark{border-radius:50%;background:#eef1ff;box-shadow:none}.hero{display:block;text-align:center;margin:0 auto 28px;max-width:750px}.hero .eyebrow{background:#f4f5ff}.hero h1{font-size:38px;margin:12px 0 8px}.hero p br{display:none}.hero p{font-size:14px}.hero-art{display:none}.workspace{display:block;max-width:790px;margin:0 auto}.main-card{padding:24px 26px;border-radius:20px;box-shadow:0 8px 38px #26375b0d}.section-title{margin-bottom:16px}.side{max-width:790px;margin:18px auto 0;grid-template-columns:1fr 1fr}.notice{grid-column:1/-1}.help-card,.question-card{padding:17px}.subject-pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.subject-pill{border:1px solid #e9ebf2;border-radius:999px;background:white;color:#657087;padding:8px 13px;font-size:12px;font-weight:700}.subject-pill:hover,.subject-pill.active{border-color:#dce2ff;background:#f2f4ff;color:#4968e8}.dropzone{min-height:205px;background:#fbfbfd;border-color:#d7d9e2}.upload-icon{border-radius:50%;background:#eef1ff}.btn-primary{background:#4968e8}.solve-row .btn{width:100%}.result{background:#fff;border-color:#eceef4}
+    @media(max-width:760px){.hero h1{font-size:31px}.workspace{max-width:none}.side{max-width:none}.main-card{padding:18px}.subject-pill{padding:8px 11px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><div class="brand-mark" aria-hidden="true">👑</div><div>숙제<span>왕</span></div></div>
+      <div class="header-right"><span class="hello">오늘도 차근차근 풀어봐요!</span><div class="avatar">학</div></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><span class="eyebrow">✨ 나만의 AI 공부 도우미</span><h1>모르는 문제,<br /><em>숙제왕</em>과 함께 풀어요!</h1><p>문제 사진을 올리면 답만 알려주는 게 아니라<br />이해하기 쉬운 풀이 과정까지 알려드려요.</p></div>
+        <div class="hero-art" aria-hidden="true">📚</div>
+      </section>
+      <section class="workspace">
+        <div class="card main-card">
+          <div class="section-title"><h2>어떤 문제가 궁금한가요?</h2><span class="step">STEP 1 · 문제 등록</span></div>
+          <div class="subject-pills" aria-label="과목 선택">
+            <button class="subject-pill active" type="button">📐 수학</button>
+            <button class="subject-pill" type="button">⚛️ 과학</button>
+            <button class="subject-pill" type="button">📚 국어</button>
+            <button class="subject-pill" type="button">🌍 영어</button>
+            <button class="subject-pill" type="button">＋ 더보기</button>
+          </div>
+          <div class="dropzone" id="dropzone">
+            <div class="upload-icon">📷</div><strong>문제 사진을 여기에 올려주세요</strong><p>사진을 끌어오거나 아래 버튼을 눌러 선택해요 · JPG, PNG</p>
+            <div class="upload-actions"><button class="btn btn-primary" id="galleryBtn">🖼️ 사진 선택하기</button><button class="btn btn-light" id="cameraBtn">📸 사진 촬영하기</button></div>
+          </div>
+          <div class="typed-question">
+            <label for="problemInput">문제를 직접 입력해도 돼요</label>
+            <textarea id="problemInput" rows="3" placeholder="예: 2x + 3 = 11 또는 24 ÷ 3 + 5"></textarea>
+            <small>현재는 사칙연산과 간단한 일차방정식을 풀이할 수 있어요.</small>
+          </div>
+          <input class="file-input" id="galleryInput" type="file" accept="image/*" />
+          <input class="file-input" id="cameraInput" type="file" accept="image/*" capture="environment" />
+          <div class="preview" id="preview"><img id="previewImage" alt="선택한 문제 사진 미리보기"/><div class="preview-info"><strong id="fileName"></strong><small>문제를 잘 읽을 수 있는지 확인해 주세요.</small></div><button class="remove" id="removeBtn" aria-label="사진 삭제">×</button></div>
+          <div class="solve-row"><button class="btn btn-primary" id="solveBtn">문제 풀이 시작하기 →</button></div>
+          <div class="result" id="result" aria-live="polite"><div class="result-head"><span>📖</span> 풀이 예시 <span class="result-tag">학습 도움</span></div><div class="result-body" id="resultBody"></div></div>
+        </div>
+        <aside class="side">
+          <div class="card help-card"><h3>💡 사진을 잘 찍는 팁</h3>
+            <div class="tip"><div class="tip-icon">☀️</div><div><strong>밝은 곳에서 찍기</strong><p>그림자가 생기지 않게 해주세요.</p></div></div>
+            <div class="tip"><div class="tip-icon">📐</div><div><strong>문제를 바르게 찍기</strong><p>문제 전체가 선명하게 보이도록 해주세요.</p></div></div>
+            <div class="tip"><div class="tip-icon">✏️</div><div><strong>한 문제씩 올리기</strong><p>필요한 부분만 담으면 더 알아보기 쉬워요.</p></div></div>
+          </div>
+          <div class="card question-card"><h3>🙋 더 궁금한 게 있나요?</h3><p>풀이에서 이해가 안 되는 부분을 적어보세요.</p><div class="question-box"><input id="questionInput" placeholder="예: 왜 여기서 나누나요?"/><button id="askBtn" aria-label="질문 보내기">↑</button></div><div class="chat-response" id="chatResponse" aria-live="polite"></div></div>
+          <div class="notice"><b>🌱</b><span>숙제왕은 답을 베끼기보다 풀이를 이해하고 스스로 풀 수 있도록 도와줘요.</span></div>
+        </aside>
+      </section>
+    </main>
+    <footer>숙제왕 · 한 문제씩 이해하며 성장해요 👑</footer>
+  </div>
+  <script>
+    const galleryInput=document.getElementById('galleryInput'),cameraInput=document.getElementById('cameraInput'),dropzone=document.getElementById('dropzone');
+    const preview=document.getElementById('preview'),previewImage=document.getElementById('previewImage'),fileName=document.getElementById('fileName'),solveBtn=document.getElementById('solveBtn'),result=document.getElementById('result');
+    let imageUrl='';
+    document.getElementById('galleryBtn').addEventListener('click',()=>galleryInput.click());
+    document.getElementById('cameraBtn').addEventListener('click',()=>cameraInput.click());
+    function setFile(file){if(!file)return;if(!file.type.startsWith('image/')){alert('이미지 파일을 선택해 주세요.');return}if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(file);previewImage.src=imageUrl;fileName.textContent=file.name||'촬영한 사진';preview.style.display='flex';solveBtn.disabled=false;result.style.display='none'}
+    galleryInput.addEventListener('change',e=>setFile(e.target.files[0]));cameraInput.addEventListener('change',e=>setFile(e.target.files[0]));
+    document.getElementById('removeBtn').addEventListener('click',()=>{if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl='';galleryInput.value='';cameraInput.value='';preview.style.display='none';result.style.display='none'});
+    ['dragenter','dragover'].forEach(type=>dropzone.addEventListener(type,e=>{e.preventDefault();dropzone.classList.add('drag')}));
+    ['dragleave','drop'].forEach(type=>dropzone.addEventListener(type,e=>{e.preventDefault();dropzone.classList.remove('drag')}));
+    dropzone.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+    function solveMath(raw){
+      const text=raw.replace(/[×·]/g,'*').replace(/[÷]/g,'/').replace(/−/g,'-').replace(/,/g,'').replace(/\s+/g,'').toLowerCase();
+      if(!text)throw Error('문제를 입력해 주세요. 사진만 등록한 경우 문제를 직접 입력해야 풀이할 수 있어요.');
+      const equation=text.split('=');if(equation.length>2)throw Error('등호가 두 개 이상인 식은 아직 풀 수 없어요.');
+      function affine(source){
+        const s=source.replace(/(\d|x)\(/g,'$1*(').replace(/\)(\d|x)/g,')*$1').replace(/(\d)(x)/g,'$1*$2');let i=0;
+        const peek=()=>s[i]||'';const eat=()=>s[i++];
+        function expr(){let v=term();while(peek()==='+'||peek()==='-'){const op=eat(),r=term();v=[v[0]+(op==='+'?r[0]:-r[0]),v[1]+(op==='+'?r[1]:-r[1])]}return v}
+        function term(){let v=factor();while(peek()==='*'||peek()==='/'){const op=eat(),r=factor();if(op==='*'){if(v[0]&&r[0])throw Error('x가 곱해진 항끼리의 곱셈은 아직 지원하지 않아요.');v=[v[0]*r[1]+r[0]*v[1],v[1]*r[1]]}else{if(r[0]||r[1]===0)throw Error('문자를 포함한 식으로 나누거나 0으로 나눌 수 없어요.');v=[v[0]/r[1],v[1]/r[1]]}}return v}
+        function factor(){if(peek()==='+'){eat();return factor()}if(peek()==='-'){eat();const v=factor();return[-v[0],-v[1]]}if(peek()==='('){eat();const v=expr();if(eat()!==')')throw Error('괄호를 확인해 주세요.');return v}if(peek()==='x'){eat();return[1,0]}const m=s.slice(i).match(/^\d+(\.\d+)?/);if(!m)throw Error('숫자, x, 사칙연산 기호만 포함된 문제를 입력해 주세요.');i+=m[0].length;return[0,Number(m[0])]}
+        const value=expr();if(i<s.length)throw Error('식의 기호나 괄호를 확인해 주세요.');return value
+      }
+      if(equation.length===2){const left=affine(equation[0]),right=affine(equation[1]),a=left[0]-right[0],b=right[1]-left[1];if(!a)throw Error(b?'해가 없는 방정식이에요.':'모든 수가 해가 되는 방정식이에요.');const x=b/a;return `<strong>답: x = ${Number(x.toFixed(6))}</strong>\n\n1. x가 있는 항을 왼쪽, 숫자 항을 오른쪽으로 모아요.\n2. 양변을 정리하면 ${a}x = ${b}예요.\n3. 양변을 ${a}로 나누면 x = ${Number(x.toFixed(6))}예요.`}
+      const value=affine(text);if(value[0])throw Error('x가 있는 식은 등호를 포함한 방정식으로 입력해 주세요.');return `<strong>답: ${Number(value[1].toFixed(6))}</strong>\n\n사칙연산의 순서(괄호, 곱셈·나눗셈, 덧셈·뺄셈)에 따라 계산했어요.`
+    }
+    solveBtn.addEventListener('click',()=>{const body=document.getElementById('resultBody');try{body.innerHTML=solveMath(document.getElementById('problemInput').value);result.style.display='block'}catch(error){body.textContent=error.message;result.style.display='block'}result.scrollIntoView({behavior:'smooth',block:'nearest'})});
+    function ask(){const input=document.getElementById('questionInput'),box=document.getElementById('chatResponse'),q=input.value.trim();if(!q){input.focus();return}box.textContent='질문을 적었어요: “'+q+'” — 실제 AI 답변 기능은 아직 연결되지 않은 시안입니다.';box.style.display='block';input.value=''}
+    document.getElementById('askBtn').addEventListener('click',ask);document.getElementById('questionInput').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+    document.querySelectorAll('.subject-pill').forEach(pill=>pill.addEventListener('click',()=>{document.querySelectorAll('.subject-pill').forEach(item=>item.classList.remove('active'));pill.classList.add('active')}));
+  </script>
+</body>
+</html>

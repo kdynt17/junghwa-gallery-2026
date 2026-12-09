@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head><script>/* gallery: keep everything inside this frame */(function(){try{window.open=function(u){if(u){try{location.href=u}catch(e){}}return null};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[target]'):null;if(a&&a.target!=='_self'){a.target='_self'}},true);var f=HTMLFormElement.prototype.submit;}catch(e){}})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10241f">
+  <title>끝까지 달려! — 러닝 챌린지</title>
+  <style>
+    :root{color-scheme:dark;--ink:#eff8e9;--muted:#b4c9b9;--lime:#d7ff72;--mint:#77e6b2;--panel:#142c26;--line:#456458}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px 14px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% -10%,#365c48 0,#14251f 53%,#0d1715 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    .app{width:min(100%,800px)}.top{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 14px}.eyebrow{margin:0;color:var(--lime);font-size:.76rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.title{margin:3px 0 0;font-size:clamp(1.7rem,5vw,2.55rem);line-height:1.12;letter-spacing:-.045em}.tag{margin:0 0 3px;color:var(--muted);font-size:.9rem;text-align:right}
+    .card{overflow:hidden;border:1px solid #537365;border-radius:23px;background:linear-gradient(145deg,#19352d,#10231f);box-shadow:0 28px 80px #0008}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 16px 10px}.stat{min-width:0;padding:9px 12px;border:1px solid #355448;border-radius:13px;background:#0c1a17}.label{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.04em}.value{display:block;margin-top:2px;color:#f6ffe9;font-size:clamp(1.05rem,3.6vw,1.4rem);font-weight:850;font-variant-numeric:tabular-nums}.value small{font-size:.7em;color:var(--muted)}
+    .progress-wrap{padding:0 18px 13px}.progress-label{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--muted);font-size:.76rem;font-weight:750}.track{height:8px;overflow:hidden;border-radius:99px;background:#30473d}.bar{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#76e2a4,var(--lime));transition:width .16s}
+    .stage{position:relative;background:#17261f}.stage:before{position:absolute;inset:0;z-index:0;background:linear-gradient(#d9f28c09 1px,transparent 1px);background-size:100% 70px;content:"";pointer-events:none}canvas{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:760/470;touch-action:none}
+    .overlay{position:absolute;z-index:3;inset:0;display:grid;place-items:center;padding:20px;background:#0b1714bb;backdrop-filter:blur(5px);text-align:center}.overlay[hidden]{display:none}.message{width:min(100%,440px);padding:24px 20px;border:1px solid #7d9d82;border-radius:22px;background:#122720ee;box-shadow:0 18px 50px #0007}.badge{display:inline-block;padding:5px 10px;border-radius:99px;background:#d7ff7222;color:var(--lime);font-size:.76rem;font-weight:850;letter-spacing:.08em}.message h2{margin:10px 0 5px;font-size:clamp(1.6rem,6vw,2.25rem);letter-spacing:-.04em}.message p{margin:0;color:#c7d9ca;line-height:1.6}.primary{margin-top:17px;padding:12px 22px;border:0;border-radius:13px;background:var(--lime);color:#172117;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #84a642;transition:transform .12s,filter .12s}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #84a642}
+    .under{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 14px;color:var(--muted);font-size:.82rem}.tip strong{color:var(--lime)}.sound{padding:7px 10px;border:1px solid #456458;border-radius:10px;background:#10221d;color:var(--ink);font:inherit;font-weight:750;cursor:pointer}.mobile-controls{display:none;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 14px 15px}.control{min-height:48px;border:1px solid #638373;border-radius:13px;background:#203d31;color:var(--ink);font:inherit;font-weight:850;touch-action:none;user-select:none}.control:active{background:#375c47;transform:translateY(1px)}.control.jump{background:#536f31;border-color:#a9ce59;color:#f4ffdc}
+    @media(max-width:620px){body{padding:12px 9px}.top{align-items:start}.tag{max-width:125px;font-size:.76rem}.hud{gap:6px;padding:10px 10px 8px}.stat{padding:7px 8px}.label{font-size:.64rem}.progress-wrap{padding:0 12px 10px}.under{padding:10px 12px 12px;font-size:.74rem}.mobile-controls{display:grid}.card{border-radius:18px}.message{padding:19px 15px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top"><div><p class="eyebrow">RUN · DODGE · FINISH</p><h1 class="title">끝까지 달려!</h1></div><p class="tag">한 걸음씩, 결승선까지 🏁</p></header>
+    <section class="card" aria-label="러닝 게임">
+      <div class="hud" aria-live="polite">
+        <div class="stat"><span class="label">점수</span><span class="value" id="score">0</span></div>
+        <div class="stat"><span class="label">달린 거리</span><span class="value"><span id="distance">0</span><small> m</small></span></div>
+        <div class="stat"><span class="label">최고 점수</span><span class="value" id="best">0</span></div>
+        <div class="stat"><span class="label">남은 체력</span><span class="value" id="lives">♥ ♥ ♥</span></div>
+      </div>
+      <div class="progress-wrap"><div class="progress-label"><span id="stageLabel">스테이지 1 · 숲길 코스</span><span>목표 <b id="goalLabel">500</b>m</span></div><div class="track"><div class="bar" id="progress"></div></div></div>
+      <div class="stage"><canvas id="game" width="760" height="470" aria-label="세 개의 길에서 장애물을 피하며 결승선까지 달리세요"></canvas>
+        <div class="overlay" id="overlay"><div class="message"><span class="badge" id="badge">오늘의 러닝 챌린지</span><h2 id="overlayTitle">결승선까지 달려볼까요?</h2><p id="overlayText">장애물을 피하고 목표 거리까지 달려요.<br>한 번에 한 걸음씩, 충분히 해낼 수 있어요!</p><button class="primary" id="start">달리기 시작</button></div></div>
+      </div>
+      <div class="under"><span class="tip"><strong>조작</strong>　← → 이동　·　↑ / Space 점프　·　↓ 숙이기</span><button class="sound" id="sound" type="button" aria-pressed="false">♫ 소리 켜기</button></div>
+      <div class="mobile-controls" aria-label="터치 조작"><button class="control" id="left" aria-label="왼쪽 이동">←</button><button class="control jump" id="jump">점프 ↗</button><button class="control" id="duck">숙이기 ↘</button><button class="control" id="right" aria-label="오른쪽 이동">→</button></div>
+    </section>
+  </main>
+  <script>
+  (()=>{
+    const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
+    const $=s=>document.querySelector(s),scoreEl=$('#score'),distanceEl=$('#distance'),bestEl=$('#best'),livesEl=$('#lives'),progressEl=$('#progress'),overlay=$('#overlay');
+    const W=760,H=470,lanes=[250,380,510],goalPerStage=500;
+    let state='ready',runner=null,obstacles=[],coins=[],last=0,elapsed=0,distance=0,score=0,lives=3,stage=1,roadOffset=0,spawn=1,keys={},soundOn=false,audio=null,nextStagePending=false;
+    let best=0;try{best=Number(localStorage.getItem('run-finish-best'))||0}catch{}bestEl.textContent=best;
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    function start(){state='running';nextStagePending=false;runner={lane:1,y:344,vy:0,duck:0,invuln:0};obstacles=[];coins=[];elapsed=0;distance=0;score=0;lives=3;stage=1;roadOffset=0;spawn=.9;last=0;keys={};updateHud();overlay.hidden=true;requestAnimationFrame(loop)}
+    function continueStage(){nextStagePending=false;state='running';obstacles=[];coins=[];runner.invuln=1.2;spawn=.8;last=0;overlay.hidden=true;requestAnimationFrame(loop)}
+    function updateHud(){scoreEl.textContent=score;distanceEl.textContent=Math.floor(distance);livesEl.textContent=lives>0?('♥ '.repeat(lives).trim()):'—';$('#stageLabel').textContent=`스테이지 ${stage} · ${['숲길 코스','강변 코스','산길 코스'][Math.min(stage-1,2)]}`;$('#goalLabel').textContent=stage*goalPerStage;progressEl.style.width=`${Math.min(100,distance/(stage*goalPerStage)*100)}%`}
+    function sound(f=440,d=.08){if(!soundOn)return;try{audio??=new AudioContext();const osc=audio.createOscillator(),gain=audio.createGain();osc.frequency.value=f;gain.gain.setValueAtTime(.08,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+d)}catch{}}
+    function wave(){const open=Math.floor(Math.random()*3),blocked=[0,1,2].filter(x=>x!==open);blocked.forEach((lane,i)=>{const r=Math.random();obstacles.push({lane,y:-90,type:i===0?'wall':r<.42?'hurdle':r<.73?'beam':'wall',hit:false,passed:false})});if(Math.random()<.55)coins.push({lane:open,y:-36,got:false})}
+    function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+    function drawRunner(){if(!runner)return;const x=lanes[runner.lane],ducking=runner.duck>0,y=runner.y+(ducking?24:0);ctx.save();if(runner.invuln>0&&Math.floor(elapsed*14)%2)ctx.globalAlpha=.4;
+      ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,y+61,24,7,0,0,Math.PI*2);ctx.fill();
+      ctx.lineCap='round';ctx.lineWidth=8;ctx.strokeStyle='#f6dcad';if(!ducking){const swing=Math.sin(elapsed*15)*9;ctx.beginPath();ctx.moveTo(x-6,y+43);ctx.lineTo(x-12+swing,y+58);ctx.moveTo(x+6,y+43);ctx.lineTo(x+12-swing,y+58);ctx.stroke()}
+      ctx.fillStyle='#ffbd59';roundRect(x-17,y+14,34,33,10);ctx.fillStyle='#e8f5cf';roundRect(x-4,y+20,8,19,4);ctx.fillStyle='#e9b98e';ctx.beginPath();ctx.arc(x,y+7,14,0,Math.PI*2);ctx.fill();ctx.fillStyle='#304237';roundRect(x-13,y-3,26,9,5);ctx.fillStyle='#426a4a';roundRect(x-16,y+3,32,6,3);ctx.restore()}
+    function drawObstacle(o){const x=lanes[o.lane];if(o.type==='hurdle'){ctx.fillStyle='#f4a640';roundRect(x-43,o.y+33,86,24,7);ctx.fillStyle='#ffe0a0';roundRect(x-43,o.y+33,86,6,4);ctx.fillStyle='#422d1b';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('점프!',x,o.y+50)}else if(o.type==='beam'){ctx.fillStyle='#9670df';roundRect(x-47,o.y,94,18,7);ctx.fillStyle='#7552bd';roundRect(x-39,o.y+15,10,46,5);roundRect(x+29,o.y+15,10,46,5);ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('숙이기',x,o.y+13)}else{ctx.fillStyle='#d96b55';roundRect(x-38,o.y,76,65,10);ctx.fillStyle='#f9a177';roundRect(x-38,o.y+9,76,9,4);ctx.fillStyle='#5b302b';roundRect(x-23,o.y+24,46,28,5);ctx.fillStyle='#fff1dc';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('옆으로!',x,o.y+43)}}
+    function draw(){ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,stage===1?'#b4d983':stage===2?'#a2d8c4':'#dbc68d');sky.addColorStop(.46,'#e7dfad');sky.addColorStop(.47,'#426344');sky.addColorStop(1,'#253f31');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+      // Distant hills and trees
+      ctx.fillStyle='#63875a';ctx.beginPath();ctx.moveTo(0,210);for(let x=0;x<=W;x+=80)ctx.quadraticCurveTo(x+40,145+Math.sin(x)*10,x+80,210);ctx.lineTo(W,260);ctx.lineTo(0,260);ctx.fill();
+      for(let i=0;i<12;i++){const x=i*75+((roadOffset*.28)%75)-75;ctx.fillStyle=i%2?'#426b49':'#537d50';ctx.beginPath();ctx.arc(x,188+(i%3)*13,26,0,Math.PI*2);ctx.fill();ctx.fillStyle='#795d40';ctx.fillRect(x-4,199+(i%3)*13,8,38)}
+      ctx.fillStyle='#3c5942';ctx.fillRect(130,0,500,H);ctx.fillStyle='#ab9364';ctx.fillRect(145,0,470,H);ctx.fillStyle='#b9a278';ctx.fillRect(157,0,446,H);ctx.fillStyle='#879366';ctx.fillRect(174,0,412,H);
+      ctx.strokeStyle='#eff4d866';ctx.lineWidth=3;ctx.setLineDash([23,20]);ctx.lineDashOffset=-roadOffset;[315,445].forEach(x=>{ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()});ctx.setLineDash([]);
+      // road markers
+      ctx.fillStyle='#f2e6bd';for(let y=-50+(roadOffset%90);y<H;y+=90){ctx.fillRect(151,y,6,27);ctx.fillRect(603,y,6,27)}
+      // distant finish gate near stage end
+      if(distance%(goalPerStage)<90){ctx.fillStyle='#f7f4d9';ctx.fillRect(190,64,380,12);ctx.fillRect(199,74,8,68);ctx.fillRect(553,74,8,68);ctx.fillStyle='#e76458';for(let i=0;i<10;i++)ctx.fillRect(200+i*36,76,18,16);ctx.fillStyle='#20372b';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText('FINISH',380,70)}
+      coins.forEach(c=>{if(c.got)return;const x=lanes[c.lane];ctx.fillStyle='#ffd85f';ctx.beginPath();ctx.arc(x,c.y,10,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff1a2';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#7b5920';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('★',x,c.y+4)});
+      obstacles.forEach(drawObstacle);drawRunner();ctx.fillStyle='#14271edb';roundRect(22,18,116,33,11);ctx.fillStyle='#eff8e9';ctx.font='bold 13px system-ui';ctx.textAlign='left';ctx.fillText(`S T A G E  ${stage}`,36,40);
+    }
+    function show(title,text,badge,button){state='over';$('#overlayTitle').textContent=title;$('#overlayText').innerHTML=text;$('#badge').textContent=badge;$('#start').textContent=button;overlay.hidden=false;draw()}
+    function advanceStage(){stage++;score+=250;sound(720,.18);obstacles=[];coins=[];runner.invuln=1.2;updateHud();nextStagePending=true;show(`스테이지 ${stage-1} 완주!`,`정말 멋지게 달렸어요!<br>숨을 한 번 고르고 다음 코스에 도전해요.`,`🏁 완주 성공`,`다음 코스 달리기`)}
+    function endGame(won=false){nextStagePending=false;if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem('run-finish-best',best)}catch{}}show(won?'완주 성공!':'다음엔 더 멀리! ',won?`모든 코스를 달렸어요!<br>오늘의 점수는 <b>${score}</b>점이에요.`:`${Math.floor(distance)}m까지 달렸어요. 점수 <b>${score}</b>점!<br>다시 달리면 기록을 이어갈 수 있어요.`,won?'🏆 마라톤 완주':'👏 도전 완료','다시 달리기')}
+    function loop(now){if(state!=='running')return;const dt=Math.min((now-last)/1000||0,.04);last=now;elapsed+=dt;const oldStage=stage;distance+=dt*(22+Math.min(stage*1.2,7));if(stage>3){endGame(true);return}if(Math.floor(distance/goalPerStage)+1>stage){advanceStage();updateHud();return}roadOffset=(roadOffset+dt*(185+stage*18))%90;runner.duck=Math.max(0,runner.duck-dt);runner.invuln=Math.max(0,runner.invuln-dt);runner.y+=runner.vy*dt;runner.vy+=1450*dt;if(runner.y>344){runner.y=344;runner.vy=0}
+      spawn-=dt;if(spawn<=0){wave();spawn=Math.max(.67,1.22-stage*.1)+Math.random()*.32}const speed=230+stage*17+Math.min(distance*.16,80),px=lanes[runner.lane],bottom=runner.y+(runner.duck>0?46:62);
+      obstacles.forEach(o=>{o.y+=speed*dt;const near=Math.abs(lanes[o.lane]-px)<61,top=o.y+(o.type==='hurdle'?33:0),foot=o.y+(o.type==='hurdle'?57:o.type==='wall'?65:61);const overlap=near&&foot>runner.y+10&&top<bottom;const safe=o.type==='hurdle'?runner.y<326:o.type==='beam'?runner.duck>0: false;if(overlap&&!safe&&!o.hit&&runner.invuln<=0){o.hit=true;lives--;runner.invuln=1.15;sound(150,.15);updateHud();if(lives<=0){endGame();return}}if(!o.passed&&o.y>runner.y+65){o.passed=true;if(!o.hit){score+=20;updateHud()}}});if(state!=='running')return;
+      coins.forEach(c=>{c.y+=speed*dt;if(!c.got&&c.y>runner.y-20&&c.y<runner.y+65&&Math.abs(lanes[c.lane]-px)<45){c.got=true;score+=100;sound(820,.1);updateHud()}});obstacles=obstacles.filter(o=>o.y<H+100);coins=coins.filter(c=>c.y<H+30&&!c.got);updateHud();draw();requestAnimationFrame(loop)}
+    function move(n){if(state==='running')runner.lane=clamp(runner.lane+n,0,2)}function jump(){if(state==='running'&&runner.y>=344){runner.vy=-590;runner.duck=0;sound(520,.08)}}function duck(){if(state==='running'){runner.duck=.8;sound(330,.06)}}
+    $('#start').addEventListener('click',()=>nextStagePending?continueStage():start());$('#left').addEventListener('click',()=>move(-1));$('#right').addEventListener('click',()=>move(1));$('#jump').addEventListener('click',jump);$('#duck').addEventListener('click',duck);
+    window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();if(keys[k])return;keys[k]=true;if(state!=='running'){if(k===' '||k==='enter')start();return}if(k==='arrowleft'||k==='a')move(-1);if(k==='arrowright'||k==='d')move(1);if(k==='arrowup'||k==='w'||k===' ')jump();if(k==='arrowdown'||k==='s')duck()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>keys={});
+    $('#sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫ 소리 켜짐':'♫ 소리 켜기';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn)sound(600,.1)});
+    draw();
+  })();
+  </script>
+</body>
+</html>
