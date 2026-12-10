@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>분실물 탐정 — 우리 학교 분실물·습득물 통합 아카이브</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard 웹폰트 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: #F8FAFC;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+            letter-spacing: -0.015em;
+        }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* 글래스모피즘 상단 바 */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+        }
+
+        /* 다층 레이어드 소프트 그림자 */
+        .soft-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 16px -4px rgba(15, 23, 42, 0.04);
+        }
+
+        /* 카드 호버 마이크로 인터랙션 */
+        .item-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+        }
+        .item-card:hover {
+            transform: translateY(-4px);
+            border-color: #CBD5E1;
+            box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Bento 액션 카드 호버 */
+        .bento-action {
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bento-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.1);
+        }
+
+        /* 뷰 전환 페이드 인 */
+        .view-section {
+            animation: viewEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes viewEnter {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 모달 애니메이션 */
+        .modal-backdrop {
+            animation: fadeInBg 0.2s ease-out;
+        }
+        .modal-panel {
+            animation: slideUpModal 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeInBg {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUpModal {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* 토스트 알림 애니메이션 */
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        .toast-show {
+            animation: toastSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 커스텀 셀렉트 화살표 */
+        select.modern-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.85rem center;
+            background-size: 1rem;
+            padding-right: 2.4rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- ==================== 상단 글래스모피즘 네비게이션 ==================== -->
+    <header class="sticky top-0 z-30 glass-header">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- 브랜드 로고 -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-600 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[17px] sm:text-lg font-extrabold tracking-tight text-slate-900">분실물 탐정</span>
+                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200/80">
+                        CAMPUS ARCHIVE
+                    </span>
+                </div>
+            </button>
+
+            <!-- 세그먼트 컨트롤 네비게이션 -->
+            <nav class="inline-flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70" aria-label="주요 메뉴">
+                <button onclick="navigateTo('home')" id="nav-home" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-bold bg-white text-slate-900 shadow-xs transition-all">
+                    홈
+                </button>
+                <button onclick="navigateTo('list')" id="nav-list" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-500 hover:text-slate-900 transition-all">
+                    탐색하기
+                </button>
+                <button onclick="openRegisterForm('lost')" id="nav-register" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-500 hover:text-slate-900 transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                    <span>등록하기</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24">
+
+        <!-- ==================== 1. 메인 대시보드 (Bento Grid) ==================== -->
+        <section id="view-home" class="view-section space-y-7">
+
+            <!-- 미니멀 에디토리얼 히어로 배너 -->
+            <div class="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-lg">
+                <!-- 은은한 배경 그라데이션 오브 -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-500/25 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-teal-500/15 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div class="space-y-2.5 max-w-xl">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-indigo-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            우리 학교 분실물 · 습득물 실시간 연결
+                        </div>
+                        <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-[1.28] text-white">
+                            사라진 소지품의 단서를 찾고,<br class="hidden sm:inline"> 주인의 품으로 안전하게 돌려주세요.
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            장소와 특징만 간편하게 기록하면 학교 친구들과 선생님이 함께 찾아드립니다.
+                        </p>
+                    </div>
+
+                    <div class="shrink-0">
+                        <button onclick="navigateTo('list')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm shadow-sm transition-all">
+                            <span>전체 목록 둘러보기</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento 스타일 핵심 액션 3종 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+                <!-- 카드 1: 탐색 -->
+                <button onclick="navigateTo('list')" class="bento-action soft-card rounded-3xl p-5 text-left flex sm:flex-col justify-between items-center sm:items-start gap-4 group">
+                    <div class="flex items-center sm:w-full justify-between gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center text-lg shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <span class="hidden sm:inline-flex w-8 h-8 rounded-full bg-slate-50 text-slate-400 items-center justify-center group-hover:bg-slate-100 group-hover:text-slate-900 transition-colors">
+                            <i class="fa-solid fa-arrow-up-right text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="flex-1 sm:mt-4">
+                        <div class="font-bold text-slate-900 text-[15px] sm:text-base">분실물·습득물 찾기</div>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">종류·색상·장소 필터로 내 물건 검색</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300 sm:hidden"></i>
+                </button>
+
+                <!-- 카드 2: 분실물 등록 -->
+                <button onclick="openRegisterForm('lost')" class="bento-action soft-card rounded-3xl p-5 text-left flex sm:flex-col justify-between items-center sm:items-start gap-4 group">
+                    <div class="flex items-center sm:w-full justify-between gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center text-lg shrink-0 group-hover:bg-rose-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <span class="hidden sm:inline-flex w-8 h-8 rounded-full bg-slate-50 text-slate-400 items-center justify-center group-hover:bg-rose-50 group-hover:text-rose-600 transition-colors">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="flex-1 sm:mt-4">
+                        <div class="font-bold text-slate-900 text-[15px] sm:text-base">분실물 등록하기</div>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">잃어버린 소지품 정보 제보 요청</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300 sm:hidden"></i>
+                </button>
+
+                <!-- 카드 3: 습득물 등록 -->
+                <button onclick="openRegisterForm('found')" class="bento-action soft-card rounded-3xl p-5 text-left flex sm:flex-col justify-between items-center sm:items-start gap-4 group">
+                    <div class="flex items-center sm:w-full justify-between gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 border border-teal-100 flex items-center justify-center text-lg shrink-0 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <span class="hidden sm:inline-flex w-8 h-8 rounded-full bg-slate-50 text-slate-400 items-center justify-center group-hover:bg-teal-50 group-hover:text-teal-600 transition-colors">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="flex-1 sm:mt-4">
+                        <div class="font-bold text-slate-900 text-[15px] sm:text-base">습득물 등록하기</div>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">발견한 물건 사진 올리고 주인 찾기</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300 sm:hidden"></i>
+                </button>
+            </div>
+
+            <!-- 미니멀 현황 스탯 바 -->
+            <div class="soft-card rounded-3xl p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                        <h2 class="text-sm font-bold text-slate-800">실시간 아카이브 현황</h2>
+                    </div>
+                    <button onclick="resetSampleData()" class="text-xs font-medium text-slate-400 hover:text-slate-700 transition flex items-center gap-1" title="초기 샘플 데이터 6종으로 복원">
+                        <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                        <span>샘플 데이터 복원</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="rounded-2xl bg-rose-50/60 border border-rose-100/80 p-3.5 sm:p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-rose-700">분실 중</span>
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        </div>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span id="stat-lost" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
+                            <span class="text-xs font-medium text-slate-500">건</span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-teal-50/60 border border-teal-100/80 p-3.5 sm:p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-teal-700">주인 찾는 습득물</span>
+                            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                        </div>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span id="stat-found" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
+                            <span class="text-xs font-medium text-slate-500">건</span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-100/80 border border-slate-200/80 p-3.5 sm:p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">찾음 완료</span>
+                            <i class="fa-solid fa-check text-[10px] text-slate-500"></i>
+                        </div>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span id="stat-resolved" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
+                            <span class="text-xs font-medium text-slate-500">건</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 최근 등록된 물건 (3열 그리드) -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">최근 등록된 소지품</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">방금 올라온 분실물과 습득물 단서를 확인하세요.</p>
+                    </div>
+                    <button onclick="navigateTo('list')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition">
+                        <span>전체 보기</span>
+                        <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    </button>
+                </div>
+
+                <div id="recent-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JS로 최근 카드 렌더링 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 분실물 / 습득물 등록 화면 ==================== -->
+        <section id="view-register" class="view-section hidden max-w-2xl mx-auto">
+            <!-- 상단 뒤로가기 및 타이틀 -->
+            <div class="mb-5 flex items-center justify-between">
+                <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 transition">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                    <span>홈으로 돌아가기</span>
+                </button>
+                <span class="text-xs font-medium text-slate-400">필수 항목 (<span class="text-rose-500">*</span>)</span>
+            </div>
+
+            <div class="soft-card rounded-3xl overflow-hidden">
+                <!-- 세그먼트 스위치 헤더 (분실물 vs 습득물) -->
+                <div class="p-4 sm:p-6 pb-0">
+                    <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-slate-100 border border-slate-200/70">
+                        <button type="button" id="tab-lost" onclick="switchRegisterType('lost')" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                            <span>분실물 등록 (잃어버렸어요)</span>
+                        </button>
+                        <button type="button" id="tab-found" onclick="switchRegisterType('found')" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                            <span>습득물 등록 (주웠어요)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 등록 폼 -->
+                <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="p-5 sm:p-7 space-y-6" novalidate>
+                    <input type="hidden" id="reg-type" value="lost">
+
+                    <!-- 상태별 안내 콜아웃 -->
+                    <div id="reg-guide-box" class="p-4 rounded-2xl text-xs sm:text-[13px] flex items-start gap-3 bg-rose-50/80 text-rose-900 border border-rose-200/80">
+                        <i id="reg-guide-icon" class="fa-solid fa-circle-info mt-0.5 text-rose-600 text-sm"></i>
+                        <span id="reg-guide-text" class="leading-relaxed">잃어버린 물건의 특징과 마지막으로 본 장소를 자세히 적어주세요!</span>
+                    </div>
+
+                    <!-- 1. 사진 업로드 영역 -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-sm font-bold text-slate-800">
+                                물건 사진 첨부
+                            </label>
+                            <span class="text-xs text-slate-400">선택 사항 · 미첨부 시 기본 아이콘 표시</span>
+                        </div>
+
+                        <div class="relative">
+                            <!-- 업로드 전 드롭존 스타일 버튼 -->
+                            <label id="photo-upload-dropzone" for="reg-photo" class="cursor-pointer flex flex-col items-center justify-center w-full h-40 rounded-2xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 hover:bg-indigo-50/30 transition-all group">
+                                <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-500 group-hover:text-indigo-600 group-hover:scale-105 transition-all mb-2.5">
+                                    <i class="fa-solid fa-camera text-base"></i>
+                                </div>
+                                <span class="text-xs sm:text-sm font-bold text-slate-700 group-hover:text-indigo-700">클릭하거나 사진을 올려주세요</span>
+                                <span class="text-[11px] text-slate-400 mt-1">JPG, PNG, HEIC 이미지 자동 최적화 지원</span>
+                            </label>
+
+                            <!-- 업로드 후 썸네일 미리보기 + 우측 상단 삭제(×) 버튼 -->
+                            <div id="photo-preview-wrapper" class="hidden relative w-full sm:w-56 h-44 rounded-2xl border border-slate-200 bg-slate-100 overflow-hidden shadow-xs">
+                                <img id="photo-preview-img" src="" alt="첨부 사진 미리보기" class="w-full h-full object-cover">
+                                <button type="button" onclick="removeSelectedPhoto()" aria-label="사진 삭제" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-slate-900/75 hover:bg-rose-600 text-white flex items-center justify-center text-xs shadow-md backdrop-blur-xs transition">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                                <label for="reg-photo" class="cursor-pointer absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-white/90 hover:bg-white text-slate-800 text-[11px] font-bold shadow-xs backdrop-blur-xs transition">
+                                    사진 변경
+                                </label>
+                            </div>
+
+                            <input type="file" id="reg-photo" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                        </div>
+                    </div>
+
+                    <!-- 2. 물건 종류 & 대표 색상 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label for="reg-category" class="block text-sm font-bold text-slate-800">
+                                물건 종류 <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="reg-category" required class="modern-select w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition">
+                                <option value="">종류를 선택하세요</option>
+                                <option value="필통/학용품">✏️ 필통 / 학용품</option>
+                                <option value="우산">☂️ 우산</option>
+                                <option value="물통/텀블러">🥤 물통 / 텀블러</option>
+                                <option value="의류/체육복">👕 의류 / 체육복</option>
+                                <option value="실내화/신발">👟 실내화 / 신발</option>
+                                <option value="전자기기/이어폰">🎧 전자기기 / 이어폰</option>
+                                <option value="지갑/카드">💳 지갑 / 카드</option>
+                                <option value="기타">📦 기타 물건</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="reg-color" class="block text-sm font-bold text-slate-800">
+                                대표 색상 <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="reg-color" required class="modern-select w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition">
+                                <option value="">색상을 선택하세요</option>
+                                <option value="검정">⚫ 검정</option>
+                                <option value="흰색">⚪ 흰색</option>
+                                <option value="파랑/하늘">🔵 파랑 / 하늘</option>
+                                <option value="빨강/분홍">🔴 빨강 / 분홍</option>
+                                <option value="노랑/주황">🟡 노랑 / 주황</option>
+                                <option value="초록">🟢 초록</option>
+                                <option value="보라">🟣 보라</option>
+                                <option value="회색/은색">🔘 회색 / 은색</option>
+                                <option value="기타">🌈 기타 / 무늬 있음</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 3. 장소 선택 & 날짜/시간 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label for="reg-place-select" id="label-place" class="block text-sm font-bold text-slate-800">
+                                마지막으로 본 장소 <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="reg-place-select" onchange="toggleCustomPlaceInput()" required class="modern-select w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition">
+                                <option value="">장소를 선택하세요</option>
+                                <option value="교실">🏫 교실</option>
+                                <option value="복도">🚶 복도</option>
+                                <option value="급식실">🍱 급식실</option>
+                                <option value="운동장">⚽ 운동장</option>
+                                <option value="체육관/강당">🏀 체육관 / 강당</option>
+                                <option value="도서관">📚 도서관</option>
+                                <option value="화장실">🚻 화장실</option>
+                                <option value="보건실/교무실">🏥 보건실 / 교무실</option>
+                                <option value="기타">✍️ 직접 입력하기</option>
+                            </select>
+                            <input type="text" id="reg-place-detail" placeholder="세부 위치 (예: 2학년 3반 사물함 위)" class="mt-2 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="reg-datetime" id="label-datetime" class="block text-sm font-bold text-slate-800">
+                                마지막으로 본 날짜/시간 <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="reg-datetime" required placeholder="예: 오늘 점심시간 (12:30경)" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition">
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <button type="button" onclick="setQuickTime('오늘 아침 등교 시간')" class="text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded-lg transition">오늘 아침</button>
+                                <button type="button" onclick="setQuickTime('오늘 점심시간')" class="text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded-lg transition">점심시간</button>
+                                <button type="button" onclick="setQuickTime('오늘 방과 후')" class="text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded-lg transition">방과 후</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. 상세 특징 -->
+                    <div class="space-y-1.5">
+                        <label for="reg-features" class="block text-sm font-bold text-slate-800">
+                            물건의 상세 특징 <span class="text-rose-500">*</span>
+                        </label>
+                        <textarea id="reg-features" rows="3" required placeholder="주인을 확인할 수 있는 특징을 자세히 적어주세요.&#10;예) 지퍼에 노란색 곰돌이 키링이 달려 있고, 안쪽에 샤프 3자루가 들어있습니다." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- 5. 보관 위치 또는 연락 방법 -->
+                    <div class="space-y-1.5">
+                        <label for="reg-contact" id="label-contact" class="block text-sm font-bold text-slate-800">
+                            찾았을 때 연락받을 반/이름 <span class="text-xs font-normal text-slate-400">(선택)</span>
+                        </label>
+                        <input type="text" id="reg-contact" placeholder="예: 담당 교사에게 알려주세요!" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition">
+                    </div>
+
+                    <!-- 유효성 검사 에러 메시지 -->
+                    <div id="reg-error-msg" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold flex items-center gap-2"></div>
+
+                    <!-- 하단 제출 버튼 -->
+                    <div class="pt-2 flex items-center gap-3">
+                        <button type="button" onclick="navigateTo('home')" class="w-1/3 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                            취소
+                        </button>
+                        <button type="submit" id="btn-submit-register" class="w-2/3 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check"></i>
+                            <span id="btn-submit-text">분실물 등록 완료하기</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 탐색하기 (목록 및 다중 필터 화면) ==================== -->
+        <section id="view-list" class="view-section hidden space-y-5">
+            <!-- 헤더 영역 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">소지품 탐색하기</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">키워드와 조건 필터를 조합해 잃어버린 물건을 찾아보세요.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openRegisterForm('lost')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus text-[10px]"></i>
+                        <span>분실물 등록</span>
+                    </button>
+                    <button onclick="openRegisterForm('found')" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus text-[10px]"></i>
+                        <span>습득물 등록</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 통합 필터 바 컨테이너 -->
+            <div class="soft-card rounded-3xl p-4 sm:p-5 space-y-4">
+                <!-- 상단 구분 필터 칩 & 완료 토글 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
+                    <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl">
+                        <button type="button" onclick="setFilterType('all')" id="filter-type-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition">
+                            전체
+                        </button>
+                        <button type="button" onclick="setFilterType('lost')" id="filter-type-lost" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 transition flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                            <span>분실물</span>
+                        </button>
+                        <button type="button" onclick="setFilterType('found')" id="filter-type-found" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 transition flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                            <span>습득물</span>
+                        </button>
+                    </div>
+
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-600 select-none">
+                        <input type="checkbox" id="filter-include-resolved" checked onchange="applyFilters()" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                        <span>찾음 완료 항목 포함</span>
+                    </label>
+                </div>
+
+                <!-- 검색 입력창 + 드롭다운 3종 통합 그리드 -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                    <!-- 키워드 검색 -->
+                    <div class="md:col-span-5 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="filter-keyword" oninput="applyFilters()" placeholder="특징, 장소, 물건명 검색..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition">
+                    </div>
+
+                    <!-- 드롭다운 3종 -->
+                    <div class="md:col-span-7 grid grid-cols-3 gap-2">
+                        <select id="filter-category" onchange="applyFilters()" class="modern-select px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs font-medium text-slate-700 focus:outline-none focus:border-indigo-500 transition">
+                            <option value="">모든 종류</option>
+                            <option value="필통/학용품">필통/학용품</option>
+                            <option value="우산">우산</option>
+                            <option value="물통/텀블러">물통/텀블러</option>
+                            <option value="의류/체육복">의류/체육복</option>
+                            <option value="실내화/신발">실내화/신발</option>
+                            <option value="전자기기/이어폰">전자기기/이어폰</option>
+                            <option value="지갑/카드">지갑/카드</option>
+                            <option value="기타">기타</option>
+                        </select>
+
+                        <select id="filter-color" onchange="applyFilters()" class="modern-select px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs font-medium text-slate-700 focus:outline-none focus:border-indigo-500 transition">
+                            <option value="">모든 색상</option>
+                            <option value="검정">검정</option>
+                            <option value="흰색">흰색</option>
+                            <option value="파랑/하늘">파랑/하늘</option>
+                            <option value="빨강/분홍">빨강/분홍</option>
+                            <option value="노랑/주황">노랑/주황</option>
+                            <option value="초록">초록</option>
+                            <option value="보라">보라</option>
+                            <option value="회색/은색">회색/은색</option>
+                            <option value="기타">기타</option>
+                        </select>
+
+                        <select id="filter-place" onchange="applyFilters()" class="modern-select px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs font-medium text-slate-700 focus:outline-none focus:border-indigo-500 transition">
+                            <option value="">모든 장소</option>
+                            <option value="교실">교실</option>
+                            <option value="복도">복도</option>
+                            <option value="급식실">급식실</option>
+                            <option value="운동장">운동장</option>
+                            <option value="체육관/강당">체육관/강당</option>
+                            <option value="도서관">도서관</option>
+                            <option value="화장실">화장실</option>
+                            <option value="보건실/교무실">보건실/교무실</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 하단 결과 카운트 및 초기화 버튼 -->
+                <div class="flex items-center justify-between text-xs pt-0.5">
+                    <span class="text-slate-500">총 <strong id="filter-result-count" class="text-slate-900 font-extrabold">0</strong>건의 기록이 검색되었습니다</span>
+                    <button type="button" onclick="resetFilters()" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-indigo-600 font-semibold transition">
+                        <i class="fa-solid fa-rotate-right text-[11px]"></i>
+                        <span>필터 초기화</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 검색 결과 카드 그리드 (3열) -->
+            <div id="items-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- JS로 동적 렌더링 -->
+            </div>
+
+            <!-- 검색 결과 없음 빈 상태 -->
+            <div id="empty-list-state" class="hidden soft-card rounded-3xl p-12 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-xl mx-auto mb-3.5">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-900">일치하는 물건을 찾지 못했어요</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-5">검색 키워드를 줄이거나 필터 조건을 초기화해 보세요.</p>
+                <button onclick="resetFilters()" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition">
+                    모든 필터 초기화
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 4. 상세 정보 모달 (바텀시트 / 센터 모달 반응형) ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden modal-backdrop bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeDetailModal(event)">
+        <div class="modal-panel bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col border border-slate-200/80" onclick="event.stopPropagation()">
+            <!-- 모바일 드래그 핸들 인디케이터 -->
+            <div class="sm:hidden pt-2.5 pb-1 flex justify-center bg-white">
+                <div class="w-10 h-1 rounded-full bg-slate-200"></div>
+            </div>
+
+            <!-- 모달 상단 헤더 -->
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white">
+                <div id="modal-badges" class="flex items-center gap-2">
+                    <!-- 상태 뱃지 동적 삽입 -->
+                </div>
+                <button onclick="closeDetailModal()" aria-label="모달 닫기" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- 모달 본문 -->
+            <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5">
+                <!-- 상세 내용 동적 삽입 -->
+            </div>
+
+            <!-- 모달 하단 고정 액션 바 -->
+            <div id="modal-footer" class="p-4 sm:px-6 border-t border-slate-100 bg-slate-50/90 flex items-center gap-2.5">
+                <!-- 찾음 완료 / 되돌리기 / 삭제 / 닫기 버튼 동적 삽입 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 토스트 알림창 ==================== -->
+    <div id="toast-message" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-semibold flex items-center gap-2.5 whitespace-nowrap">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-text">등록이 완료되었습니다!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 전역 상태 및 상수 정의
+        // ==========================================
+        const STORAGE_KEY = 'lost_and_found_detective_items_v1';
+        let items = [];
+        let currentFilterType = 'all'; // 'all' | 'lost' | 'found'
+        let uploadedImageBase64 = ''; // 업로드 및 압축된 이미지 데이터
+
+        // 카테고리별 세련된 아이콘 및 파스텔 스타일 매핑
+        const CATEGORY_META = {
+            '필통/학용품': { emoji: '✏️', bg: 'bg-amber-50', border: 'border-amber-100', text: 'text-amber-700' },
+            '우산': { emoji: '☂️', bg: 'bg-sky-50', border: 'border-sky-100', text: 'text-sky-700' },
+            '물통/텀블러': { emoji: '🥤', bg: 'bg-teal-50', border: 'border-teal-100', text: 'text-teal-700' },
+            '의류/체육복': { emoji: '👕', bg: 'bg-indigo-50', border: 'border-indigo-100', text: 'text-indigo-700' },
+            '실내화/신발': { emoji: '👟', bg: 'bg-orange-50', border: 'border-orange-100', text: 'text-orange-700' },
+            '전자기기/이어폰': { emoji: '🎧', bg: 'bg-purple-50', border: 'border-purple-100', text: 'text-purple-700' },
+            '지갑/카드': { emoji: '💳', bg: 'bg-rose-50', border: 'border-rose-100', text: 'text-rose-700' },
+            '기타': { emoji: '📦', bg: 'bg-slate-100', border: 'border-slate-200', text: 'text-slate-700' }
+        };
+
+        // 초기 예시 데이터 6종 (학교 생활에 친숙한 풍부한 샘플)
+        const INITIAL_SAMPLE_DATA = [
+            {
+                id: 'sample-1',
+                type: 'found',
+                category: '우산',
+                color: '파랑/하늘',
+                place: '급식실',
+                placeDetail: '급식실 입구 우산꽂이 옆',
+                datetime: '오늘 점심시간 (12:40경)',
+                features: '진한 파란색 3단 자동우산입니다. 손잡이에 하얀색 별 스티커가 붙어 있어요.',
+                contact: '1층 교무실 분실물 보관함에 맡겨두었습니다.',
+                photo: '',
+                status: 'active',
+                createdAt: Date.now() - 1000 * 60 * 25
+            },
+            {
+                id: 'sample-2',
+                type: 'lost',
+                category: '물통/텀블러',
+                color: '흰색',
+                place: '운동장',
+                placeDetail: '운동장 농구골대 근처 스탠드',
+                datetime: '오늘 3교시 체육시간 끝난 후',
+                features: '흰색 스테인리스 텀블러이고 바닥에 살짝 긁힌 자국이 있습니다. 뚜껑은 검정색이에요.',
+                contact: '담당 교사에게 알려주세요!',
+                photo: '',
+                status: 'active',
+                createdAt: Date.now() - 1000 * 60 * 75
+            },
+            {
+                id: 'sample-3',
+                type: 'found',
+                category: '전자기기/이어폰',
+                color: '흰색',
+                place: '교실',
+                placeDetail: '3학년 2반 창가 쪽 뒤 사물함 위',
+                datetime: '오늘 2교시 쉬는 시간',
+                features: '투명 젤리 케이스가 씌워진 무선 이어폰입니다. 케이스 고리에 작은 네잎클로버 참이 달려 있습니다.',
+                contact: '3학년부 교무실 생활지도 선생님께 전달했습니다.',
+                photo: '',
+                status: 'active',
+                createdAt: Date.now() - 1000 * 60 * 140
+            },
+            {
+                id: 'sample-4',
+                type: 'found',
+                category: '필통/학용품',
+                color: '검정',
+                place: '도서관',
+                placeDetail: '도서관 창가 열람실 책상 위',
+                datetime: '어제 방과 후 (16:10경)',
+                features: '검정색 메쉬 필통입니다. 안에 제트스트림 볼펜 여러 자루와 수정테이프가 들어있어요.',
+                contact: '도서관 사서 선생님 책상 위에 보관 중입니다.',
+                photo: '',
+                status: 'active',
+                createdAt: Date.now() - 1000 * 60 * 60 * 5
+            },
+            {
+                id: 'sample-5',
+                type: 'lost',
+                category: '의류/체육복',
+                color: '파랑/하늘',
+                place: '복도',
+                placeDetail: '본관 2층 정수기 옆 벤치',
+                datetime: '어제 6교시 이동수업 후',
+                features: '학교 동복 체육복 집업 상의(95 사이즈)입니다. 왼쪽 소매 끝단에 작은 잉크 자국이 있어요.',
+                contact: '담당 교사에게 연락 부탁드려요.',
+                photo: '',
+                status: 'active',
+                createdAt: Date.now() - 1000 * 60 * 60 * 14
+            },
+            {
+                id: 'sample-6',
+                type: 'lost',
+                category: '실내화/신발',
+                color: '흰색',
+                place: '체육관/강당',
+                placeDetail: '체육관 신발장 2번째 칸',
+                datetime: '어제 5교시 강당 조회 후',
+                features: '245mm 흰색 실내화입니다. 뒤꿈치 안쪽에 네임펜으로 "박○민"이라고 적혀 있습니다.',
+                contact: '담당 교사 (무사히 찾았습니다!)',
+                photo: '',
+                status: 'resolved',
+                createdAt: Date.now() - 1000 * 60 * 60 * 22
+            }
+        ];
+
+        // ==========================================
+        // 2. 초기화 및 데이터 관리 (localStorage)
+        // ==========================================
+        window.onload = function () {
+            loadItemsFromStorage();
+            renderDashboard();
+        };
+
+        function loadItemsFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    items = JSON.parse(saved);
+                } else {
+                    items = [...INITIAL_SAMPLE_DATA];
+                    saveItemsToStorage();
+                }
+            } catch (error) {
+                console.error('데이터 로드 오류:', error);
+                items = [...INITIAL_SAMPLE_DATA];
+            }
+        }
+
+        function saveItemsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            } catch (error) {
+                console.error('저장 오류:', error);
+                showToast('저장 공간이 부족하여 사진 없이 저장을 시도합니다.', true);
+            }
+        }
+
+        function resetSampleData() {
+            items = [...INITIAL_SAMPLE_DATA];
+            saveItemsToStorage();
+            renderDashboard();
+            applyFilters();
+            showToast('초기 샘플 데이터 6종으로 복원되었습니다.');
+        }
+
+        // ==========================================
+        // 3. 화면 전환 (SPA 네비게이션)
+        // ==========================================
+        function navigateTo(viewName) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // 세그먼트 네비게이션 활성화 스타일 업데이트
+            const navMap = {
+                home: document.getElementById('nav-home'),
+                list: document.getElementById('nav-list'),
+                register: document.getElementById('nav-register')
+            };
+
+            Object.entries(navMap).forEach(([key, btn]) => {
+                if (!btn) return;
+                if (key === viewName) {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-bold bg-white text-slate-900 shadow-xs transition-all flex items-center gap-1';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-500 hover:text-slate-900 transition-all flex items-center gap-1';
+                }
+            });
+
+            if (viewName === 'home') {
+                renderDashboard();
+            } else if (viewName === 'list') {
+                applyFilters();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openRegisterForm(type) {
+            resetRegisterForm();
+            switchRegisterType(type);
+            navigateTo('register');
+        }
+
+        // 등록 폼 내부 탭 전환 (분실물 Rose vs 습득물 Teal 테마 전환)
+        function switchRegisterType(type) {
+            document.getElementById('reg-type').value = type;
+
+            const tabLost = document.getElementById('tab-lost');
+            const tabFound = document.getElementById('tab-found');
+            const guideBox = document.getElementById('reg-guide-box');
+            const guideIcon = document.getElementById('reg-guide-icon');
+            const guideText = document.getElementById('reg-guide-text');
+            const labelPlace = document.getElementById('label-place');
+            const labelDatetime = document.getElementById('label-datetime');
+            const labelContact = document.getElementById('label-contact');
+            const submitBtn = document.getElementById('btn-submit-register');
+            const submitText = document.getElementById('btn-submit-text');
+
+            if (type === 'lost') {
+                tabLost.className = 'py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-white text-rose-600 shadow-xs transition-all';
+                tabFound.className = 'py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 text-slate-500 hover:text-slate-900 transition-all';
+
+                guideBox.className = 'p-4 rounded-2xl text-xs sm:text-[13px] flex items-start gap-3 bg-rose-50/80 text-rose-900 border border-rose-200/80';
+                guideIcon.className = 'fa-solid fa-circle-info mt-0.5 text-rose-600 text-sm';
+                guideText.textContent = '잃어버린 물건의 특징과 마지막으로 본 장소를 자세히 적어주세요!';
+                labelPlace.innerHTML = '마지막으로 본 장소 <span class="text-rose-500">*</span>';
+                labelDatetime.innerHTML = '마지막으로 본 날짜/시간 <span class="text-rose-500">*</span>';
+                labelContact.innerHTML = '찾았을 때 연락받을 반/이름 <span class="text-xs font-normal text-slate-400">(선택)</span>';
+                document.getElementById('reg-contact').placeholder = '예: 담당 교사에게 알려주세요!';
+
+                submitBtn.className = 'w-2/3 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2';
+                submitText.textContent = '분실물 등록 완료하기';
+            } else {
+                tabFound.className = 'py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-white text-teal-600 shadow-xs transition-all';
+                tabLost.className = 'py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 text-slate-500 hover:text-slate-900 transition-all';
+
+                guideBox.className = 'p-4 rounded-2xl text-xs sm:text-[13px] flex items-start gap-3 bg-teal-50/80 text-teal-900 border border-teal-200/80';
+                guideIcon.className = 'fa-solid fa-circle-info mt-0.5 text-teal-600 text-sm';
+                guideText.textContent = '주운 물건의 사진과 발견 장소, 현재 보관 중인 곳을 알려주시면 주인이 쉽게 찾을 수 있어요!';
+                labelPlace.innerHTML = '물건을 발견한 장소 <span class="text-rose-500">*</span>';
+                labelDatetime.innerHTML = '물건을 발견한 날짜/시간 <span class="text-rose-500">*</span>';
+                labelContact.innerHTML = '현재 물건 보관 위치 / 학년 반 <span class="text-xs font-normal text-slate-400">(선택)</span>';
+                document.getElementById('reg-contact').placeholder = '예: 1층 교무실 분실물함에 맡겨두었어요!';
+
+                submitBtn.className = 'w-2/3 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2';
+                submitText.textContent = '습득물 등록 완료하기';
+            }
+        }
+
+        // ==========================================
+        // 4. 등록 기능 (캔버스 이미지 압축 + 유효성 검사 + 저장)
+        // ==========================================
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('이미지 파일만 첨부할 수 있습니다.', true);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 640;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        }
+                    } else {
+                        if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.78);
+
+                    // 드롭존 숨기고 깔끔한 라운드 썸네일 카드 표시
+                    document.getElementById('photo-upload-dropzone').classList.add('hidden');
+                    const previewWrapper = document.getElementById('photo-preview-wrapper');
+                    const previewImg = document.getElementById('photo-preview-img');
+                    previewImg.src = uploadedImageBase64;
+                    previewWrapper.classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeSelectedPhoto() {
+            uploadedImageBase64 = '';
+            document.getElementById('reg-photo').value = '';
+            document.getElementById('photo-preview-img').src = '';
+            document.getElementById('photo-preview-wrapper').classList.add('hidden');
+            document.getElementById('photo-upload-dropzone').classList.remove('hidden');
+        }
+
+        function toggleCustomPlaceInput() {
+            const selectVal = document.getElementById('reg-place-select').value;
+            const detailInput = document.getElementById('reg-place-detail');
+            if (selectVal === '기타') {
+                detailInput.placeholder = '구체적인 장소를 직접 입력해 주세요 (필수)';
+                detailInput.focus();
+            } else {
+                detailInput.placeholder = '세부 위치 (예: 2학년 3반 사물함 위)';
+            }
+        }
+
+        function setQuickTime(text) {
+            document.getElementById('reg-datetime').value = text;
+        }
+
+        function resetRegisterForm() {
+            document.getElementById('register-form').reset();
+            removeSelectedPhoto();
+            document.getElementById('reg-error-msg').classList.add('hidden');
+        }
+
+        function handleRegisterSubmit(event) {
+            event.preventDefault();
+
+            const type = document.getElementById('reg-type').value;
+            const category = document.getElementById('reg-category').value.trim();
+            const color = document.getElementById('reg-color').value.trim();
+            const place = document.getElementById('reg-place-select').value.trim();
+            const placeDetail = document.getElementById('reg-place-detail').value.trim();
+            const datetime = document.getElementById('reg-datetime').value.trim();
+            const features = document.getElementById('reg-features').value.trim();
+            const contact = document.getElementById('reg-contact').value.trim();
+            const errorBox = document.getElementById('reg-error-msg');
+
+            if (!category) {
+                showFormError('물건 종류를 선택해 주세요.');
+                document.getElementById('reg-category').focus();
+                return;
+            }
+            if (!color) {
+                showFormError('물건의 대표 색상을 선택해 주세요.');
+                document.getElementById('reg-color').focus();
+                return;
+            }
+            if (!place) {
+                showFormError('장소를 선택해 주세요.');
+                document.getElementById('reg-place-select').focus();
+                return;
+            }
+            if (place === '기타' && !placeDetail) {
+                showFormError('기타 장소를 선택하셨습니다. 구체적인 장소를 입력해 주세요.');
+                document.getElementById('reg-place-detail').focus();
+                return;
+            }
+            if (!datetime) {
+                showFormError('날짜와 시간을 입력해 주세요.');
+                document.getElementById('reg-datetime').focus();
+                return;
+            }
+            if (!features) {
+                showFormError('물건을 알아볼 수 있도록 상세 특징을 입력해 주세요.');
+                document.getElementById('reg-features').focus();
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+
+            const newItem = {
+                id: 'item-' + Date.now(),
+                type: type,
+                category: category,
+                color: color,
+                place: place,
+                placeDetail: placeDetail,
+                datetime: datetime,
+                features: features,
+                contact: contact || '별도 안내 없음 (선생님 또는 학급에 문의)',
+                photo: uploadedImageBase64,
+                status: 'active',
+                createdAt: Date.now()
+            };
+
+            items.unshift(newItem);
+            saveItemsToStorage();
+
+            resetRegisterForm();
+            const typeLabel = type === 'lost' ? '분실물' : '습득물';
+            showToast(`${typeLabel} 등록이 완료되었습니다!`);
+
+            resetFilters();
+            navigateTo('list');
+        }
+
+        function showFormError(msg) {
+            const errorBox = document.getElementById('reg-error-msg');
+            errorBox.innerHTML = `<i class="fa-solid fa-circle-exclamation shrink-0"></i><span>${msg}</span>`;
+            errorBox.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 5. 대시보드 및 카드 렌더링
+        // ==========================================
+        function renderDashboard() {
+            const lostCount = items.filter(i => i.type === 'lost' && i.status === 'active').length;
+            const foundCount = items.filter(i => i.type === 'found' && i.status === 'active').length;
+            const resolvedCount = items.filter(i => i.status === 'resolved').length;
+
+            document.getElementById('stat-lost').textContent = lostCount;
+            document.getElementById('stat-found').textContent = foundCount;
+            document.getElementById('stat-resolved').textContent = resolvedCount;
+
+            const recentGrid = document.getElementById('recent-items-grid');
+            const recentItems = items.slice(0, 6);
+
+            if (recentItems.length === 0) {
+                recentGrid.innerHTML = `<div class="col-span-full soft-card p-10 rounded-3xl text-center text-sm text-slate-400">아직 등록된 분실물이나 습득물이 없습니다.</div>`;
+                return;
+            }
+
+            recentGrid.innerHTML = recentItems.map(item => createItemCardHTML(item)).join('');
+        }
+
+        // 세련된 수직형 에디토리얼 카드 HTML 생성
+        function createItemCardHTML(item) {
+            const meta = CATEGORY_META[item.category] || CATEGORY_META['기타'];
+            const isLost = item.type === 'lost';
+            const isResolved = item.status === 'resolved';
+
+            const typeBadge = isLost
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#FFF1F2] text-[#E11D48] border border-rose-200/60">
+                       <span class="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>분실물
+                   </span>`
+                : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#F0FDFA] text-[#0D9488] border border-teal-200/60">
+                       <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>습득물
+                   </span>`;
+
+            const statusBadge = isResolved
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white">
+                       <i class="fa-solid fa-check text-[9px]"></i>찾음 완료
+                   </span>`
+                : '';
+
+            const displayPlace = item.placeDetail ? `${item.place} · ${item.placeDetail}` : item.place;
+
+            const thumbnailHTML = item.photo
+                ? `<img src="${item.photo}" alt="${item.category}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">`
+                : `<div class="w-full h-full ${meta.bg} flex flex-col items-center justify-center group-hover:scale-105 transition-transform duration-500 ease-out">
+                       <span class="text-4xl drop-shadow-xs">${meta.emoji}</span>
+                   </div>`;
+
+            return `
+                <article onclick="openDetailModal('${item.id}')" class="item-card soft-card rounded-3xl overflow-hidden cursor-pointer flex flex-col group ${isResolved ? 'opacity-75' : ''}">
+                    <!-- 상단 썸네일 영역 -->
+                    <div class="relative h-40 w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                        ${thumbnailHTML}
+
+                        <!-- 좌측 상단 시맨틱 파스텔 뱃지 -->
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                            ${typeBadge}
+                            ${statusBadge}
+                        </div>
+
+                        <!-- 우측 상단 색상 태그 -->
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/90 backdrop-blur-xs text-slate-700 border border-slate-200/70 shadow-2xs">
+                                ${escapeHTML(item.color)}
+                            </span>
+                        </div>
+
+                        ${isResolved ? '<div class="absolute inset-0 bg-slate-900/25 backdrop-blur-[1px]"></div>' : ''}
+                    </div>
+
+                    <!-- 하단 본문 영역 -->
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-[15px] tracking-tight truncate group-hover:text-indigo-600 transition-colors">
+                                ${escapeHTML(item.category)}
+                            </h3>
+                            <p class="text-xs text-slate-600 line-clamp-2 mt-1.5 leading-relaxed">
+                                ${escapeHTML(item.features)}
+                            </p>
+                        </div>
+
+                        <!-- 하단 메타 태그 (장소 · 시간) -->
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                            <span class="inline-flex items-center gap-1 font-semibold text-slate-700 truncate max-w-[58%]">
+                                <i class="fa-solid fa-location-dot text-indigo-500 text-[10px] shrink-0"></i>
+                                <span class="truncate">${escapeHTML(displayPlace)}</span>
+                            </span>
+                            <span class="truncate max-w-[40%] text-slate-400 font-medium text-right">
+                                ${escapeHTML(item.datetime)}
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // ==========================================
+        // 6. 검색 및 필터링 기능
+        // ==========================================
+        function setFilterType(type) {
+            currentFilterType = type;
+
+            const btnMap = {
+                all: document.getElementById('filter-type-all'),
+                lost: document.getElementById('filter-type-lost'),
+                found: document.getElementById('filter-type-found')
+            };
+
+            Object.entries(btnMap).forEach(([key, btn]) => {
+                if (!btn) return;
+                if (key === type) {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition flex items-center gap-1.5';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 transition flex items-center gap-1.5';
+                }
+            });
+
+            applyFilters();
+        }
+
+        function resetFilters() {
+            currentFilterType = 'all';
+            document.getElementById('filter-keyword').value = '';
+            document.getElementById('filter-category').value = '';
+            document.getElementById('filter-color').value = '';
+            document.getElementById('filter-place').value = '';
+            document.getElementById('filter-include-resolved').checked = true;
+            setFilterType('all');
+        }
+
+        function applyFilters() {
+            const keyword = document.getElementById('filter-keyword').value.trim().toLowerCase();
+            const category = document.getElementById('filter-category').value;
+            const color = document.getElementById('filter-color').value;
+            const place = document.getElementById('filter-place').value;
+            const includeResolved = document.getElementById('filter-include-resolved').checked;
+
+            const filtered = items.filter(item => {
+                if (currentFilterType !== 'all' && item.type !== currentFilterType) return false;
+                if (!includeResolved && item.status === 'resolved') return false;
+                if (category && item.category !== category) return false;
+                if (color && item.color !== color) return false;
+                if (place && item.place !== place) return false;
+
+                if (keyword) {
+                    const searchTarget = `${item.category} ${item.color} ${item.place} ${item.placeDetail} ${item.features} ${item.contact}`.toLowerCase();
+                    if (!searchTarget.includes(keyword)) return false;
+                }
+
+                return true;
+            });
+
+            document.getElementById('filter-result-count').textContent = filtered.length;
+
+            const grid = document.getElementById('items-list-grid');
+            const emptyState = document.getElementById('empty-list-state');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map(item => createItemCardHTML(item)).join('');
+            }
+        }
+
+        // ==========================================
+        // 7. 상세 보기 모달 및 상태 변경 / 삭제 처리
+        // ==========================================
+        function openDetailModal(itemId) {
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+
+            const meta = CATEGORY_META[item.category] || CATEGORY_META['기타'];
+            const isLost = item.type === 'lost';
+            const isResolved = item.status === 'resolved';
+
+            const badgesContainer = document.getElementById('modal-badges');
+            badgesContainer.innerHTML = `
+                ${isLost
+                    ? '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#FFF1F2] text-[#E11D48] border border-rose-200/60"><span class="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>분실물 (찾아요)</span>'
+                    : '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#F0FDFA] text-[#0D9488] border border-teal-200/60"><span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>습득물 (주웠어요)</span>'}
+                ${isResolved
+                    ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white"><i class="fa-solid fa-check text-[10px]"></i>찾음 완료</span>'
+                    : '<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">진행 중</span>'}
+            `;
+
+            const imageSection = item.photo
+                ? `<div class="w-full h-64 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                       <img src="${item.photo}" alt="${item.category}" class="w-full h-full object-contain bg-slate-900/5">
+                   </div>`
+                : `<div class="w-full h-44 rounded-2xl ${meta.bg} border ${meta.border} flex flex-col items-center justify-center">
+                       <span class="text-6xl">${meta.emoji}</span>
+                       <span class="text-xs font-bold ${meta.text} mt-2.5">${item.category} · 첨부 사진 없음</span>
+                   </div>`;
+
+            const displayPlace = item.placeDetail ? `${item.place} (${item.placeDetail})` : item.place;
+
+            document.getElementById('modal-body').innerHTML = `
+                ${imageSection}
+
+                <div>
+                    <div class="text-xs font-bold text-indigo-600 mb-1">${escapeHTML(item.color)} 계열</div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                        ${escapeHTML(item.category)}
+                    </h2>
+                </div>
+
+                <!-- 메타 정보 표 -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 divide-y divide-slate-200/60 text-xs sm:text-sm">
+                    <div class="px-4 py-3 flex items-center justify-between gap-4">
+                        <span class="font-semibold text-slate-500 shrink-0">${isLost ? '분실 장소' : '발견 장소'}</span>
+                        <span class="font-bold text-slate-900 text-right">${escapeHTML(displayPlace)}</span>
+                    </div>
+                    <div class="px-4 py-3 flex items-center justify-between gap-4">
+                        <span class="font-semibold text-slate-500 shrink-0">${isLost ? '분실 시간' : '발견 시간'}</span>
+                        <span class="font-medium text-slate-800 text-right">${escapeHTML(item.datetime)}</span>
+                    </div>
+                    <div class="px-4 py-3 flex items-center justify-between gap-4">
+                        <span class="font-semibold text-slate-500 shrink-0">${isLost ? '연락처 / 학급' : '현재 보관 위치'}</span>
+                        <span class="font-bold text-indigo-600 text-right">${escapeHTML(item.contact)}</span>
+                    </div>
+                </div>
+
+                <!-- 상세 특징 -->
+                <div class="space-y-1.5">
+                    <div class="text-xs font-bold text-slate-500">상세 특징 단서</div>
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">
+                        ${escapeHTML(item.features)}
+                    </div>
+                </div>
+
+                <!-- 주인 확인 체크리스트 박스 -->
+                <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2">
+                    <div class="flex items-center gap-1.5 text-xs font-extrabold text-indigo-900">
+                        <i class="fa-solid fa-shield-check text-indigo-600"></i>
+                        <span>주인 확인 체크리스트</span>
+                    </div>
+                    <ul class="text-xs text-indigo-950/80 space-y-1 pl-4 list-disc leading-relaxed">
+                        <li>색상과 스크래치·스티커 등 세부 특징이 내 물건과 일치하나요?</li>
+                        <li>안내된 보관 장소 또는 담당 선생님께 확인 후 수령해 주세요.</li>
+                        <li>물건을 되찾았다면 아래 버튼을 눌러 완료 처리해 주세요.</li>
+                    </ul>
+                </div>
+            `;
+
+            const footer = document.getElementById('modal-footer');
+            footer.innerHTML = `
+                <button type="button" onclick="deleteItem('${item.id}')" class="px-3.5 py-3 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 font-bold text-xs transition" title="게시글 삭제">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+                ${!isResolved
+                    ? `<button type="button" onclick="markAsResolved('${item.id}')" class="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5">
+                           <i class="fa-solid fa-circle-check"></i>
+                           <span>찾음 완료로 표시</span>
+                       </button>`
+                    : `<button type="button" onclick="markAsActive('${item.id}')" class="flex-1 py-3 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm transition">
+                           진행 중으로 되돌리기
+                       </button>`
+                }
+                <button type="button" onclick="closeDetailModal()" class="px-4 py-3 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 font-bold text-xs sm:text-sm transition">
+                    닫기
+                </button>
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        function markAsResolved(itemId) {
+            const idx = items.findIndex(i => i.id === itemId);
+            if (idx === -1) return;
+
+            items[idx].status = 'resolved';
+            saveItemsToStorage();
+            closeDetailModal();
+            renderDashboard();
+            applyFilters();
+            showToast('물건을 찾으셨군요! 찾음 완료로 표시되었습니다.');
+        }
+
+        function markAsActive(itemId) {
+            const idx = items.findIndex(i => i.id === itemId);
+            if (idx === -1) return;
+
+            items[idx].status = 'active';
+            saveItemsToStorage();
+            closeDetailModal();
+            renderDashboard();
+            applyFilters();
+            showToast('상태가 진행 중으로 되돌려졌습니다.');
+        }
+
+        let pendingDeleteId = null;
+        function deleteItem(itemId) {
+            if (pendingDeleteId !== itemId) {
+                pendingDeleteId = itemId;
+                showToast('한 번 더 휴지통 버튼을 누르면 완전히 삭제됩니다.', true);
+                setTimeout(() => {
+                    if (pendingDeleteId === itemId) pendingDeleteId = null;
+                }, 3000);
+                return;
+            }
+
+            pendingDeleteId = null;
+            items = items.filter(i => i.id !== itemId);
+            saveItemsToStorage();
+            closeDetailModal();
+            renderDashboard();
+            applyFilters();
+            showToast('기록이 삭제되었습니다.');
+        }
+
+        // ==========================================
+        // 8. 유틸리티 함수 (토스트 알림 & XSS 방지)
+        // ==========================================
+        let toastTimer = null;
+        function showToast(message, isWarning = false) {
+            const toast = document.getElementById('toast-message');
+            const textEl = document.getElementById('toast-text');
+            const iconEl = toast.querySelector('i');
+
+            textEl.textContent = message;
+            if (isWarning) {
+                iconEl.className = 'fa-solid fa-circle-exclamation text-amber-400 text-base';
+            } else {
+                iconEl.className = 'fa-solid fa-circle-check text-emerald-400 text-base';
+            }
+
+            toast.classList.remove('hidden', 'toast-show');
+            void toast.offsetWidth;
+            toast.classList.add('toast-show');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>

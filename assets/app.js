@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var ALL = (window.WORKS || []).slice().sort(function (a, b) { return a.cls - b.cls || a.no - b.no; });
+  var ALL = (window.WORKS || []).slice().sort(function (a, b) { return a.cls - b.cls || a.title.localeCompare(b.title, 'ko'); });
   var PER = 24;
   var COLORS = ['var(--green)', 'var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
   var TEXT = ['#fff', '#fff', 'var(--ink)', '#fff', '#fff', '#fff', '#fff']; // 2반 yellow needs dark text
@@ -9,13 +9,13 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (s) { return String(s || '').toLowerCase().replace(/[\s○·.,\-_]/g, ''); };
-  var title = function (w) { return w.title || w.plan || '제목 없는 작품'; };
-  var who = function (w) { return w.cls + '반 ' + w.no + '번 ' + w.name; };
+  var title = function (w) { return w.title || '제목 없는 작품'; };
+  var who = function (w) { return w.cls + '반 ' + w.name; };
   var kvars = function (c) { return '--k:' + COLORS[c] + ';--kt:' + TEXT[c]; };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var shuffled = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
-  ALL.forEach(function (w) { w._hay = norm([w.id, title(w), w.plan, w.name, w.cls + '반' + w.no + '번', w.intro].join(' ')); });
+  ALL.forEach(function (w) { w._hay = norm([w.id, title(w), w.name, w.cls + '반', w.intro].join(' ')); });
   var byCls = {};
   ALL.forEach(function (w) { (byCls[w.cls] = byCls[w.cls] || []).push(w); });
   var classes = Object.keys(byCls).map(Number).sort();
@@ -235,8 +235,8 @@
         return '<a class="card in" href="' + w.src + '" data-open="' + w.id + '" style="' + kvars(w.cls) + ';--i:' + i + '">' +
           '<span class="win"><span class="win-bar"><i></i><i></i><i></i><span>works/' + w.id + '</span></span>' +
           '<img src="' + w.thumb + '" alt="" width="720" height="450" loading="lazy" decoding="async"></span>' +
-          '<span class="card-b"><span class="card-c" aria-hidden="true">' + (S.q ? w.cls + '반' : w.no) + '</span>' +
-          '<span class="card-t"><b>' + esc(title(w)) + '</b><span>' + (S.q ? w.cls + '반 ' : '') + w.no + '번 ' + esc(w.name) + '</span></span></span></a>';
+          '<span class="card-b"><span class="card-c" aria-hidden="true">' + (w.cls + '반') + '</span>' +
+          '<span class="card-t"><b>' + esc(title(w)) + '</b><span>' + esc(w.name) + '</span></span></span></a>';
       }).join('');
 
       var h = '';
@@ -290,6 +290,7 @@
       $('.v-ph', V).src = w.thumb;
       $('.v-intro', V).textContent = w.intro || '기획서에 적은 소개가 없어요.';
       $('.v-user', V).textContent = w.user || '기획서에 적은 내용이 없어요.';
+      $('.v-effect', V).textContent = w.effect;
       $('.v-diff', V).textContent = w.diff || '기획서에 적은 내용이 없어요.';
       $('.v-side', V).scrollTop = 0;
       setFrame(w.src);

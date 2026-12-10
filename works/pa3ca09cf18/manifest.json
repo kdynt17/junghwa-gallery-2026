@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "찾아줘! 분실물 수사대",
+  "short_name": "분실물 수사대",
+  "description": "단서를 조사해 잃어버린 물건의 주인을 찾아주는 게임",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf4ed",
+  "theme_color": "#183b36",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
