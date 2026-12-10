@@ -47,6 +47,8 @@
     /* links from the old one-page gallery */
     var old = location.hash.match(/^#room-(\d)$/);
     if (old || location.hash === '#hall') { location.replace('gallery.html' + (old ? '?c=' + old[1] : '')); return; }
+    var wq = ALL.filter(function (w) { return w.id === qs.get('w'); })[0];
+    if (wq) { location.replace('gallery.html?c=' + wq.cls + '&w=' + wq.id); return; }
 
     /* rolling counter */
     var odo = $('[data-total]'), total = String(ALL.length);
@@ -71,23 +73,53 @@
         '<span class="bn">' + n + '</span><span class="bb"></span><span class="bl">' + c + '반</span></a>';
     }).join('');
 
-    /* wall of real screenshots */
-    var mix = shuffled(ALL);
-    $('.wall-plane').innerHTML = [0, 1, 2, 3, 4].map(function (ci) {
-      var html = mix.slice(ci * 9, ci * 9 + 9).map(function (w) {
-        return '<div class="wt" data-open="' + w.id + '" style="' + kvars(w.cls) + '"><div class="wt-bar"><i></i><i></i><i></i><span>' + w.cls + '반</span></div>' +
+    /* wall of real screenshots: every work appears, all rising slowly; it is only a display */
+    var mix = shuffled(ALL), COLS = 5, WALL_SPEED = [26, 32, 24, 30, 28]; // px per second
+    $('.wall-plane').innerHTML = mix.slice(0, COLS).map(function (_, ci) {
+      var html = mix.filter(function (_, k) { return k % COLS === ci; }).map(function (w) {
+        return '<div class="wt" style="' + kvars(w.cls) + '"><div class="wt-bar"><i></i><i></i><i></i><span>' + w.cls + '반</span></div>' +
           '<img src="' + w.thumb + '" alt="" width="720" height="450" decoding="async"><b>' + esc(title(w)) + '</b></div>';
       }).join('');
-      return '<div class="wcol' + (ci % 2 ? ' dn' : '') + '" style="--d:' + (64 + ci * 9) + 's">' + html + html + '</div>';
+      return '<div class="wcol">' + html + html + '</div>';
     }).join('');
 
-    /* ribbons */
-    var star = '<i></i>';
-    var t1 = shuffled(ALL).slice(0, 36).map(function (w) { return '<span>' + esc(title(w)) + '</span>' + star; }).join('');
-    var t2 = classes.map(function (c) { return '<span>2학년 ' + c + '반 ' + byCls[c].length + '개 작품</span>' + star; }).join('');
-    t2 += t2;
-    $('.rb-1 .rb-track').innerHTML = t1 + t1;
-    $('.rb-2 .rb-track').innerHTML = t2 + t2;
+    /* ribbons: all titles, split between the two, so no group of students is singled out */
+    var star = '<i></i>', names = shuffled(ALL).map(function (w) { return '<span>' + esc(title(w)) + '</span>' + star; });
+    var half1 = names.filter(function (_, k) { return k % 2 === 0; }).join('');
+    var half2 = names.filter(function (_, k) { return k % 2 === 1; }).join('');
+    $('.rb-1 .rb-track').innerHTML = half1 + half1;
+    $('.rb-2 .rb-track').innerHTML = half2 + half2;
+
+    /* steady speeds whatever the content length; slower if the device asks for less motion */
+    var slow = reduce ? 0.6 : 1;
+    var pace = function () {
+      // 'important' so the reduced-motion stylesheet rule does not cut these slow loops to nothing
+      $$('.wcol').forEach(function (col, i) {
+        var d = col.offsetHeight / 2 / (WALL_SPEED[i] * slow);
+        col.style.setProperty('animation-duration', d + 's', 'important');
+        if (!col.dataset.start) col.dataset.start = Math.random();
+        col.style.setProperty('animation-delay', (-col.dataset.start * d) + 's', 'important');
+      });
+      $$('.rb-track').forEach(function (t, i) {
+        t.style.setProperty('animation-duration', (t.scrollWidth / 2 / ((i ? 60 : 48) * slow)) + 's', 'important');
+        t.style.setProperty('animation-delay', '0s', 'important');
+      });
+    };
+    pace();
+    if (document.fonts) document.fonts.ready.then(pace);
+
+    /* pause button for the moving wall and ribbons */
+    var mBtn = $('[data-motion]');
+    var setMotion = function (off) {
+      $('.hero').classList.toggle('paused', off);
+      mBtn.setAttribute('aria-pressed', off);
+      $('span', mBtn).textContent = off ? '다시 움직이기' : '움직임 멈추기';
+      try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch (e) {}
+    };
+    var savedMotion = null;
+    try { savedMotion = localStorage.getItem('motion'); } catch (e) {}
+    setMotion(savedMotion === 'off');
+    mBtn.addEventListener('click', function () { setMotion(mBtn.getAttribute('aria-pressed') !== 'true'); });
 
     /* loops run only while they can be seen */
     var hero = $('.hero');
@@ -231,128 +263,131 @@
     });
   }
 
-  /* ================= viewer (both pages) ================= */
-  var V = $('.viewer'), stage = $('.v-stage', V), frame = $('iframe', V), lastFocus = null;
-  var sideBtn = $('[data-side]', V), mobile = window.matchMedia('(max-width: 920px)');
-  function sideOn() { var s = localStorage.getItem('side'); return s ? s === '1' : !mobile.matches; }
-  function paintSide(on) { V.classList.toggle('no-side', !on); sideBtn.setAttribute('aria-pressed', on); }
-  // A fresh iframe per work: changing src on one iframe adds browser-history entries,
-  // which made Back step through the iframe instead of closing the viewer.
-  function setFrame(src) {
-    var n = frame.cloneNode(false);
-    stage.classList.remove('ready');
-    if (src) { n.addEventListener('load', function () { stage.classList.add('ready'); }); n.src = src; }
-    frame.parentNode.replaceChild(n, frame);
-    frame = n;
-  }
-  function fill(i) {
-    var w = list[i]; cur = i;
-    V.setAttribute('style', kvars(w.cls) + ';--kl:' + TINT[w.cls]);
-    $('#v-title').textContent = title(w);
-    $('.v-who span', V).textContent = who(w);
-    $('.v-pos', V).textContent = (i + 1) + ' / ' + list.length;
-    $('.v-new', V).href = w.src;
-    $('.v-new', V).setAttribute('aria-label', title(w) + ' 새 탭에서 열기');
-    $('.v-ph', V).src = w.thumb;
-    $('.v-intro', V).textContent = w.intro || '기획서에 적은 소개가 없어요.';
-    $('.v-user', V).textContent = w.user || '기획서에 적은 내용이 없어요.';
-    $('.v-diff', V).textContent = w.diff || '기획서에 적은 내용이 없어요.';
-    $('.v-side', V).scrollTop = 0;
-    setFrame(w.src);
-    document.title = title(w) + ' | 중화중학교 웹 프로젝트 전시관';
-  }
-  function show(id, push) {
-    var w = ALL.filter(function (x) { return x.id === id; })[0];
-    if (!w) return false;
-    // previous/next stay inside what you were looking at: the search results, or the work's own class
-    list = view.indexOf(w) > -1 ? view : byCls[w.cls];
-    if (V.hidden) {
-      lastFocus = document.activeElement;
-      V.hidden = false;
-      document.body.classList.add('locked');
-      paintSide(sideOn());
+  /* ================= viewer (gallery page) ================= */
+  var V = $('.viewer');
+  if (V) {
+    var stage = $('.v-stage', V), frame = $('iframe', V), lastFocus = null;
+    var sideBtn = $('[data-side]', V), mobile = window.matchMedia('(max-width: 920px)');
+    function sideOn() { var s = localStorage.getItem('side'); return s ? s === '1' : !mobile.matches; }
+    function paintSide(on) { V.classList.toggle('no-side', !on); sideBtn.setAttribute('aria-pressed', on); }
+    // A fresh iframe per work: changing src on one iframe adds browser-history entries,
+    // which made Back step through the iframe instead of closing the viewer.
+    function setFrame(src) {
+      var n = frame.cloneNode(false);
+      stage.classList.remove('ready');
+      if (src) { n.addEventListener('load', function () { stage.classList.add('ready'); }); n.src = src; }
+      frame.parentNode.replaceChild(n, frame);
+      frame = n;
     }
-    fill(list.indexOf(w));
-    var u = new URLSearchParams(location.search); u.set('w', id);
-    history[push ? 'pushState' : 'replaceState']({ w: id }, '', location.pathname + '?' + u + location.hash);
-    $('.v-back', V).focus();
-    return true;
-  }
-  // same-page transitions must not pick up the header and panel names used between pages
-  function transition(fn) {
-    var root = document.documentElement;
-    root.classList.add('vt-local');
-    var t = document.startViewTransition(fn);
-    t.finished.finally(function () { root.classList.remove('vt-local'); });
-    return t;
-  }
-  // Opening from a picture: the screenshot grows into the viewer.
-  function open(id, push, from) {
-    var img = from && from.querySelector('img');
-    if (V.hidden && img && document.startViewTransition && !reduce) {
-      img.style.viewTransitionName = 'work';
-      transition(function () {
-        img.style.viewTransitionName = '';
-        stage.style.viewTransitionName = 'work';
-        show(id, push);
-      }).finished.finally(function () { stage.style.viewTransitionName = ''; });
-    } else {
-      var wasHidden = V.hidden;
-      if (show(id, push) && wasHidden && !reduce) { V.classList.remove('anim'); void V.offsetWidth; V.classList.add('anim'); }
+    function fill(i) {
+      var w = list[i]; cur = i;
+      V.setAttribute('style', kvars(w.cls) + ';--kl:' + TINT[w.cls]);
+      $('#v-title').textContent = title(w);
+      $('.v-who span', V).textContent = who(w);
+      $('.v-pos', V).textContent = (i + 1) + ' / ' + list.length;
+      $('.v-new', V).href = w.src;
+      $('.v-new', V).setAttribute('aria-label', title(w) + ' 새 탭에서 열기');
+      $('.v-ph', V).src = w.thumb;
+      $('.v-intro', V).textContent = w.intro || '기획서에 적은 소개가 없어요.';
+      $('.v-user', V).textContent = w.user || '기획서에 적은 내용이 없어요.';
+      $('.v-diff', V).textContent = w.diff || '기획서에 적은 내용이 없어요.';
+      $('.v-side', V).scrollTop = 0;
+      setFrame(w.src);
+      document.title = title(w) + ' | 중화중학교 웹 프로젝트 전시관';
     }
-  }
-  function hide() {
-    var done = function () {
-      V.hidden = true; setFrame(''); document.body.classList.remove('locked'); cur = -1;
-      document.title = pageTitle();
-      syncURL();
-      if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
-    };
-    if (document.startViewTransition && !reduce) transition(done); else done();
-  }
-  function close() { if (history.state && history.state.w) history.back(); else hide(); }
-  function go(d) { show(list[(cur + d + list.length) % list.length].id, false); }
+    function show(id, push) {
+      var w = ALL.filter(function (x) { return x.id === id; })[0];
+      if (!w) return false;
+      // previous/next stay inside what you were looking at: the search results, or the work's own class
+      list = view.indexOf(w) > -1 ? view : byCls[w.cls];
+      if (V.hidden) {
+        lastFocus = document.activeElement;
+        V.hidden = false;
+        document.body.classList.add('locked');
+        paintSide(sideOn());
+      }
+      fill(list.indexOf(w));
+      var u = new URLSearchParams(location.search); u.set('w', id);
+      history[push ? 'pushState' : 'replaceState']({ w: id }, '', location.pathname + '?' + u + location.hash);
+      $('.v-back', V).focus();
+      return true;
+    }
+    // same-page transitions must not pick up the header and panel names used between pages
+    function transition(fn) {
+      var root = document.documentElement;
+      root.classList.add('vt-local');
+      var t = document.startViewTransition(fn);
+      t.finished.finally(function () { root.classList.remove('vt-local'); });
+      return t;
+    }
+    // Opening from a picture: the screenshot grows into the viewer.
+    function open(id, push, from) {
+      var img = from && from.querySelector('img');
+      if (V.hidden && img && document.startViewTransition && !reduce) {
+        img.style.viewTransitionName = 'work';
+        transition(function () {
+          img.style.viewTransitionName = '';
+          stage.style.viewTransitionName = 'work';
+          show(id, push);
+        }).finished.finally(function () { stage.style.viewTransitionName = ''; });
+      } else {
+        var wasHidden = V.hidden;
+        if (show(id, push) && wasHidden && !reduce) { V.classList.remove('anim'); void V.offsetWidth; V.classList.add('anim'); }
+      }
+    }
+    function hide() {
+      var done = function () {
+        V.hidden = true; setFrame(''); document.body.classList.remove('locked'); cur = -1;
+        document.title = pageTitle();
+        syncURL();
+        if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+      };
+      if (document.startViewTransition && !reduce) transition(done); else done();
+    }
+    function close() { if (history.state && history.state.w) history.back(); else hide(); }
+    function go(d) { show(list[(cur + d + list.length) % list.length].id, false); }
 
-  document.addEventListener('click', function (e) {
-    var o = e.target.closest('[data-open]');
-    if (o) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // new-tab clicks go through
-      e.preventDefault();
-      open(o.dataset.open, true, o);
-      return;
-    }
-    if (e.target.closest('[data-close]')) close();
-    else if (e.target.closest('[data-prev]')) go(-1);
-    else if (e.target.closest('[data-next]')) go(1);
-    else if (e.target.closest('[data-side]')) {
-      var on = V.classList.contains('no-side');
-      paintSide(on);
-      localStorage.setItem('side', on ? '1' : '0');
-    }
-    else if (e.target.closest('[data-random]')) open(ALL[Math.floor(Math.random() * ALL.length)].id, true);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (V.hidden) return;
-    var onBtn = e.target === document.body || (V.contains(e.target) && e.target.tagName === 'BUTTON');
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowLeft' && onBtn) go(-1);
-    else if (e.key === 'ArrowRight' && onBtn) go(1);
-    else if (e.key === 'Tab') {
-      var f = $$('button, a[href]', V).filter(function (b) { return b.offsetParent; }).concat([frame]);
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-  window.addEventListener('popstate', function (e) {
-    var id = e.state && e.state.w;
-    if (id) show(id, false); else if (!V.hidden) hide();
-  });
+    document.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-open]');
+      if (o) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // new-tab clicks go through
+        e.preventDefault();
+        open(o.dataset.open, true, o);
+        return;
+      }
+      if (e.target.closest('[data-close]')) close();
+      else if (e.target.closest('[data-prev]')) go(-1);
+      else if (e.target.closest('[data-next]')) go(1);
+      else if (e.target.closest('[data-side]')) {
+        var on = V.classList.contains('no-side');
+        paintSide(on);
+        localStorage.setItem('side', on ? '1' : '0');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (V.hidden) return;
+      var onBtn = e.target === document.body || (V.contains(e.target) && e.target.tagName === 'BUTTON');
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft' && onBtn) go(-1);
+      else if (e.key === 'ArrowRight' && onBtn) go(1);
+      else if (e.key === 'Tab') {
+        var f = $$('button, a[href]', V).filter(function (b) { return b.offsetParent; }).concat([frame]);
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener('popstate', function (e) {
+      var id = e.state && e.state.w;
+      if (id) show(id, false); else if (!V.hidden) hide();
+    });
+    V.addEventListener('open-work', function (e) { show(e.detail, true); });
+  }
 
   render(false);
   var start = qs.get('w');
-  if (start) {
+  if (start && V) {
     history.replaceState(null, '', location.pathname + location.search.replace(/([?&])w=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash);
-    show(start, true);
+    V.dispatchEvent(new CustomEvent('open-work', { detail: start }));
   }
 })();
