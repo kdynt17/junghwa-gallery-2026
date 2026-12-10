@@ -233,9 +233,9 @@
 
       grid.innerHTML = slice.map(function (w, i) {
         return '<a class="card in" href="' + w.src + '" data-open="' + w.id + '" style="' + kvars(w.cls) + ';--i:' + i + '">' +
-          '<span class="win"><span class="win-bar"><i></i><i></i><i></i><span>works/' + w.id + '</span></span>' +
+          '<span class="win"><span class="win-bar"><i></i><i></i><i></i><span>학번 ' + esc(w.studentId) + '</span></span>' +
           '<img src="' + w.thumb + '" alt="" width="720" height="450" loading="lazy" decoding="async"></span>' +
-          '<span class="card-b"><span class="card-c" aria-hidden="true">' + (w.cls + '반') + '</span>' +
+          '<span class="card-b"><span class="card-c" aria-hidden="true">' + Number(w.studentId.slice(-2)) + '번</span>' +
           '<span class="card-t"><b>' + esc(title(w)) + '</b><span>' + esc(who(w)) + '</span></span></span></a>';
       }).join('');
 
